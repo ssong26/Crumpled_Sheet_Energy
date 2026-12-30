@@ -1,0 +1,30 @@
+== fold 0.8 deg
+no defects: left rotation 7.46e-64, y_left-y_mid -3.06e-61  D/R=2.26845e-7  2tan-phi=2.26845e-7
+iterations 7 all D positive: True  min/max scaled tension by row: [('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0')]
+scaled change of row j divided by s: ['467.0', '632.0', '621.0', '594.0', '542.0', '446.0', '296.0', '1.49e-35', '1.79e-35', '0.0']
+left rotation 2.56e-64;  (D_mid-D_left)=5.92526411025e-16, axial sum of next-level D=5.92526411025e-16, difference 1.67e-51
+== fold 4 deg
+no defects: left rotation -1.52e-64, y_left-y_mid 5.6e-62  D/R=2.83689e-5  2tan-phi=2.83689e-5
+iterations 7 all D positive: True  min/max scaled tension by row: [('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0')]
+scaled change of row j divided by s: ['467.0', '632.0', '621.0', '594.0', '542.0', '446.0', '296.0', '3.92e-38', '4.96e-38', '0.0']
+left rotation 5.45e-64;  (D_mid-D_left)=7.40658013369e-14, axial sum of next-level D=7.40658013369e-14, difference -1.21e-48
+== fold 25 deg
+no defects: left rotation 2.34e-65, y_left-y_mid -9.53e-63  D/R=0.00705701  2tan-phi=0.00705701
+iterations 7 all D positive: True  min/max scaled tension by row: [('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0')]
+scaled change of row j divided by s: ['467.0', '632.0', '621.0', '594.0', '542.0', '446.0', '296.0', '1.57e-41', '1.9e-41', '0.0']
+left rotation 7.13e-65;  (D_mid-D_left)=1.80824706308e-11, axial sum of next-level D=1.80824706308e-11, difference -2.06e-41
+== fold 60 deg
+no defects: left rotation 8.35e-66, y_left-y_mid -3.93e-63  D/R=0.107503  2tan-phi=0.107503
+iterations 7 all D positive: True  min/max scaled tension by row: [('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0')]
+scaled change of row j divided by s: ['467.0', '632.0', '621.0', '594.0', '542.0', '446.0', '296.0', '1.67e-43', '2.18e-43', '0.0']
+left rotation 2.29e-65;  (D_mid-D_left)=2.49972047073e-10, axial sum of next-level D=2.49972047073e-10, difference -5.44e-38
+== fold 120 deg
+no defects: left rotation 1.36e-65, y_left-y_mid -6.23e-63  D/R=1.36971  2tan-phi=1.36971
+iterations 7 all D positive: True  min/max scaled tension by row: [('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0')]
+scaled change of row j divided by s: ['467.0', '632.0', '621.0', '594.0', '542.0', '446.0', '296.0', '1.24e-44', '1.15e-44', '0.0']
+left rotation 1.79e-65;  (D_mid-D_left)=1.9997755941e-9, axial sum of next-level D=1.9997755941e-9, difference -2.79e-35
+== fold 154 deg
+no defects: left rotation 7.63e-66, y_left-y_mid -3.99e-63  D/R=5.97514  2tan-phi=5.97514
+iterations 7 all D positive: True  min/max scaled tension by row: [('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0'), ('0.05', '7.0')]
+scaled change of row j divided by s: ['467.0', '632.0', '621.0', '594.0', '542.0', '446.0', '296.0', '4.35e-45', '5.25e-45', '0.0']
+left rotation 1.5e-66;  (D_mid-D_left)=4.2266816801e-9, axial sum of next-level D=4.2266816801e-9, difference -2.63e-34

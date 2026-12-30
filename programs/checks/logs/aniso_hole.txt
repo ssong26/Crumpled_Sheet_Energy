@@ -1,0 +1,142 @@
+aspect sweep, rho=1e-4, folds per crease N, largest fold scale 0.05, kappa 0.1
+Miura 1e-6 4 {'iso': 8.2e-143, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '16/16', 'edgem': 0.04, 'clos': 4.8e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1e-6 16 {'iso': 2.1e-141, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '64/64', 'edgem': 0.01, 'clos': 2.1e-151, 'gamma': 0.053, 'fan': -0.21}
+Miura 1e-3 4 {'iso': 1.3e-145, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '16/16', 'edgem': 0.04, 'clos': 2.9e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1e-3 16 {'iso': 2.9e-145, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '64/64', 'edgem': 0.01, 'clos': 1.4e-151, 'gamma': 0.053, 'fan': -0.21}
+Miura 1 4 {'iso': 1e-146, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '16/16', 'edgem': 0.041, 'clos': 6.7e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1 16 {'iso': 5.8e-146, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '64/64', 'edgem': 0.01, 'clos': 8.6e-152, 'gamma': 0.053, 'fan': -0.21}
+Miura 1e3 4 {'iso': 3.6e-147, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '16/16', 'edgem': 0.04, 'clos': 1.4e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1e3 16 {'iso': 3.7e-145, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '64/64', 'edgem': 0.01, 'clos': 1.9e-151, 'gamma': 0.053, 'fan': -0.21}
+Miura 1e6 4 {'iso': 4.3e-147, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '16/16', 'edgem': 0.04, 'clos': 6.7e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1e6 16 {'iso': 1.5e-145, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '64/64', 'edgem': 0.01, 'clos': 9.5e-152, 'gamma': 0.053, 'fan': -0.21}
+P0 1e-6 4 {'iso': 3.3e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '16/16', 'edgem': 0.00023, 'clos': 1.4e-150, 'gamma': 0.0012, 'fan': 0.019}
+P0 1e-6 16 {'iso': 8e-146, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '64/64', 'edgem': 5.8e-05, 'clos': 2.3e-151, 'gamma': 0.00048, 'fan': 0.019}
+P0 1e-3 4 {'iso': 1.3e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '16/16', 'edgem': 0.00023, 'clos': 5.1e-151, 'gamma': 0.0012, 'fan': 0.019}
+P0 1e-3 16 {'iso': 1.3e-145, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '64/64', 'edgem': 5.8e-05, 'clos': 6e-151, 'gamma': 0.00048, 'fan': 0.019}
+P0 1 4 {'iso': 3.4e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '16/16', 'edgem': 0.00023, 'clos': 3.7e-151, 'gamma': 0.0012, 'fan': 0.019}
+P0 1 16 {'iso': 3.4e-146, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '64/64', 'edgem': 5.8e-05, 'clos': 7.3e-151, 'gamma': 0.00048, 'fan': 0.019}
+P0 1e3 4 {'iso': 4.4e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '16/16', 'edgem': 0.00023, 'clos': 3.1e-150, 'gamma': 0.0012, 'fan': 0.019}
+P0 1e3 16 {'iso': 1.4e-145, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '64/64', 'edgem': 5.8e-05, 'clos': 1.8e-150, 'gamma': 0.00048, 'fan': 0.019}
+P0 1e6 4 {'iso': 3.8e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '16/16', 'edgem': 0.00023, 'clos': 1.9e-150, 'gamma': 0.0012, 'fan': 0.019}
+P0 1e6 16 {'iso': 3.5e-146, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '64/64', 'edgem': 5.8e-05, 'clos': 2.3e-150, 'gamma': 0.00048, 'fan': 0.019}
+P1 1e-6 4 {'iso': 2.6e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '24/24', 'edgem': 0.0013, 'clos': 1.2e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e-6 16 {'iso': 3.4e-146, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '96/96', 'edgem': 0.00032, 'clos': 1.1e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e-3 4 {'iso': 2.4e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '24/24', 'edgem': 0.0013, 'clos': 8.1e-152, 'gamma': 0.01, 'fan': -0.01}
+P1 1e-3 16 {'iso': 3.8e-145, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '96/96', 'edgem': 0.00032, 'clos': 3e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1 4 {'iso': 2.4e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '24/24', 'edgem': 0.0013, 'clos': 9.7e-152, 'gamma': 0.01, 'fan': -0.01}
+P1 1 16 {'iso': 3.8e-146, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '96/96', 'edgem': 0.00032, 'clos': 5.8e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e3 4 {'iso': 4e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '24/24', 'edgem': 0.0013, 'clos': 1.5e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e3 16 {'iso': 2.7e-145, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '96/96', 'edgem': 0.00031, 'clos': 2.2e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e6 4 {'iso': 2.8e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '24/24', 'edgem': 0.0013, 'clos': 2.1e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e6 16 {'iso': 3.3e-145, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '96/96', 'edgem': 0.00031, 'clos': 5.6e-151, 'gamma': 0.01, 'fan': -0.01}
+B1 1e-6 4 {'iso': 4.1e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '20/20', 'edgem': 0.0091, 'clos': 4.4e-152, 'gamma': 0.013, 'fan': 0.017}
+B1 1e-6 16 {'iso': 2.3e-145, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '80/80', 'edgem': 0.0023, 'clos': 1.4e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1e-3 4 {'iso': 1.9e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '20/20', 'edgem': 0.0091, 'clos': 2.6e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1e-3 16 {'iso': 2.3e-145, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '80/80', 'edgem': 0.0023, 'clos': 2.5e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1 4 {'iso': 2.2e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '20/20', 'edgem': 0.0091, 'clos': 4.9e-152, 'gamma': 0.013, 'fan': 0.017}
+B1 1 16 {'iso': 2.4e-146, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '80/80', 'edgem': 0.0023, 'clos': 2.2e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1e3 4 {'iso': 1.4e-146, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '20/20', 'edgem': 0.0091, 'clos': 5.2e-151, 'gamma': 0.014, 'fan': 0.017}
+B1 1e3 16 {'iso': 6.8e-146, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '80/80', 'edgem': 0.0023, 'clos': 2.3e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1e6 4 {'iso': 5.1e-147, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '20/20', 'edgem': 0.0091, 'clos': 5e-151, 'gamma': 0.014, 'fan': 0.017}
+B1 1e6 16 {'iso': 9.8e-146, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '80/80', 'edgem': 0.0023, 'clos': 2e-151, 'gamma': 0.013, 'fan': 0.017}
+B2 1e-6 4 {'iso': 9e-147, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '20/20', 'edgem': 0.01, 'clos': 8.1e-152, 'gamma': 0.017, 'fan': 0.045}
+B2 1e-6 16 {'iso': 2.6e-145, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '80/80', 'edgem': 0.0026, 'clos': 1.3e-151, 'gamma': 0.015, 'fan': 0.045}
+B2 1e-3 4 {'iso': 4.1e-147, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '20/20', 'edgem': 0.01, 'clos': 8.2e-152, 'gamma': 0.017, 'fan': 0.045}
+B2 1e-3 16 {'iso': 9.5e-146, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '80/80', 'edgem': 0.0026, 'clos': 1.5e-151, 'gamma': 0.015, 'fan': 0.045}
+B2 1 4 {'iso': 1.3e-147, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '20/20', 'edgem': 0.01, 'clos': 7.2e-152, 'gamma': 0.017, 'fan': 0.045}
+B2 1 16 {'iso': 1.1e-146, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '80/80', 'edgem': 0.0026, 'clos': 2e-151, 'gamma': 0.015, 'fan': 0.045}
+B2 1e3 4 {'iso': 3e-147, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '20/20', 'edgem': 0.011, 'clos': 2.6e-151, 'gamma': 0.017, 'fan': 0.044}
+B2 1e3 16 {'iso': 3.9e-145, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '80/80', 'edgem': 0.0026, 'clos': 1.5e-151, 'gamma': 0.015, 'fan': 0.044}
+B2 1e6 4 {'iso': 1.2e-143, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '20/20', 'edgem': 0.011, 'clos': 5e-152, 'gamma': 0.017, 'fan': 0.044}
+B2 1e6 16 {'iso': 1.4e-143, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '80/80', 'edgem': 0.0026, 'clos': 2.2e-151, 'gamma': 0.015, 'fan': 0.044}
+rho sweep, N=8
+Miura 1e-3 1e-3 {'iso': 2.1e-146, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 9.5e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1e-3 1e-2 {'iso': 4.1e-147, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 1.1e-151, 'gamma': 0.056, 'fan': -0.21}
+Miura 1e-3 3e-2 {'iso': 1.1e-146, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 6.7e-152, 'gamma': 0.053, 'fan': -0.21}
+Miura 1e-3 1e-1 {'iso': 4.8e-148, 'star': True, 'tip': True, 'tipm': 0.26, 'edge': '32/32', 'edgem': 0.019, 'clos': 6.7e-152, 'gamma': 0.041, 'fan': -0.21}
+Miura 1e-3 3e-1 {'iso': 5.5e-149, 'star': True, 'tip': True, 'tipm': 0.23, 'edge': '32/32', 'edgem': 0.016, 'clos': 4.1e-152, 'gamma': -0.00035, 'fan': -0.21}
+Miura 1e-3 1 {'iso': 1.2e-149, 'star': False}
+Miura 1 1e-3 {'iso': 1.8e-147, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 8.1e-152, 'gamma': 0.057, 'fan': -0.21}
+Miura 1 1e-2 {'iso': 1.7e-148, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 3.8e-152, 'gamma': 0.056, 'fan': -0.21}
+Miura 1 3e-2 {'iso': 6.9e-149, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 5.3e-152, 'gamma': 0.052, 'fan': -0.21}
+Miura 1 1e-1 {'iso': 2.1e-149, 'star': True, 'tip': True, 'tipm': 0.26, 'edge': '32/32', 'edgem': 0.019, 'clos': 4.3e-152, 'gamma': 0.041, 'fan': -0.21}
+Miura 1 3e-1 {'iso': 4.8e-150, 'star': True, 'tip': True, 'tipm': 0.23, 'edge': '32/32', 'edgem': 0.016, 'clos': 8.5e-152, 'gamma': -0.00056, 'fan': -0.21}
+Miura 1 1 {'iso': 5.1e-150, 'star': False}
+Miura 1e3 1e-3 {'iso': 2.1e-146, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 1.4e-151, 'gamma': 0.057, 'fan': -0.21}
+Miura 1e3 1e-2 {'iso': 3.2e-147, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 1.3e-151, 'gamma': 0.056, 'fan': -0.21}
+Miura 1e3 3e-2 {'iso': 7.2e-148, 'star': True, 'tip': True, 'tipm': 0.27, 'edge': '32/32', 'edgem': 0.02, 'clos': 8.6e-152, 'gamma': 0.052, 'fan': -0.21}
+Miura 1e3 1e-1 {'iso': 2.5e-148, 'star': True, 'tip': True, 'tipm': 0.26, 'edge': '32/32', 'edgem': 0.019, 'clos': 1.4e-151, 'gamma': 0.041, 'fan': -0.21}
+Miura 1e3 3e-1 {'iso': 7.8e-149, 'star': True, 'tip': True, 'tipm': 0.23, 'edge': '32/32', 'edgem': 0.016, 'clos': 1.4e-151, 'gamma': -0.00054, 'fan': -0.21}
+Miura 1e3 1 {'iso': 4.4e-150, 'star': False}
+P0 1e-3 1e-3 {'iso': 1e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '32/32', 'edgem': 0.00011, 'clos': 4.8e-153, 'gamma': 0.0011, 'fan': 0.019}
+P0 1e-3 1e-2 {'iso': 4.5e-148, 'star': False}
+P0 1e-3 3e-2 {'iso': 1.3e-148, 'star': False}
+P0 1e-3 1e-1 {'iso': 1.6e-149, 'star': False}
+P0 1e-3 3e-1 {'iso': 7.1e-151, 'star': False}
+P0 1e-3 1 {'iso': 6.2e-151, 'star': False}
+P0 1 1e-3 {'iso': 1.1e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '32/32', 'edgem': 0.00011, 'clos': 3.7e-151, 'gamma': 0.0011, 'fan': 0.019}
+P0 1 1e-2 {'iso': 3.6e-149, 'star': True, 'tip': True, 'tipm': 0.0026, 'edge': '32/32', 'edgem': 6.5e-05, 'clos': 3.1e-151, 'gamma': -0.024, 'fan': 0.018}
+P0 1 3e-2 {'iso': 1.4e-148, 'star': False}
+P0 1 1e-1 {'iso': 1.2e-149, 'star': False}
+P0 1 3e-1 {'iso': 1.9e-150, 'star': False}
+P0 1 1 {'iso': 4.6e-151, 'star': False}
+P0 1e3 1e-3 {'iso': 1e-147, 'star': True, 'tip': True, 'tipm': 0.0027, 'edge': '32/32', 'edgem': 0.00011, 'clos': 1.6e-150, 'gamma': 0.0011, 'fan': 0.019}
+P0 1e3 1e-2 {'iso': 8.6e-149, 'star': True, 'tip': True, 'tipm': 0.0026, 'edge': '32/32', 'edgem': 6.5e-05, 'clos': 1.8e-150, 'gamma': -0.024, 'fan': 0.018}
+P0 1e3 3e-2 {'iso': 4.9e-148, 'star': False}
+P0 1e3 1e-1 {'iso': 2.1e-149, 'star': False}
+P0 1e3 3e-1 {'iso': 3.9e-150, 'star': False}
+P0 1e3 1 {'iso': 2.2e-150, 'star': False}
+P1 1e-3 1e-3 {'iso': 3.3e-146, 'star': False}
+P1 1e-3 1e-2 {'iso': 6.7e-148, 'star': False}
+P1 1e-3 3e-2 {'iso': 1.5e-148, 'star': False}
+P1 1e-3 1e-1 {'iso': 3.7e-149, 'star': False}
+P1 1e-3 3e-1 {'iso': 5.3e-150, 'star': False}
+P1 1e-3 1 {'iso': 2.1e-150, 'star': False}
+P1 1 1e-3 {'iso': 5.8e-148, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '48/48', 'edgem': 0.00064, 'clos': 1.9e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1 1e-2 {'iso': 6.4e-149, 'star': False}
+P1 1 3e-2 {'iso': 2.2e-149, 'star': False}
+P1 1 1e-1 {'iso': 2.5e-149, 'star': False}
+P1 1 3e-1 {'iso': 1.7e-150, 'star': False}
+P1 1 1 {'iso': 4.8e-151, 'star': False}
+P1 1e3 1e-3 {'iso': 3.8e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '48/48', 'edgem': 0.00062, 'clos': 1.8e-151, 'gamma': 0.01, 'fan': -0.01}
+P1 1e3 1e-2 {'iso': 1.1e-148, 'star': False}
+P1 1e3 3e-2 {'iso': 1e-148, 'star': False}
+P1 1e3 1e-1 {'iso': 1.8e-148, 'star': False}
+P1 1e3 3e-1 {'iso': 9.7e-149, 'star': False}
+P1 1e3 1 {'iso': 1.9e-149, 'star': False}
+B1 1e-3 1e-3 {'iso': 1.4e-146, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '40/40', 'edgem': 0.0045, 'clos': 1.1e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1e-3 1e-2 {'iso': 8.3e-148, 'star': True, 'tip': True, 'tipm': 0.075, 'edge': '40/40', 'edgem': 0.0045, 'clos': 1.3e-151, 'gamma': 0.01, 'fan': 0.017}
+B1 1e-3 3e-2 {'iso': 1.6e-147, 'star': True, 'tip': True, 'tipm': 0.072, 'edge': '40/40', 'edgem': 0.0044, 'clos': 1.6e-151, 'gamma': 0.0025, 'fan': 0.016}
+B1 1e-3 1e-1 {'iso': 9.5e-150, 'star': False}
+B1 1e-3 3e-1 {'iso': 2.4e-149, 'star': False}
+B1 1e-3 1 {'iso': 4.4e-151, 'star': False}
+B1 1 1e-3 {'iso': 3.8e-148, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '40/40', 'edgem': 0.0045, 'clos': 1.1e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1 1e-2 {'iso': 5.1e-149, 'star': True, 'tip': True, 'tipm': 0.075, 'edge': '40/40', 'edgem': 0.0045, 'clos': 3.6e-152, 'gamma': 0.01, 'fan': 0.017}
+B1 1 3e-2 {'iso': 2.1e-149, 'star': True, 'tip': True, 'tipm': 0.072, 'edge': '40/40', 'edgem': 0.0044, 'clos': 5.1e-152, 'gamma': 0.0025, 'fan': 0.016}
+B1 1 1e-1 {'iso': 8.9e-150, 'star': True, 'tip': True, 'tipm': 0.059, 'edge': '40/40', 'edgem': 0.0041, 'clos': 6.7e-152, 'gamma': -0.033, 'fan': 0.011}
+B1 1 3e-1 {'iso': 5.8e-150, 'star': False}
+B1 1 1 {'iso': 4.4e-151, 'star': False}
+B1 1e3 1e-3 {'iso': 2.4e-147, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '40/40', 'edgem': 0.0045, 'clos': 4.2e-151, 'gamma': 0.013, 'fan': 0.017}
+B1 1e3 1e-2 {'iso': 2e-148, 'star': True, 'tip': True, 'tipm': 0.075, 'edge': '40/40', 'edgem': 0.0045, 'clos': 1.2e-151, 'gamma': 0.01, 'fan': 0.016}
+B1 1e3 3e-2 {'iso': 1.7e-148, 'star': True, 'tip': True, 'tipm': 0.072, 'edge': '40/40', 'edgem': 0.0044, 'clos': 1.6e-151, 'gamma': 0.0028, 'fan': 0.015}
+B1 1e3 1e-1 {'iso': 6.8e-149, 'star': True, 'tip': True, 'tipm': 0.059, 'edge': '40/40', 'edgem': 0.0041, 'clos': 2.1e-152, 'gamma': -0.032, 'fan': 0.011}
+B1 1e3 3e-1 {'iso': 3.1e-149, 'star': False}
+B1 1e3 1 {'iso': 6.4e-151, 'star': False}
+B2 1e-3 1e-3 {'iso': 1.3e-147, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '40/40', 'edgem': 0.0052, 'clos': 1.4e-151, 'gamma': 0.015, 'fan': 0.045}
+B2 1e-3 1e-2 {'iso': 2.2e-148, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '40/40', 'edgem': 0.0051, 'clos': 1.4e-151, 'gamma': 0.011, 'fan': 0.044}
+B2 1e-3 3e-2 {'iso': 1.1e-148, 'star': True, 'tip': True, 'tipm': 0.072, 'edge': '40/40', 'edgem': 0.0047, 'clos': 1.6e-151, 'gamma': -0.002, 'fan': 0.04}
+B2 1e-3 1e-1 {'iso': 1.5e-149, 'star': False}
+B2 1e-3 3e-1 {'iso': 9.5e-151, 'star': False}
+B2 1e-3 1 {'iso': 2.8e-150, 'star': False}
+B2 1 1e-3 {'iso': 9.5e-148, 'star': True, 'tip': True, 'tipm': 0.077, 'edge': '40/40', 'edgem': 0.0052, 'clos': 1.8e-151, 'gamma': 0.015, 'fan': 0.045}
+B2 1 1e-2 {'iso': 3.7e-149, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '40/40', 'edgem': 0.0051, 'clos': 7.2e-152, 'gamma': 0.011, 'fan': 0.044}
+B2 1 3e-2 {'iso': 1.9e-149, 'star': True, 'tip': True, 'tipm': 0.072, 'edge': '40/40', 'edgem': 0.0047, 'clos': 7.2e-152, 'gamma': -0.002, 'fan': 0.04}
+B2 1 1e-1 {'iso': 6.2e-150, 'star': False}
+B2 1 3e-1 {'iso': 9.2e-150, 'star': False}
+B2 1 1 {'iso': 5.5e-151, 'star': False}
+B2 1e3 1e-3 {'iso': 4e-146, 'star': True, 'tip': True, 'tipm': 0.078, 'edge': '40/40', 'edgem': 0.0052, 'clos': 1.5e-151, 'gamma': 0.015, 'fan': 0.044}
+B2 1e3 1e-2 {'iso': 1.6e-147, 'star': True, 'tip': True, 'tipm': 0.076, 'edge': '40/40', 'edgem': 0.0051, 'clos': 1.3e-151, 'gamma': 0.012, 'fan': 0.042}
+B2 1e3 3e-2 {'iso': 4.1e-149, 'star': True, 'tip': True, 'tipm': 0.073, 'edge': '40/40', 'edgem': 0.0047, 'clos': 5.7e-152, 'gamma': -0.0012, 'fan': 0.038}
+B2 1e3 1e-1 {'iso': 5.9e-149, 'star': True, 'tip': True, 'tipm': 0.058, 'edge': '40/40', 'edgem': 0.0035, 'clos': 1.3e-151, 'gamma': -0.073, 'fan': 0.025}
+B2 1e3 3e-1 {'iso': 3.6e-150, 'star': False}
+B2 1e3 1 {'iso': 4.3e-151, 'star': False}

@@ -1,0 +1,40 @@
+== Miura 80 15 patch 1 x 1  folds 4,4,4  eps 1e-2,1e-4,1e-4
+start: force balance 7.54e-262 isometry 2.03e-261
+ LEVEL 1
+  creases replaced 4, holes 1, folds per bundle 4, rho 7.91e-6
+  E  bundles that do not exist (order/length): 0; tangency error/D 9.23e-257; max width/length 4.67e-6; shortest remaining fold/length 0.946
+  C  closing of shifts/D 1.82e-262, of forces 9.18e-261
+  S  holes not star-shaped: 0 (min sin of fan angle 3.0e-6); vertices where the new sheet is not a one-to-one graph: 0; frame margin 3.7e-02
+  G  facet pairs without common vertex: 0, min distance/(allowed displacement) = inf, (double precision, only used to choose rho)
+  F  holes without positive forces: 0; min force/bundle force 0.0114
+  new sheet: 37 vertices, 48 creases, 32 facets; facets not convex on paper: 0
+  isometry error 8.0e-255   new force balance 3.75e-255   (0s)   LEVEL OK
+  K  cones for independent forces at the two ends: 48 creases, 0 cones do not exist, max rotation/fold^2 1.67e-5, max width/length 0.001, smallest fold 0.0715
+  D1 star of every interior vertex is a one-to-one graph: 17 vertices, 0 fail, smallest margin 6.2e-04 (0s)
+  D2 all 496 facet pairs: 16 undecided in double precision and without common vertex, compared with 250 digits; 16 needed the interval test; INTERSECTING: 0   (0s)
+ LEVEL 2
+  (separation/displacement 0.000905 at rho 2.01e-15: rho reduced and step repeated)
+  creases replaced 48, holes 17, folds per bundle 4, rho 6.05e-19
+  E  bundles that do not exist (order/length): 0; tangency error/D 5.26e-241; max width/length 2.6e-11; shortest remaining fold/length 1.0
+  C  closing of shifts/D 2.78e-255, of forces 1.56e-249
+  S  holes not star-shaped: 0 (min sin of fan angle 2.11e-11); vertices where the new sheet is not a one-to-one graph: 0; frame margin 6.2e-04
+  G  facet pairs without common vertex: 994, min distance/(allowed displacement) = 3, (double precision, only used to choose rho)
+  F  holes without positive forces: 0; min force/bundle force 0.00418
+  new sheet: 405 vertices, 832 creases, 496 facets; facets not convex on paper: 0
+  isometry error 3.22e-235   new force balance 1.05e-247   (0s)   LEVEL OK
+  K  cones for independent forces at the two ends: 832 creases, 0 cones do not exist, max rotation/fold^2 1.28e-5, max width/length 0.001, smallest fold 0.0179
+  D1 star of every interior vertex is a one-to-one graph: 337 vertices, 0 fail, smallest margin 1.9e-07 (4s)
+  D2 all 122760 facet pairs: 3633 undecided in double precision and without common vertex, compared with 250 digits; 960 needed the interval test; INTERSECTING: 0   (4s)
+ LEVEL 3
+  (separation/displacement 0 at rho 2.06e-30: rho reduced and step repeated)
+  creases replaced 832, holes 337, folds per bundle 4, rho 6.86e-38
+  E  bundles that do not exist (order/length): 0; tangency error/D 4.92e-221; max width/length 2.01e-17; shortest remaining fold/length 1.0
+  C  closing of shifts/D 2.12e-248, of forces 1.96e-229
+  S  holes not star-shaped: 0 (min sin of fan angle 3.44e-17); vertices where the new sheet is not a one-to-one graph: 0; frame margin 1.9e-07
+  G  facet pairs without common vertex: 265542, min distance/(allowed displacement) = 0, (double precision, only used to choose rho)
+  F  holes without positive forces: 0; min force/bundle force 5.51e-5
+  new sheet: 6997 vertices, 16128 creases, 9392 facets; facets not convex on paper: 0
+  isometry error 2.36e-198   new force balance 1.23e-227   (10s)   LEVEL OK
+  K  cones for independent forces at the two ends: 16128 creases, 0 cones do not exist, max rotation/fold^2 2.2e-5, max width/length 0.001, smallest fold 0.000623
+  D1 star of every interior vertex is a one-to-one graph: 6737 vertices, 0 fail, smallest margin 8.6e-14 (204s)
+  D2 all 44100136 facet pairs: 986386 undecided in double precision and without common vertex, compared with 250 digits; 44590 needed the interval test; INTERSECTING: 0   (209s)

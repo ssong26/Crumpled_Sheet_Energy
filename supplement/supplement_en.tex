@@ -1,0 +1,590 @@
+% Compile with pdflatex. Needs fig/profile.pdf, fig/casc.pdf and fig/hole.pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,longtable,booktabs,array}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[lemma]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\bxx}{Q}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\vf}{\varphi}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\allowdisplaybreaks
+\sloppy
+\title{Supplement to ``An upper bound $h^{2-\varepsilon}$ for the energy of a crumpled elastic sheet''\\[4pt]\large A second proof of the upper bound for the two-dimensional energy,\\ without the injectivity constraint (the route of the Lean formalization)}
+\author{Siyuan Song}\date{}
+\begin{document}
+\maketitle
+
+\section{What is proved here}
+
+For $u:\R^2\to\R^3$ and $h>0$ let
+\[
+I_h(u;\Omega)=\int_\Omega\Big(\sum_{i,j}(\partial_iu\cdot\partial_ju-\delta_{ij})^2+h^2\sum_{i,j}|\partial_i\partial_ju|^2\Big)dx .
+\]
+
+\begin{theorem}\label{main}
+Let $\Omega\subset\R^2$ be bounded, $r>0$ and $\varepsilon>0$. There are $C>0$ and $h_0>0$ such that for every $0<h<h_0$ there is $u\in C^\infty(\R^2;\R^3)$ with $u(\Omega)\subset B_r(0)$ and $I_h(u;\Omega)\le C\,h^{2-\varepsilon}$.
+\end{theorem}
+
+Theorem \ref{main} has been proved completely in Lean 4 (Mathlib). The theorem is called \lean{Crumple.crumpling\_two\_minus}. It uses only the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and there is no \lean{sorry}. This text presents that proof in a form meant for human readers.
+
+\paragraph{Relation to the paper.}
+The paper and this supplement obtain the same exponent for the energy by different routes. So Lean verifies Theorem \ref{main} and \emph{not} the lemmas of the paper. The paper also contains a written proof that the surface does not intersect itself and of the corresponding statement for the three-dimensional energy of a thin plate. These two points are not part of Theorem \ref{main} and have not been verified in Lean: the maps $u$ of this supplement \emph{may intersect themselves}. If only the energy matters, the construction can be much simpler, and this is why another route was chosen. The constants $C,h_0$ depend on $\varepsilon$, and no numerical values are given. The case of exponent exactly $2$ and lower bounds are not covered either.
+
+\paragraph{How it is written.}
+Short computations are written out step by step. For the following items we give only the data, the conditions to be verified and the reasons, and leave the item-by-item verification to Lean: the check of the cone at each type of vertex of the cascade (end of Section \ref{seccasc}), the estimates at the vertices on the boundary of the hole (Lemma \ref{Gstar}), and the verification of the items of Definition \ref{defreg} for the surface of Section \ref{sechole}. Section \ref{sectable} lists the Lean name or file for each statement; some statements are obtained in Lean by combining several theorems.
+
+\paragraph{Outline of the proof.}
+\begin{enumerate}\itemsep1pt
+\item Smoothing (Section \ref{secred}): it is enough to construct a 1-Lipschitz map $U$ that is isometric almost everywhere, and to control the oscillation of $DU$ on the scale $h$.
+\item Creases (Section \ref{secprof}): every sharp crease can be replaced by three circular arcs of total width of order $w$, with \emph{no change at all} outside this width. The energy per unit length decreases from $h$ to $h^2/w$.
+\item Vertices (Sections \ref{secstar}--\ref{secnet}): only the vertices remain. Suppose that the energy of a single vertex on the unit scale has the exponent $e$. Replace a neighbourhood of the vertex by an isometric origami with many small vertices, and apply the result with exponent $e$ to each small vertex. This gives the exponent
+\[ e'=2-\frac{2-e}{3-e}. \]
+Starting from $e=1$ (sharp creases), after $n$ steps $e=2-\frac1{n+1}$.
+\item This origami (Sections \ref{seccasc}--\ref{sechole}): far away every crease is a bundle of circular arcs of fixed width; towards the vertex the arcs are approximated by creases whose number doubles from row to row; in the centre a hole is cut and replaced by a cone.
+\item The starting point (Section \ref{secmiura}): a very steep Miura origami puts the whole sheet into a small ball.
+\end{enumerate}
+
+\section{Reduction to the oscillation of an isometric origami}\label{secred}
+
+\begin{defn}
+$U:\R^2\to\R^3$ is called an \emph{isometric map} if $|U(x)-U(y)|\le|x-y|$ and $DU(x)^TDU(x)=\Id$ for almost every $x$. Let
+\begin{gather*}
+\osc_hU(x)=\frac1{h^2}\int_{B_h(x)}|DU(t)-DU(x)|^2dt ,\\
+\omega_hU(x)=\operatorname*{ess\,sup}_{t\in B_h(x)}|DU(t)-DU(x)| ,\qquad
+E_h(U;A)=\int_A\omega_hU(x)^2dx .
+\end{gather*}
+Clearly $\osc_hU\le\pi\,\omega_h U^2$.
+\end{defn}
+
+\begin{prop}\label{moll}
+There is an absolute constant $C_*$ such that for every isometric map $U$ and every $h>0$ there is a smooth $u$ with $|u-U|\le h$ and, for almost every $x$,
+\[
+\sum_{i,j}(\partial_iu\cdot\partial_ju-\delta_{ij})^2+h^2\sum_{i,j}|\partial_i\partial_ju|^2\le C_*\,\osc_hU(x).
+\]
+\end{prop}
+\begin{proof}
+Replacing $U$ by $h^{-1}U(h\,\cdot)$ we may assume $h=1$. Let $\phi\ge0$ be smooth with support in the unit disk, $\int\phi=1$, $\phi\le K$ and $|D\phi|\le M'$, and let $u=\phi*U$. Since $U$ is 1-Lipschitz, $|u-U|\le1$.
+
+Fix a point $x$ at which $L:=DU(x)$ exists and $L^TL=\Id$. Let $D=\int_{B_1(x)}|DU(t)-L|dt$. By the Cauchy--Schwarz inequality $D^2\le\pi\,\osc_1U(x)$. Since $\int\phi=1$,
+\[
+Du(x)-L=\int\phi(x-t)\,(DU(t)-L)\,dt,\qquad |Du(x)-L|\le KD .
+\]
+Let $A=Le_i$, $B=Le_j$, $p=\partial_iu(x)$ and $q=\partial_ju(x)$. Since $DU(t)e_i\cdot DU(t)e_j=\delta_{ij}$ almost everywhere,
+\begin{align*}
+\int\phi(x-t)(DU(t)e_i-A)\cdot(DU(t)e_j-B)\,dt&=\delta_{ij}-p\cdot B-A\cdot q+A\cdot B,\\
+(p-A)\cdot(q-B)&=p\cdot q-p\cdot B-A\cdot q+A\cdot B .
+\end{align*}
+Subtracting,
+\[
+p\cdot q-\delta_{ij}=(p-A)\cdot(q-B)-\int\phi(x-t)(DU(t)e_i-A)\cdot(DU(t)e_j-B)\,dt .
+\]
+The first term on the right is at most $K^2D^2\le K^2\pi\osc_1U$ and the second at most $K\osc_1U$. So every component of the strain is at most $(K+K^2\pi)\osc_1U$. This is the key point: the strain is \emph{quadratic} in the oscillation. Moreover $\int D\phi=0$, so
+\[
+|\partial_i\partial_ju(x)|=\Big|\int\partial_j\phi(x-t)(DU(t)-L)e_i\,dt\Big|\le M'D,\qquad |\partial_i\partial_ju|^2\le M'^2\pi\osc_1U .
+\]
+Finally $|DU(t)-L|\le2$ gives $\osc_1U\le4\pi$, so the sum of the squares of the strain components is at most $4(K+K^2\pi)^2\cdot4\pi\,\osc_1U$. We can take $C_*=16\pi(K+K^2\pi)^2+4M'^2\pi$.
+\end{proof}
+
+So Theorem \ref{main} is reduced to the following: for all $R,r,\varepsilon$ there is $C$ such that for every $0<h\le1$ there is an isometric map $U$ with $|U|\le r$ on $B_R$ and $E_h(U;B_R)\le Ch^{2-\varepsilon}$. Applying this with $r/2$ and taking $h_0\le r/2$ we obtain Theorem \ref{main}. Creases and vertices need not be smoothed separately.
+
+\section{One crease: a bundle of arcs without displacement}\label{secprof}
+
+A crease joins two flat plates. Take unit vectors $m,k$ in space, perpendicular to each other and to the crease, such that the images of the direction $n$ in the sheet perpendicular to the crease are $\cos\frac\vf2\,m\mp\sin\frac\vf2\,k$ on the two plates ($y>0$ and $y<0$), where $\vf\in(0,\pi)$ is the fold angle. The cross-section $g_xm+g_zk$ is described by the tangent angle $\psi(y)$, where $y$ is the signed distance from the crease:
+\[
+g_x'=\cos\psi,\qquad g_z'=\sin\psi .
+\]
+The sharp crease is $\psi=\frac\vf2$ ($y<0$), $\psi=-\frac\vf2$ ($y>0$). If it is replaced by one circular arc, the plates on the two sides are translated. We use instead three arcs, on which the tangent angle $\psi$ changes, in the direction of increasing $y$, by $+\frac\vf4,\ -\frac{3\vf}2,\ +\frac\vf4$ (the sum is $-\vf$, as for the sharp crease). Then the translation can be made exactly zero.
+
+\begin{figure}[h]\centering\includegraphics[width=.88\textwidth]{fig/profile.pdf}
+\caption{Left: the tangent angle $\psi$. Right: the cross-section (solid) coincides with the sharp crease (dashed) outside the bundle. Drawn for $\vf=1.6$.}\end{figure}
+
+More precisely, fix $M\ge23$ (later an integer). The slope on all three arcs has absolute value $\kappa=\frac{\vf}{8M}$. The middle arc occupies $|y|\le6M$ with $\psi=-\kappa y$; then there is a straight part of length $d$ with $|\psi|=\frac{3\vf}4$; the outer arcs have length $2M$, and $|\psi|$ decreases from $\frac{3\vf}4$ to $\frac\vf2$. The half width is $W=8M+d$.
+
+\begin{lemma}\label{prof}
+Let
+\[
+d=\frac{8M}\vf\cdot\frac{2\sin\frac{3\vf}4-\sin\frac\vf2-\vf\cos\frac\vf2}{\cos\frac\vf2-\cos\frac{3\vf}4}.
+\]
+Then the cross-section coincides exactly with the sharp crease for $|y|\ge W$. Moreover $\frac{4M}{15}\le d$, $W\le36M$, $|\psi|\le\vf$ and $|\psi'|\le\kappa$.
+\end{lemma}
+\begin{proof}
+The horizontal displacement is zero if and only if $\int_0^W\cos\psi\,dy=W\cos\frac\vf2$. The three parts of the left-hand side are
+\[
+\int_0^{6M}\cos\kappa y\,dy=\frac{8M}\vf\sin\frac{3\vf}4,\qquad d\cos\frac{3\vf}4,\qquad \frac{8M}\vf\Big(\sin\frac{3\vf}4-\sin\frac\vf2\Big).
+\]
+So the condition is
+\[
+\frac{8M}\vf\Big(2\sin\frac{3\vf}4-\sin\frac\vf2\Big)+d\cos\frac{3\vf}4=(8M+d)\cos\frac\vf2 ,
+\]
+and solving for $d$ gives the formula. $\psi$ is odd, so $g_x$ is odd and $g_z$ is even. So the heights on the two sides are the same, and with a suitable vertical constant both sides coincide with the sharp crease. Let $\mathrm n,\mathrm d$ be the numerator and the denominator. For $0<\vf<\pi$
+\[
+\frac{\vf^3}{192}\le \mathrm n\le\frac{\vf^3}{12},\qquad \frac{\vf^2}{40}\le \mathrm d=2\sin\frac{5\vf}8\sin\frac\vf8\le\frac{5\vf^2}{32}.
+\]
+So $d\ge\frac{8M}\vf\cdot\frac{\vf}{30}=\frac{4M}{15}$, $d\le\frac{8M}\vf\cdot\frac{10\vf}3=\frac{80M}3$ and $W\le36M$.
+\end{proof}
+
+Scaling the cross-section by the factor $w$ and translating it along the crease we obtain the \emph{bundle of width $w$}; $w=0$ means the sharp crease. It is an isometric map. On a part of length $2L$, $\omega_h$ is nonzero only in $|y|\le wW+h$, where the Lipschitz constant of $D U$ is at most $\frac{\vf}{Mw}$. Hence
+\begin{equation}\label{Ebundle}
+E_h\le\Big(\frac{\vf h}{Mw}\Big)^2\cdot4L(wW+h)\quad(w>0),\qquad E_h\le\vf^2\cdot4Lh\quad(w=0).
+\end{equation}
+For $w\ge h$ the first bound is of order $\vf^2Lh^2/w$.
+
+\section{The normal form of a vertex}\label{secstar}
+
+If the creases are very shallow and very long, all estimates are uniform only in anisotropic coordinates. Let $0<\theta\le1$ (the order of the slopes) and $l\ge1$ (the aspect ratio). A quintuple $P=(a,b,X,Y,Z)$ represents a point in the sheet and a point in space:
+\[
+\mathrm{ph}(P)=(l a,\ b),\qquad \mathrm{sp}(P)=\Big(la+\frac{\theta^2}lX,\ b+\theta^2Y,\ \theta Z\Big).
+\]
+Let $\mu=\theta^2$, $\nu=\theta^2/l^2$, $\Delta=P-Q$, and
+\begin{equation}\label{NN}
+\NN(P,Q)=2\Delta a\,\Delta X+2\Delta b\,\Delta Y+\Delta Z^2+\mu\,\Delta Y^2+\nu\,\Delta X^2 .
+\end{equation}
+Expanding, we obtain
+\[
+|\mathrm{sp}(P)-\mathrm{sp}(Q)|^2-|\mathrm{ph}(P)-\mathrm{ph}(Q)|^2=\theta^2\,\NN(P,Q).
+\]
+So $\NN(P,Q)=0$ means that the segment $PQ$ has the same length in the sheet and in space. This equation has a limit as $\theta\to0$, and this is the source of all uniform estimates. The bilinear form of $\NN(P,0)$ is denoted by $\ip PQ$.
+
+\begin{defn}\label{defstar}
+A \emph{star} is a finite set of rays $P_v$ in counterclockwise cyclic order, each with a width coefficient $\kappa_v$, some of them marked as ``true creases'', such that $\ip{P_v}{P_v}=0$, $\NN(P_v,P_{v+1})=0$, the areas $a_vb_{v+1}-b_va_{v+1}$ of adjacent rays are positive, and the sectors cover the plane exactly once. The corresponding \emph{cone} is, on each sector, the linear isometry that maps $\mathrm{ph}(P_v)$ to $\mathrm{sp}(P_v)$.
+
+A star belongs to the \emph{class} $\mathcal C(c;\theta,l)$ if the number of rays is at most $1/c$, the absolute values of the coordinates are at most $1/c$, $c\le\kappa_v\le1$, and the areas of adjacent rays are at least $c$; there is at least one true crease, and each true crease has $|a_v|\ge c$ and fold angle $c\theta\le\vf_v\le\pi-c$; the other rays are not folded; and there is a purely spatial vector $N=(0,0,X,Y,Z)$ with coordinates at most $1/c$ such that
+\begin{equation}\label{hem}
+\ip{P_v}N\ge c\qquad\text{for all }v .
+\end{equation}
+\end{defn}
+Condition \eqref{hem} says that all creases lie in an open half space. The fold angles can be computed from the adjacent rays: if $A_v$ are the areas of adjacent rays, then
+\begin{equation}\label{nncos}
+-\theta^2\,\NN(P_{v-1},P_{v+1})\Big(a_v^2+\frac{b_v^2}{l^2}\Big)=2A_{v-1}A_v(1-\cos\vf_v).
+\end{equation}
+The constants of the class also give $|L_v-J|\le12c^{-3}\theta$ and $\vf_v\le48c^{-3}\theta$, where $L_v$ is the linear map of the cone on a sector and $J$ is the horizontal embedding $(x_1,x_2)\mapsto(x_1,x_2,0)$.
+
+Let $\bxx(l,\rho)=\{|x_1|\le l\rho,\ |x_2|\le\rho\}$. If outside $\bxx(l,r)$ the map $U$ equals the cone with every true crease replaced by a bundle of width $w\kappa_v$, we write $U\in\mathrm{Out}(w,r)$.
+
+\begin{defn}\label{defgood}
+An exponent $e$ is called \emph{admissible} if there is $\gamma\in[0,1)$ and for every $c>0$ there are $C$ and $\delta\ge0$ (either $\delta=0$ and $e\le1$, or $\delta>0$ and $\gamma\le2-e$; and $4c^{-3}\cdot36M\delta\le\frac12$) such that for every star in $\mathcal C(c;\theta,l)$ and every $0<h\le1$ there is an isometric map $U\in\mathrm{Out}(\delta h^\gamma,\tfrac12)$ with
+\[
+|DU-J|\le C\theta,\qquad E_h(U;\bxx(l,1))\le C\,\theta^2\,l\,h^{e}.
+\]
+\end{defn}
+$C$ does not depend on $\theta,l$. The factor $\theta^2l$ on the right is essential: arbitrarily small $\theta$ and arbitrarily large $l$ occur in the doubling cascade.
+
+\begin{lemma}\label{good1}$e=1$ is admissible.\end{lemma}
+\begin{proof}
+Let $U$ be the cone itself and $\delta=0$. $\omega_hU$ is nonzero only in the $h$ neighbourhood of a true crease, where it is at most $24c^{-3}\theta$. In $\bxx(l,1)$ the neighbourhood of each crease has area at most $8lh$, and there are at most $1/c$ creases, so $E_h\le C\theta^2lh$.
+\end{proof}
+
+\section{The iteration}\label{seciter}
+
+\begin{defn}\label{defunit}
+We say that the \emph{unit step} holds for the exponent $e$ if for all $c$ and $R_0$ there are $R\ge R_0$ and $C$ such that for every star in $\mathcal C(c;\theta,l)$ and every $0<h\le1$ there is an isometric map $U\in\mathrm{Out}(1,\frac R2)$ with $|DU-J|\le C\theta$ and $E_h(U;\bxx(l,R))\le C\theta^2lh^e$.
+\end{defn}
+The difference from Definition \ref{defgood} is that the width of the bundles outside is fixed to be $1$, independently of $h$.
+
+\begin{prop}\label{iter}
+Let $1\le e<2$ and suppose that the unit step holds for $e$. Then $e'=2-\dfrac{2-e}{3-e}$ is admissible.
+\end{prop}
+\begin{proof}
+Let $\gamma=\frac{2-e}{3-e}\in(0,1)$, $\delta=\frac1{2R}$ and $s=\delta h^\gamma$. Let $U_1$ be the map of the unit step for the thickness $\min(1,h/s)$ and let $U(x)=sU_1(x/s)$. Then $U\in\mathrm{Out}(s,sR/2)$ and $sR\le\frac12$; if $R_0$ is large, the smallness condition in Definition \ref{defgood} holds.
+
+First let $h\le s$. The energy scales as $E_h(sU_1(\cdot/s);sA)=s^2E_{h/s}(U_1;A)$, so in $\bxx(l,sR)$
+\[
+E_h\le s^2\cdot C\theta^2l\,(h/s)^e\le C'\theta^2l\,h^{\gamma(2-e)+e} .
+\]
+In the rest of $\bxx(l,1)$ there are only bundles of width about $s$, and by \eqref{Ebundle} (the fold angles are at most $C\theta$, the lengths at most $Cl$, and there are at most $1/c$ of them)
+\[
+E_h\le C\theta^2l\,\frac{h^2}s=C\delta^{-1}\theta^2l\,h^{2-\gamma}.
+\]
+From $\gamma(3-e)=2-e$ we get $\gamma(2-e)+e=2-\gamma$, so both parts have the same exponent $2-\gamma=e'$. If $h>s$, then $h$ has a positive lower bound that depends only on $\delta,\gamma$, and it is enough to use $\omega_hU\le2C\theta$. Here $\gamma=2-e'$, as required in the definition.
+\end{proof}
+
+If $2-e=\frac1{n+1}$, then $\gamma=\frac{1/(n+1)}{1+1/(n+1)}=\frac1{n+2}$. So it is enough to prove, for all $1\le e<2$, that if $e$ is admissible, then the unit step holds for $e$. By induction, starting from Lemma \ref{good1}, we then obtain
+\begin{equation}\label{allgood}
+2-\frac1{n+1}\ \text{is admissible for every }n\ge0.
+\end{equation}
+
+\section{Replacing all vertices at once}\label{secnet}
+
+A star is called a \emph{straight crease} if it has exactly two true creases, whose directions are opposite both in the sheet and in space, with equal width coefficients, and the corresponding cone consists of two half planes folded along a line. The two crease rays of a straight crease do not lie in an open half space, so it does not belong to the class $\mathcal C$ and has to be treated separately. All conditions in the definition of the class except the half-space condition (the number of rays, the coordinates, the areas, the width coefficients, $|a_v|\ge c$ and the bounds for the fold angles of true creases) are still required for it.
+\begin{defn}\label{defnet}
+A \emph{net} consists of an isometric map $K$, a closed null set $\Lambda$ and countably many vertices $w$. Every vertex carries an orientation-preserving similarity (with scale $t_w$; in the sheet it is a composition of a translation, a rotation and a dilation, without reflection) and a star $T_w$ with parameters $(\theta'_w,l'_w)$ and constant $c$, which either belongs to the class $\mathcal C(c;\theta'_w,l'_w)$ or is just a straight crease. The other end of every true crease is another vertex $w'$. It is also a true crease of $w'$, whose other end, seen from $w'$, is $w$, and the scales at the two ends satisfy $t_w\le c^{-1}t_{w'}$. On the star-shaped set $\{g_w\le1\}$ the map $K$ is the cone (transformed by the similarity), where $g_w$ is the gauge function with $g_w(\alpha P_v+\beta P_{v+1})=\alpha+\beta$ on every sector. Let $b_w=1-g_w$. We require $\sum_w\max(0,b_w)\le1$.
+\end{defn}
+For a triangulation, $\max(0,b_w)$ is the hat function of the vertex $w$. $\Lambda$ is the set where the vertices accumulate.
+
+\begin{defn}\label{defreg}
+A net is \emph{regular} for $(\theta,e,l)$ if (with the same $c$ in all inequalities)
+\begin{itemize}\itemsep0pt
+\item $t_w\le c^{-1}$, $\theta'_w\le c^{-1}\theta\,t_w$ and $|DK-J|\le c^{-1}\theta$;
+\item if $w$ is just a straight crease, the scales at the other ends of its true creases are at least $t_w$;
+\item the hats are locally finite outside $\Lambda$; if $b_w(y)>0$ and $x\in\Lambda$, then $t_w\le c^{-1}|x-y|$ and $t_wl'_w\le A_x|x-y|$;
+\item if $b_w(x)>0$ and $b_u(y)>0$, then $t_w\le c^{-1}(t_u+|x-y|)$;
+\item almost everywhere $|DK(t)-DK(x)|\le c^{-1}\theta(|t-x|+\sigma(x)+\sigma(t))$, where, if $\sigma(x)>0$, there is a vertex $w$ with $b_w(x)>0$ and $\sigma(x)\le t_w$;
+\item if $x\notin\Lambda$ and all hats are $\le\frac38$ at $x$, then $|DK(y)-DK(x)|\le c^{-1}\theta|y-x|$ for $y$ near $x$;
+\item for every $\rho$, summing over all vertices with $b_w\ge\frac14$ somewhere in $\bxx(l,\rho)$,
+\begin{equation}\label{sum}
+\sum_wt_w^{4-e}\,l'_w\le c^{-1}l(1+\rho^2).
+\end{equation}
+\end{itemize}
+\end{defn}
+
+\begin{prop}\label{net}
+Let $e<2$ be admissible and $c\in(0,1]$. There is $C$ such that for every regular net and $0<h\le1$ there is an isometric map $U$ with $U=K$ wherever all $b_w\le0$, $|DU-J|\le C\theta$, and $E_h(U;\bxx(l,\rho))\le C(1+\rho^2)\theta^2l\,h^e$.
+\end{prop}
+\begin{proof}
+\emph{Widths.} For a vertex of scale $t$ let $f(t)=t\,\min(h/t,h_0)^\gamma$, where $h_0$ is a small number that depends only on $c$. The crease joining $w$ and $w'$ gets the common width $\delta\min(f(t_w),f(t_{w'}))$. For this purpose the width coefficient of this crease at $w$ is \emph{redefined} as $\min(1,f(t_{w'})/f(t_w))$, and the original $\kappa_v$ is not used. Since $t_w,t_{w'}$ are comparable, it has a positive lower bound that depends only on $c$, and the star still belongs to the class (with a slightly worse constant). At a straight-crease vertex the coefficients on the two sides must be equal: by the second item of Definition \ref{defreg} the scales at both ends are at least $t_w$, and $f$ is monotone, so both coefficients are $1$.
+
+\emph{Replacement.} By an additional scaling, the definition of admissibility can be put into a form in which the modified region is arbitrarily small and the window arbitrarily large; for straight creases we use the bundle directly. For every $w$ take the replacement map for the thickness $\min(h/t_w,h_0)$ and transform it back by the similarity. We denote it by $U_w$. Since $h_0$ is small, the widths of the bundles are small compared with $t_w$. Let
+\[
+U=U_w\ \text{on}\ \{b_w>\tfrac3{16}\},\qquad U=K\ \text{elsewhere}.
+\]
+
+\emph{$U$ is well defined.} Let $3/16\le b_w(x)\le13/16$. Then $x$ has some distance from the centre and from the outer boundary, so either $U_w(x)=K(x)$, or $x$ lies in the bundle of a true crease. In the latter case the other end $w'$ of the crease satisfies $b_{w'}(x)\ge1-b_w(x)-\frac1{32}$, because the two hats add up to $1$ on the crease and the bundle is very narrow. Now let $w\ne u$ and $b_w(x),b_u(x)\ge\frac3{16}$. By $\sum\max(0,b)\le1$ both are at most $\frac{13}{16}$. If $x$ lies in a bundle of $w$ and $u\ne w'$, then $b_w+b_{w'}+b_u\ge1-\frac1{32}+\frac3{16}>1$, a contradiction. So $u=w'$, and the two maps are bundles of the same width on the same crease and are equal. If $x$ lies in no bundle of either, both maps equal $K$. In the same way, $U=K$ wherever all hats are $\le\frac38$: if $x$ lies in a bundle of $w$, then $b_w+b_{w'}\ge\frac{31}{32}$, and one of the two is greater than $\frac38$.
+
+\emph{$U$ is isometric.} Outside $\Lambda$ the map $U$ is locally equal to some $U_w$ or to $K$, so it is locally 1-Lipschitz and isometric almost everywhere. On $\Lambda$ we have $U=K$, and $|U_w-K|\le8c^{-1}t_wl'_w\le C_x|x-y|$, so $U$ is continuous at the points of $\Lambda$. For a segment that does not meet $\Lambda$ we use the local estimate. If it meets $\Lambda$, we use that $K$ is 1-Lipschitz between the first and the last intersection point, and the local estimate and continuity on the two end parts. So $U$ is 1-Lipschitz.
+
+\emph{Energy, large vertices.} Fix a small number $\xi\le h_0$ that depends only on $c$, such that $b_w$ changes by less than $\frac1{16}$ within the distance $\xi t_w$ (the Lipschitz constant of $b_w$ is at most $4c^{-2}/t_w$). If $h\le\xi t_w$, the $h$ neighbourhood of $\{b_w\ge\frac14\}$ lies in $\{b_w>\frac3{16}\}$, where $U=U_w$. By admissibility and scaling
+\[
+E_h(U;\{b_w\ge\tfrac14\})\le t_w^2\cdot C\theta_w'^2\,l'_w\Big(\frac h{t_w}\Big)^e\le C\theta^2h^e\,t_w^{4-e}l'_w ,
+\]
+and summing with \eqref{sum} we obtain $C(1+\rho^2)\theta^2lh^e$.
+
+\emph{Energy, all other points.} Suppose that $b_w(x)<\frac14$ for all vertices with $h\le\xi t_w$. We show that $\omega_hU(x)\le C\theta h$. If all hats met by $B_h(x)$ satisfy $t_w\le C_1h$, then $|DU-DK|\le C\theta t_w\le C\theta h$ and $\sigma\le C_1h$, and the claim follows from the gradient condition. Otherwise there is a large vertex with $t_w>C_1h$. If $C_1$ is large, then by the fourth item \emph{all} hats met by $B_h(x)$ come from vertices with $h\le\xi t_u$, and by the third item $B_h(x)$ does not meet $\Lambda$. These hats are less than $\frac14$ at $x$ and less than $\frac38$ in $B_h(x)$, so $U=K$ there, and by the estimate of the sixth item near every point of $B_h(x)$ the Lipschitz constant of $DK$ in this ball is $c^{-1}\theta$. So this part of the energy is at most $C\theta^2h^2\cdot4l\rho^2\le C\rho^2\theta^2lh^e$.
+\end{proof}
+
+\begin{prop}\label{surf}
+There is an integer $M\ge23$ such that for every $e\le2$ the following holds: for every $c>0$ and $R_0$ there are $R\ge R_0$ and $c'>0$ such that for every star in $\mathcal C(c;\theta,l)$ there is a net with constant $c'$ that is regular for $(\theta,e,l)$, with $K\in\mathrm{Out}(1,\frac R2)$ and all $b_w\le0$ outside $\bxx(l,\frac R2)$.
+\end{prop}
+
+Propositions \ref{surf} and \ref{net} immediately show that if $e<2$ is admissible, then the unit step holds for $e$, and hence \eqref{allgood}. Sections \ref{seccasc} and \ref{sechole} prove Proposition \ref{surf}. Note that $K$ depends only on the star and not on $h$.
+
+\section{The doubling cascade}\label{seccasc}
+
+The goal is an isometric origami that on one side is a cylindrical arc (with turning angle $2b$ per cell, and a flat plate for $y\le0$) and that to the left merges row by row into finitely many creases.
+
+\subsection{The relation between rows}
+Let
+\[
+\mathrm{up}(a,b,X,Y,Z)=\Big(\tfrac{23}{64}+\tfrac56a,\ \tfrac b2,\ \tfrac3{40}X,\ \tfrac Y8,\ \tfrac Z4\Big).
+\]
+Since $\frac56\cdot\frac3{40}=\frac1{16}$, \eqref{NN} gives directly
+\begin{equation}\label{up}
+\NN_{\mu,\nu}(\mathrm{up}P,\mathrm{up}Q)=\tfrac1{16}\,\NN_{\mu/4,\,9\nu/100}(P,Q).
+\end{equation}
+So row $j$ can be solved in its own coordinates, with half angle $b_j=b/2^j$, $\nu_j=(9/100)^j\nu$ and $\mu_j=b_j^2$, and then be put into place with $\mathrm{up}^j$. The ratio of the lengths of successive rows is $\frac56$ and the ratio of the cell widths is $\frac12$. The horizontal coordinates converge to the fixed point $a=\frac{69}{32}$ of $\mathrm{up}$.
+
+\begin{figure}[h]\centering\includegraphics[width=.95\textwidth]{fig/casc.pdf}
+\caption{Creases of the cascade in the sheet (numerical solution, $b=0.1$, $l=1$, first 6 rows only). At the bottom is the flat plate, the dashed line on the right is the limit position, and the dotted line on the left is the starting line used later.}\label{figcasc}\end{figure}
+
+\subsection{Interior vertices}
+The axis of the cylinder is at height $1/b$. We describe points of the cross-section by the angle $f$ and the (normalized) distance $r$ from the axis:
+\[
+\mathrm{ring}(r,f;a,y,X)=\Big(a,\,y,\,X,\,\frac{r\sin f-by}{b^3},\,\frac{1-r\cos f}{b^2}\Big).
+\]
+Expanding with $\mu=b^2$ and using the addition formula for $\cos(f-f')$,
+\begin{equation}\label{ring}
+\NN=2\Delta a\Delta X+\nu\Delta X^2+\frac{r^2+r'^2-2rr'\cos(f-f')-b^2\Delta y^2}{b^4}.
+\end{equation}
+Let $r_-(b)=\dfrac{b\cos b}{\sin b}$ and $r_+(b)=\dfrac b{\sin b}$. The interior vertices of a row are ($i$ an integer)
+\begin{align*}
+A_i&=\mathrm{ring}\big(r_-(b),(2i{+}1)b;\,0,\,2i{+}1,\tfrac{40}{37}\big), & A'_i&=\mathrm{ring}\big(r_+(\tfrac b2),(2i{+}1)b;\,a_{A'},\,2i{+}1,\tfrac3{37}\big),\\
+B_i&=\mathrm{ring}\big(r_+(b),2ib;\,a_B,\,2i,\tfrac{40}{37}\big), & B'_i&=\mathrm{ring}\big(r_+(\tfrac b2),2ib;\,a_{B'},\,2i,\tfrac3{37}\big),
+\end{align*}
+where
+\begin{align*}
+a_{A'}&=\frac12\Big(\nu+\frac{(r_-(b)-r_+(b/2))^2}{b^4}\Big),\\
+a_{B'}&=\frac12\Big(\nu+\frac{r_-(b)^2+r_+(b/2)^2-2r_-(b)r_+(b/2)\cos b-b^2}{b^4}\Big),\\
+a_B&=a_{B'}-\frac12\Big(\nu+\frac{(r_+(b)-r_+(b/2))^2}{b^4}\Big).
+\end{align*}
+
+\begin{lemma}\label{bulk}
+The following segments have equal length in the sheet and in space ($\NN=0$): within a row $A_iB_i$, $A_iB_{i+1}$, $A_iB'_i$, $A_iB'_{i+1}$, $A'_iB'_i$, $A'_iB'_{i+1}$, $A_iA'_i$, $B_iB'_i$; from row $j$ to row $j+1$ (the latter with superscript $+$) $A'_iA^+_{2i}$, $A'_iA^+_{2i+1}$, $B'_iA^+_{2i}$, $B'_{i+1}A^+_{2i+1}$, $A'_iB^+_{2i+1}$, $B'_iB^+_{2i}$.
+\end{lemma}
+\begin{proof}
+By \eqref{up} the $X$ coordinate of the next row is $\frac3{40}\cdot\frac{40}{37}=\frac3{37}$, the same as for $A',B'$. So $\Delta X=0$ for the segments between rows and for segments of the kinds $A_iB_i$ and $A'_iB'_i$, and in \eqref{ring} only the condition on the length of the chord remains. It follows from
+\[
+r_-^2+r_+^2-2r_-r_+\cos b=\frac{b^2}{\sin^2b}(\cos^2b+1-2\cos^2b)=b^2 ,
+\]
+\[
+2r_+(\tfrac b2)^2(1-\cos b)=\frac{b^2/4}{\sin^2(b/2)}\cdot4\sin^2\tfrac b2=b^2
+\]
+and the first identity with $b$ replaced by $\frac b2$. The segments $B'_iB^+_{2i}$ and $A'_iB^+_{2i+1}$ between rows at the same angle also have the same radius, so the claim is obvious for them. For the other three kinds $A_iA'_i$, $A_iB'$, $B_iB'_i$ we have $\Delta X=\pm\frac{37}{37}=\pm1$, and \eqref{ring} is zero exactly by the definition of $a_{A'},a_{B'},a_B$.
+\end{proof}
+
+As $b\to0$ and $\nu\to0$ the coordinates have finite limits (Table \ref{tab}), which is proved with the Taylor remainders of $\sin$ and $\cos$. The limit is not degenerate; this is the use of the coordinates \eqref{NN}.
+
+\begin{table}[h]\centering\renewcommand{\arraystretch}{1.35}
+\caption{Limit coordinates of the vertices of a row ($A_0,A'_0,B_1,B'_1$, the edge vertex $C$ and the plate vertex $P$)}\label{tab}\vspace{4pt}
+\begin{tabular}{c|ccccc}\toprule
+ & $a$ & $b$ & $X$ & $Y$ & $Z$\\\midrule
+$A_0$ & $0$ & $1$ & $\frac{40}{37}$ & $-\frac12$ & $\frac56$\\
+$A'_0$ & $\frac9{128}$ & $1$ & $\frac3{37}$ & $-\frac18$ & $\frac{11}{24}$\\
+$B_1$ & $-\frac18$ & $2$ & $\frac{40}{37}$ & $-1$ & $\frac{11}6$\\
+$B'_1$ & $-\frac{15}{128}$ & $2$ & $\frac3{37}$ & $-\frac54$ & $\frac{47}{24}$\\
+$C$ & $-\frac3{16}$ & $\frac58$ & $\frac{46}{111}$ & $-\frac16$ & $\frac56$\\
+$P$ & $-\frac{89}{2208}$ & $-\frac{485}{444}$ & $0$ & $0$ & $0$\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Edge vertices: solving all rows at once}
+Where the cylinder meets the flat plate, every row has an edge vertex $C_j$ (in row coordinates; $a=-\frac3{16}$ is fixed and the other four coordinates are unknown) that satisfies the four equations
+\begin{equation}\label{Ceq}
+\NN(C_j,A_0)=\NN(C_j,A'_0)=\NN(C_j,A_0^+)=0,\qquad \NN\big(C_j,\mathrm{up}(C_{j+1})\big)=0 .
+\end{equation}
+The last equation couples all rows. For the limit parameters there is an exact solution: every row takes the rational point $C$ of Table \ref{tab}.
+
+\begin{lemma}\label{rows}
+For every $r_0>0$ there is $\beta>0$ such that for $b\le\beta$ and $\nu\le\beta$ the system \eqref{Ceq} has a solution for all $j\ge0$, and every $C_j$ (in row coordinates) has distance at most $r_0$ from the limit $C$.
+\end{lemma}
+\begin{proof}
+Multiply the four equations by an invertible matrix with constant coefficients (the inverse of the derivative with respect to $C_j$ at the limit point) and write them in fixed-point form $s_j=G(s_j,s_{j+1},p_j)$, where $s_j$ is the deviation, $p_j$ are the parameters of row $j$, and $G(0,0,0)=0$. A direct computation shows that at the origin $\partial_{s_j}G=0$, while $\partial_{s_{j+1}}G$ is a matrix of rank one whose only nonzero eigenvalue is $\frac{241}{532}$. In the original coordinates $(b,X,Y,Z)$ its norm for the maximum norm is greater than $1$ (the sum of the absolute values in the second row is about $1.86$), so we change coordinates: $s=T\tilde s$, where the first column of $T$ is the eigenvector and the other three span the kernel, for example
+\[
+T=\begin{pmatrix}\frac{54}{67}&-\frac{45}{112}&\frac{15}{28}&\frac{15}7\\ \frac{208}{201}&1&0&0\\ \frac{40}{201}&0&1&0\\ 1&0&0&1\end{pmatrix},\qquad
+T^{-1}(\partial_{s_{j+1}}G)T=\operatorname{diag}\big(\tfrac{241}{532},0,0,0\big).
+\]
+From now on the norm of $s_j$ is the maximum norm of $\tilde s_j$, which differs from the original norm only by constant factors. Near the origin the Lipschitz constant of $G$ with respect to $(s_j,s_{j+1})$ is $q<1$, and $|G(0,0,p)|\le(1-q)r_0$ if $|p|$ is small. Now apply the contraction mapping principle in $\ell^\infty$. The parameters $p_j$ only decrease with $j$, so $\beta$ does not depend on $j$.
+\end{proof}
+
+For the points $(a,b,0,0,0)$ of the flat plate, $\NN$ with respect to $C$ is a function of \emph{first degree} in $(a,b)$:
+\[
+\NN\big((a,b,0,0,0),C\big)=2\Big(X_Ca_C+Y_Cb_C+\tfrac12(Z_C^2+\mu Y_C^2+\nu X_C^2)-X_Ca-Y_Cb\Big).
+\]
+The plate vertex $P_j$ is defined as the intersection of the two lines of points that have equal lengths to $C_j$ and to $\mathrm{up}(C_{j+1})$; the determinant in the limit is $-\frac{23}{6660}\ne0$. All segments within the flat plate have equal lengths.
+
+\subsection{The cascade is an isometric map}
+The vertices are joined to triangles: triangles in the flat plate, $P_jP_{j+1}C_{j+1}$, $P_{j}C_{j+1}C_{j}$, $C_jC_{j+1}A_0^{+}$, $C_jA_0^+A'_0$, $C_jA'_0A_0$; in the interior $B_iB'_iA_i$, $B'_iA'_iA_i$, $A_iA'_iB'_{i+1}$, $A_iB'_{i+1}B_{i+1}$; and six kinds between two rows ($k=2i$, and $+$ denotes the next row)
+\begin{gather*}
+(B'_i,A^+_k,A'_i),\quad(B'_i,B^+_k,A^+_k),\quad(A'_i,A^+_k,B^+_{k+1}),\\
+(A'_i,B^+_{k+1},A^+_{k+1}),\quad(A'_i,A^+_{k+1},B'_{i+1}),\quad(B'_{i+1},A^+_{k+1},B^+_{k+2}),
+\end{gather*}
+where $i\ge1$ for $B_i,B'_i$ and $i\ge0$ for $A_i,A'_i$; for $i=0$ only the four kinds that do not contain $B'_0$ are used. In the limit all triangles have positive oriented area, and the order of the horizontal coordinates of the vertices in a row is also strict. By continuity these are uniformly positive for small $r_0$. So between each pair of adjacent horizontal coordinates the creases are ordered from bottom to top (only finitely many within any bounded height), two adjacent ones have a common end point, and the triangles do not overlap and fill the region $a_0\le a<\frac{69}{32}$. The sides of every triangle have equal lengths in the sheet and in space, so the piecewise affine map $\Phi$ is isometric on every piece. Adding up along segments in a convex region we see that $\Phi$ is 1-Lipschitz.
+
+\begin{lemma}
+If $\Phi$ is extended to $a\ge\frac{69}{32}$ by the cylinder (the flat plate for $y\le0$ and an arc of radius $1/b$ for $y>0$, with generators in the direction of $a$), it is still 1-Lipschitz.
+\end{lemma}
+\begin{proof}
+The cross-section coordinates of the vertices $A_i$ of row $j$ are $\big(\frac{r_-(b_j)\sin f}b,\frac{1-r_-(b_j)\cos f}b\big)$ with $f=(2i{+}1)b_j$, and $r_-(b_j)\to1$. So these vertices converge to the corresponding points of the cylinder and are dense in the part $y\ge0$ of the limit line $\{a=\frac{69}{32}\}$; the part $y\le0$ is given by the flat plate. For $z$ on the left and $w$ on the limit line, passing to the limit in the 1-Lipschitz property of $\Phi$ we get $|\Phi(z)-\mathrm{cyl}(w)|\le|z-w|$. If $w$ is to the right of the line, let $w_0$ be the intersection of the segment $zw$ with the limit line and add the two parts: $|z-w_0|+|w_0-w|=|z-w|$. (In Lean this lemma is stated only for points with vertical coordinate $\ge-3$. For $y\le0$ everything is one flat plate, a segment that crosses $y=-3$ is divided into two parts, and the constant is still $1$.)
+\end{proof}
+
+\paragraph{A complete bend.} For a positive integer $N$ all points on the line $y=N$ are mapped into the plane through the axis of the cylinder at the angle $bN$ ($A'_i,B_i,B'_i$ all lie in the planes at the corresponding angles). With the reflection in $y=N$ in the sheet and the reflection in this plane in space we extend the part $y\le N$ to $y\ge N$. We obtain a bend with total turning angle $2Nb$ and flat plates on both sides, which is still 1-Lipschitz.
+
+Let $b=\frac\vf{8M}$ and join three bends with $N=M,6M,M$ according to the cross-section of Section \ref{secprof}: the turning angles are $\frac\vf4,\frac{3\vf}2,\frac\vf4$ with alternating directions. Every bend needs flat plates of width $3$ on both sides, and the straight parts have length $d\ge\frac{4M}{15}>6$, which is just enough; this is the reason for $M\ge23$. We also choose $M$ such that $\frac\pi{8M}\le\beta$; then the construction works for all $\vf\in(0,\pi)$. We obtain a \emph{strip} $K_{\vf,k}$ with length parameter $k\ge1$. It is 1-Lipschitz on $\frac k8\le x_1$, \emph{exactly} equal to the bundle of width 1 for $x_1\ge\frac{69}{32}k$, and exactly equal to two flat plates outside the width of the bundle.
+
+\subsection{The classes of the vertices and the sum}
+In row coordinates every vertex of row $j$ is a star with parameters $\theta'=b/2^j$, $l'=(\frac53)^jk$ and scale $2^{-j}$. The reason is that $\mathrm{up}^j$ transforms difference vectors by
+\[
+\mathrm{ph}_k(\mathrm{up}^jP-\mathrm{up}^jQ)=2^{-j}\,\mathrm{ph}_{(5/3)^jk}(P-Q)
+\]
+($(5/6)^j=2^{-j}(5/3)^j$), and similarly for the points in space. $\theta',l'$ change with the row, but in row coordinates there are only finitely many kinds of stars, all close to the limit stars.
+
+\begin{lemma}\label{vd}
+There is one $c_0>0$ such that for all rows, all $b\le\beta$ and all $k\ge1$ the vertices of the cascade belong to $\mathcal C(c_0;\theta',l')$. Here the cascade is the solution fixed above, and the vertices are those of the kinds in Table \ref{tab} that really have creases; the points on the starting line of the strip are treated in Section \ref{sechole}.
+\end{lemma}
+\begin{proof}[Explanation]
+The conditions of the class (areas, $|a_v|$, fold angles, the half-space condition \eqref{hem}) are finitely many strict inequalities that are continuous in the coordinates. So it is enough to check the limit stars and to take a small neighbourhood. By \eqref{nncos} the condition on the fold angle becomes $\NN(P_{v-1},P_{v+1})<0$, which is a rational number in the limit. The limit stars are given explicitly by Table \ref{tab} and $\mathrm{up}$ ($A,A',B,B'$ in the various positions in the interior and at the edge, $C$, $P$, and the variants in the first row). Lean verifies these conditions for each type of vertex, see \lean{Vd*.lean}; we do not write them out here.
+\end{proof}
+
+The part of the sum in \eqref{sum} that belongs to the cascade converges: for $e\le2$ and $t\le1$ we have $t^{4-e}\le t^2$, and row $j$ has at most $C_M2^j$ vertices, so
+\[
+\sum_j C_M2^j\cdot4^{-j}\cdot\big(\tfrac53\big)^jk=C_Mk\sum_j\big(\tfrac56\big)^j<\infty .
+\]
+This is also the role of the ratio $\frac56$ of the row lengths: $\frac56<1$ makes the sum of the row lengths finite, and at the same time $2\cdot\frac14\cdot\frac53=\frac56<1$ makes the sum of the energies finite.
+
+\section{Cutting a hole: proof of Proposition \ref{surf}}\label{sechole}
+
+Let a star in the class $\mathcal C(c;\theta,l)$ be given. On every true crease we put a strip $K_{\vf_v,k_v}$ scaled by the factor $\kappa_v$ (so the width of the bundle is $\kappa_v$). In this section horizontal coordinates on a strip always refer to the coordinates of the strip before scaling. The lengths $k_v$ are of order $\lambda l$, where $\lambda$ is a large number that depends only on $c$. Near the vertex the strips have not started yet, and something else has to be put there.
+
+\subsection{The cone and its boundary}
+Take the spatial vector $N$ of \eqref{hem} and let $o=\lambda\,\mathrm{sp}(N)$ be the apex of a new cone. For an isometric origami $K$ consider
+\[
+q(x)=|K(x)-o|^2-|x|^2 .
+\]
+On every facet $K$ is an isometric affine map and the quadratic terms cancel, so $q$ is a function of \emph{first degree}. The boundary of the hole is $\{q=0\}$, which is a polygonal line. Inside the hole let $K$ be the cone with apex $o$ over the boundary curve. The distance of a boundary point from $o$ equals its distance from the origin, so the pieces of the cone are congruent to the original triangles.
+
+More precisely, the first creases of the cascades are cut off at the horizontal coordinate $\frac{k_v}8$, and we extend them by straight lines towards the origin (between two adjacent creases there is still one facet). We number these creases on all rays counterclockwise by $j$. $H_j$ is the point on crease $j$ at $\frac{k_v}8$, and $G_j$ is the point with $q=0$ on its extension. For rays that are not folded we also take one line, but if its $|a_v|$ is too small we turn it slightly within the facet (the surface does not change), so that every ray has $|a_v|\ge C^{-1}$.
+
+\begin{lemma}\label{Gpos}
+Let $k_v=\dfrac{5\lambda|\mathrm{sp}(N)|^2}{\kappa_v\ip{\mathrm{sp}(N)}{e_v}}$, where $e_v$ is the unit direction of the crease $v$ in space. If $\lambda$ is large enough, the horizontal coordinate of $G_j$ lies between $\frac18k_v-\frac1{25}k_v$ and $\frac18k_v-\frac1{100}k_v$, and $C^{-1}\lambda l\le k_v\le C\lambda l$.
+\end{lemma}
+\begin{proof}
+In the standard coordinates of the strip, crease $j$ is $\mathbf U+t\mathbf D$, where the $a$ components of $\mathbf D$ and $\mathbf U$ are $1$ and $\frac18$, $\ip{\mathbf D}{\mathbf D}=0$ (creases have equal lengths in the sheet and in space), and the apex of the cone is $\mathbf o=(0,0,X,Y,Z)$. The equation $q=0$ is $\ip{\mathbf U+t\mathbf D-\mathbf o}{\mathbf U+t\mathbf D-\mathbf o}=0$, which is of first degree in $t$:
+\[
+t=\frac{\ip{\mathbf o-\mathbf U}{\mathbf o-\mathbf U}}{2\ip{\mathbf D}{\mathbf o-\mathbf U}} .
+\]
+$X$ is of order $\lambda^2$, $Y,Z$ are of order $\lambda$, and $\mathbf U,\mathbf D$ are bounded, so $\ip{\mathbf U}{\mathbf o}=\frac18X+O(\lambda)$ and $\ip{\mathbf D}{\mathbf o-\mathbf U}=X+O(\lambda)$. The choice of $k_v$ means exactly that $\ip{\mathbf o}{\mathbf o}=\frac15X$ (with an error of $1\%$ allowed for the small perturbation below). So
+\[
+t\approx\frac{\frac15X-\frac14X}{2X}=-\frac1{40},
+\]
+and with the errors $t$ lies in $[-\frac1{25},-\frac1{100}]$. The bounds for $k_v$ hold because by \eqref{hem} $\ip{\mathrm{sp}(N)}{e_v}$ is comparable with $\theta^2/l$, and $|\mathrm{sp}(N)|^2$ is comparable with $\theta^2$. The latter needs a lower bound for the $Z$ coordinate of $N$: if $|Z|$ is too small, we move $Z$ by a small amount that depends only on $c$, and \eqref{hem} still holds.
+\end{proof}
+
+\subsection{Tiling the plane and gluing}
+Let $e_j$ be the direction of the crease $v(j)$ in the sheet. For every $j$ there are four cells:
+\begin{center}
+$(0,G_j,G_{j+1})$,\quad $(G_j,H_j,H_{j+1})$,\quad $(G_j,H_{j+1},G_{j+1})$,\quad and the unbounded cell between the rays $H_j+\R_+e_j$ and $H_{j+1}+\R_+e_{j+1}$.
+\end{center}
+
+\begin{figure}[h]\centering\includegraphics[width=.92\textwidth]{fig/hole.pdf}
+\caption{Left: the Miura creases of Section \ref{secmiura}. Right: the cells near the hole (schematic, not to scale); the two sides of a grey line belong to the same facet, and there is no fold.}\end{figure}
+
+\begin{lemma}\label{tile}
+These closed cells tile the plane exactly. If a 1-Lipschitz map is given on every cell and the maps of adjacent cells agree on the common side, then together they form a 1-Lipschitz map on the plane.
+\end{lemma}
+\begin{proof}
+We first show that the oriented areas are positive. Take two adjacent creases in the same strip. Write the horizontal coordinate as $x$ in units of $k_v$, let $m,m'$ be their slopes, let $g$ be their transverse distance at $x=\frac18$, and let $\frac18+t,\frac18+t'$ be the horizontal coordinates of $G_j,G_{j+1}$. By Lemma \ref{Gpos} $t,t'\in[-\frac1{25},-\frac1{100}]$, and by its proof $t'-t=O(\lambda^{-1})$. By direct computation twice the oriented areas of $(0,G_j,G_{j+1})$, $(G_j,H_j,H_{j+1})$ and $(G_j,H_{j+1},G_{j+1})$ are $k_v$ times
+\[
+\big(\tfrac18+t\big)\big(g+t(m'-m)\big)+O(\lambda^{-1}),\qquad-t\,g,\qquad-t'\big(g+t(m'-m)\big).
+\]
+Here $g+t(m'-m)$ is the distance of the two creases at $x=\frac18+t$. In the whole window $\frac{17}{200}\le x\le\frac18$ there are no vertices of the cascade: by Table \ref{tab}, for small $b$ the horizontal coordinates of the vertices in the column to the left are at most a number close to $\frac9{128}$, and those in the next column are at least a number close to $\frac{23}{64}-\frac56\cdot\frac3{16}=\frac{13}{64}$. So in the window the creases are mutually disjoint straight segments, and their distance is a function of first degree in $x$ that is positive at both ends. There are only finitely many positions of the creases, which depend continuously on the parameters, so the distances have a uniform positive lower bound in the window. Hence all three areas are positive for large $\lambda$. For the reflected parts this is the same, and between two adjacent bends there is a flat plate, so the distances there also have a positive lower bound. Between different rays, the determinant of the direction vectors of the two rays is at least $C^{-1}l$ and the lengths are at most $Cl$, so the main term is of order $\lambda^2l$, while the transverse displacement of the creases relative to the rays causes only an error $O(\lambda l)$; so these areas are positive too. Every side belongs to exactly two cells, which lie on its two sides. So, apart from finitely many vertices, the number of cells whose interior contains a point is locally constant at generic points. The plane without finitely many points is connected, so this number is constant. Far away in some direction there is only one cell, so the constant is $1$. Gluing: a generic segment between two points avoids the vertices and passes through the cells one after the other, and we add up the estimates of the parts; for special segments take limits.
+\end{proof}
+
+Now define $K$. On cells of the first kind we use the affine isometry that maps $0,G_j,G_{j+1}$ to $o,K(G_j),K(G_{j+1})$, on those of the second and third kind the facet between creases $j$ and $j+1$, and on those of the fourth kind $K_{\vf_v,k_v}$ within a strip and $L_v$ of the original cone between different rays. The maps of the first kind are isometric, because $q(G_j)=0$ gives $|K(G_j)-o|=|G_j|$, while $|K(G_j)-K(G_{j+1})|=|G_j-G_{j+1}|$ holds since both points are in the same facet. That the maps agree on common sides can be checked side by side. By Lemma \ref{tile} $K$ is an isometric map. For $x_1\ge\frac{69}{32}k_v$ the strip is the bundle of width $\kappa_v$, so $K\in\mathrm{Out}(1,\frac R2)$ if $R\ge C\lambda$.
+
+\subsection{The classes of the new vertices}
+The vertices of the net are $0$, all $G_j$, the $H_j$ on true creases, and the vertices of the cascades in the strips with horizontal coordinate greater than $\frac{k_v}8$ (and their mirror images). $\Lambda$ consists of the segments $x_1=\frac{69}{32}k_v$ in the strips.
+
+\emph{The vertex $0$}: the rays point to the $G_j$. Those $j$ that belong to true creases are all folded. The one that was added for a ray without fold is not folded: both sides of it belong to the same facet, and the two pieces of the cone are coplanar. The half-space vector is in the direction of $-N$: seen from the apex $o$, the surface lies on the side of $-N$.
+
+\emph{The vertices $H_j$} are just straight creases, which are allowed in Definition \ref{defnet}. Their scale is chosen smaller than the scales on both sides.
+
+\emph{The vertices $G_j$} have five rays, which point to $H_j$, $H_{j+1}$ (not folded), $G_{j+1}$, $0$ and $G_{j-1}$. If crease $j$ itself is not folded (a ray without fold), then $q$ is the same function of first degree on both sides, $G_{j-1},G_j,G_{j+1}$ are collinear, and $0G_j$ is not folded either. In this case $G_j$ is just a point on the straight crease $G_{j-1}G_{j+1}$ and belongs to the case of straight creases. It has two opposite rays and \emph{cannot} satisfy the half-space condition \eqref{hem}. The next lemma is used only for those $j$ that are truly folded. But condition \eqref{nondeg} is also needed for the $j$ that are not folded; it gives the lower bounds for $|a_v|$ and for the fold angle of the straight crease $G_{j-1}G_{j+1}$.
+
+\begin{lemma}\label{Gstar}
+In the construction above (the strips, the $G_j$ and the cells as before, with their equal lengths, distances and bounds for the coordinates), let crease $j$ be a true fold, and let $\mathbf N,\mathbf N'$ be the vectors transverse to the crease in the facets on its two sides ($a=0$, $b=1$). If the apex of the cone satisfies
+\begin{equation}\label{nondeg}
+\big|Y(1+\mu Y_F)+ZZ_F\big|\ge\frac\lambda B,\qquad \big|Z(1+\mu Y_F)-\mu YZ_F\big|\ge\frac\lambda B\qquad(F=\mathbf N,\mathbf N'),
+\end{equation}
+where $B$ depends only on $c$ and $\mathbf o=(0,0,X,Y,Z)$, then for $\lambda\ge B^{8000}$ the star at $G_j$ belongs to a class that depends only on $c$.
+\end{lemma}
+\begin{proof}[Explanation]
+The two quantities in \eqref{nondeg} are the tangential and the normal component of the apex with respect to the facet $F$. If the normal component is not zero, $o$ is not in the plane of the facet, so the edges $G_jG_{j\pm1}$ are really folded. If the tangential component is not zero, the boundary line in $F$ is not parallel to the transverse direction of the crease, which gives the lower bound for $|a_v|$. A large $\lambda$ ensures that the main terms dominate the errors. The half-space vector can be taken explicitly as
+\[
+\mathbf o+B^{12}\,\mathbf V,\qquad \mathbf V=\pm\big(0,0,0,-(Z_{\mathbf N}+Z_{\mathbf N'}),\,2+\mu(Y_{\mathbf N}+Y_{\mathbf N'})\big),
+\]
+where the sign is determined by the direction of the fold. ($\mathbf V$ is the sum of the normals of the two sides and is almost orthogonal to the crease itself. $\mathbf N$ and $\mathbf N'$ are both taken with $b=1$, so one of them points from the crease into its own facet and the other points outwards. The two inward transverse vectors are $\mathbf N,-\mathbf N'$ or $-\mathbf N,\mathbf N'$; their inner products with $\mathbf V$ are equal, and the sign is chosen such that they are positive. $\mathbf o$ gives positive values for the ray that points to $H_j$ and the ray that points to $0$.) The exponent $8000$ has no meaning; it only serves to dominate all error terms at once. For the detailed estimates see \lean{GS.lean} and \lean{GSh.lean}.
+\end{proof}
+
+\paragraph{Perturbation of the apex.} The original $N$ need not satisfy \eqref{nondeg}, and we need it for \emph{all} $j$ (including those that are not folded). We first fix the $k_v$ and the strips according to the original $N$ and do not change them any more. Then we replace the apex $o$ by $o+\lambda P$, $P=(\frac{\theta^2}lx,\theta^2y,\theta z)$, $|(x,y,z)|\le r_1$. Here $r_1$ is a small number that depends only on $c$, such that \eqref{hem} and Lemma \ref{Gpos} (where $1\%$ was left for this purpose) still hold. We show that there is $B$, depending only on $c,M$, such that some point of the ball $|(x,y,z)|\le r_1$ satisfies all conditions \eqref{nondeg} at the same time.
+
+\emph{The coefficients.} Take a facet $F$ in the strip of the crease $v$. Let $e$ be the unit direction of the axis of the strip in space and let $b$ be the half angle of the strip, $c\theta\le b\le C\theta$ (for rays without fold we also take such a $b$). The two quantities in \eqref{nondeg} are
+\[
+\frac{\langle o,T\rangle}{\kappa_vb^2},\qquad\frac{\langle o,W\rangle}{\kappa_vb},
+\]
+where $T$ is the projection onto $e^\perp$ of the transverse unit vector in $F$, and $W$ is $T$ rotated by $90^\circ$ in $e^\perp$. For large $\lambda$ the transverse vector in $F$ is almost perpendicular to $e$, so $\frac12\le|T|=|W|\le1$, and $W$ is close to the normal of $F$. So the change of the apex increases the two quantities by
+\[
+\frac{\lambda\theta^2}{\kappa_vb^2}\Big(\frac{T_1}lx+T_2y+\frac{T_3}\theta z\Big),\qquad\frac{\lambda\theta}{\kappa_vb}\Big(\frac{\theta W_1}lx+\theta W_2y+W_3z\Big),
+\]
+where the factors in front of the parentheses are comparable with $\lambda$. The lengths of the coefficient vectors in the parentheses have upper and lower bounds that depend only on $c$:
+\begin{itemize}\itemsep0pt
+\item Upper bound: the slope of the facets is $O(\theta)$, so $T_3=O(\theta)$.
+\item For $l\le l_1$ the length of the first vector is at least $\frac12\min(1,l_1^{-1})$. For $l\ge l_1$ ($l_1$ is a large number that depends only on $c$), $|a_v|\ge C^{-1}$ gives $e_2,e_3=O(1/l)$. $T,W$ are perpendicular to $e$, so $T_1,W_1=O(1/l)$, both $|(T_2,T_3)|$ and $|(W_2,W_3)|$ are at least $\frac13$, and the length of the first vector is at least $\frac13$.
+\item For the second vector: if $\theta\le\theta_1$ ($\theta_1$ is a small number that depends only on $c$), $W$ is close to the vertical direction and $|W_3|\ge\frac13$. If $\theta\ge\theta_1$, the length is at least $\frac13\theta_1\min(1,l_1^{-1})$, as for the first vector.
+\end{itemize}
+
+\emph{Avoiding all bad sets at once.} Let $m$ be the total number of conditions, which has an upper bound that depends only on $c,M$, and let $d>0$ be the lower bound for the lengths of the coefficient vectors. For each condition remove from the ball $|(x,y,z)|\le r_1$ the points at which the absolute value of the quantity (divided by the factor in front of the parentheses) is less than $\frac{dr_1}{6m}$. They lie in a slab of thickness at most $\frac{r_1}{3m}$, whose volume in the ball is at most $\frac{\pi r_1^3}{3m}$. The total volume removed is at most $\frac\pi3r_1^3$, which is less than the volume of the ball, so some point remains. At this point the absolute values of all quantities are at least $C^{-1}\lambda$, that is, \eqref{nondeg} holds, and $B$ depends only on $c,M$.
+
+\subsection{Regularity}
+It remains to check Definition \ref{defreg}.
+\begin{itemize}\itemsep1pt
+\item Scales: the scales of the vertices near the hole are comparable with $1$, and row $j$ of a strip has scale $\kappa_v2^{-j}$; $b\le C\theta$ gives $\theta'_w\le C\theta t_w$.
+\item Accumulation: the distance of row $j$ from $\Lambda$ is of order $\frac{69}{32}(\frac56)^jk$, while $t_wl'_w$ is $2^{-j}(\frac53)^jk=(\frac56)^jk$, and $t_w\approx2^{-j}$ is smaller. So the two conditions at $\Lambda$ hold, and $t_w\le C(t_u+|x-y|)$ follows as well.
+\item Gradients: in row $j$ the gradient of the strip differs from that of its limit cylinder by at most $Cb2^{-j}\le C\theta t_w$, and the Lipschitz constant of the gradient of the cylinder in the transverse direction is $O(\theta)$. Let the reference field $\Psi$ be the gradient of the cylinder in the strips and the gradient of the facets near the hole. Then $|DK-\Psi|\le C\theta t_w$. Let $\sigma(x)$ be the largest scale of the vertices whose hats are positive at $x$. For the gradient condition there are three cases. If the two points have distance at least some $c_1$ that depends only on $c$, it follows from $|DK-J|\le C\theta$. If their distance is less than $c_1$ and the segment between them crosses a crease near the hole, then at the intersection point the hats of the two end vertices add up to $1$. So one of them is at least $\frac12$, and its scale is comparable with $1$. The hats are Lipschitz, so for small $c_1$ this hat is still positive at the two points, $\sigma$ has a positive lower bound at both points, and the condition follows as before. It remains to consider segments that cross the starting line $H_jH_{j+1}$. This line is not a crease. But if the two creases belong to the same strip, $\Psi$ changes there from the gradient of the facet to that of the cylinder and can have a jump of size $C\theta$; if they belong to different rays, both sides of the line are in the same facet and there is no jump. Let them belong to the same strip, let the intersection point be $\beta H_j+\gamma H_{j+1}$, $\beta+\gamma=1$, let $g\le C$ be the distance of the two creases, and let $\eta=\min(\frac14,\frac1C)$. At the intersection point the hat of a truly folded one equals $\beta$ or $\gamma$, respectively.
+\begin{itemize}\itemsep0pt
+\item If the hat of a truly folded one is at least $\eta$ at the intersection point, then for small $c_1$ it is still positive at the two points, and we argue as above.
+\item Otherwise the two cannot both be truly folded, because $\beta+\gamma=1>2\eta$.
+\item If only one is truly folded and its hat is less than $\eta$, the distance of the intersection point from the one that is not folded is less than $\eta g\le1$. The lines without fold in a strip are auxiliary lines in the flat plates on the two sides of the bends, and the plate extends to a distance of at least $1$ from them. So the intersection point lies in the plate, where the gradient of the cylinder equals that of the facet, and there is no jump.
+\item If neither is folded, they are auxiliary lines in the same flat plate between two adjacent bends, the whole part of the starting line between them lies in the plate, and there is no jump.
+\end{itemize}
+A segment can cross several such lines. If one of the crossings belongs to a case with a large hat, we have the conclusion directly. Otherwise the segment passes only through facets, flat plates and the interior and the lateral sides of strips. The lateral sides of a strip are flat plates, and $\Psi$ has no jump there. So the Lipschitz constant of $\Psi$ along the segment is $C\theta$, and we add $|DK-\Psi|\le C\theta\sigma$ at the two ends.
+\item Smoothness: points at which all hats are $\le\frac38$ do not lie on creases (on a crease two hats add up to $1$, and one of them is $\ge\frac12$). So they lie either in a facet or in a bundle at $x_1>\frac{69}{32}k_v$, where the Lipschitz constant of $DK$ is $O(\theta)$.
+\item The sum: near the hole there are only finitely many vertices, with $l'\le Cl$. For the strips see the end of Section \ref{seccasc}, with $k_v\le C\lambda l$.
+\end{itemize}
+This proves Proposition \ref{surf}.
+
+\section{The starting point: a very steep Miura origami}\label{secmiura}
+
+Let $0<\eta<1$ and $H=\sqrt{1-\eta^2}$. Let $\tau(t)$ be the distance of $t$ from the set of even integers (a piecewise linear function of period $2$ with $|\tau'|=1$), and let
+\[
+s(y)=y_1-\eta\,\tau(y_2),\qquad K_1(y)=\big(\eta s+\tau(y_2),\ \eta y_2,\ H\tau(s)\big),\qquad K_\varrho(x)=\varrho K_1(x/\varrho).
+\]
+\begin{lemma}
+$K_\varrho$ is an isometric map, and $|K_\varrho(x)|\le2\eta R+3\varrho$ for $|x|\le R$.
+\end{lemma}
+\begin{proof}
+On every piece $\tau'(y_2)=\sigma=\pm1$, $\tau'(s)=\sigma'=\pm1$, $\partial_1s=1$ and $\partial_2s=-\eta\sigma$, so
+\[
+\partial_1K_1=(\eta,0,H\sigma'),\qquad \partial_2K_1=(\sigma(1-\eta^2),\,\eta,\,-\eta\sigma\sigma'H)=(\sigma H^2,\,\eta,\,-\eta\sigma\sigma'H).
+\]
+Hence
+\begin{align*}
+|\partial_1K_1|^2&=\eta^2+H^2=1,\\
+\partial_1K_1\cdot\partial_2K_1&=\eta\sigma H^2-\eta\sigma H^2=0,\\
+|\partial_2K_1|^2&=H^4+\eta^2+\eta^2H^2=H^2(H^2+\eta^2)+\eta^2=1 .
+\end{align*}
+$K_1$ is continuous and piecewise isometric, so it is 1-Lipschitz. For $|y|\le R/\varrho$ the three coordinates are at most $\eta(R/\varrho+1)+1$, $\eta R/\varrho$ and $1$. Their sum is at most $2\eta R/\varrho+3$; multiply by $\varrho$.
+\end{proof}
+
+The vertices are $\big(i+\eta\,\tau(j),\,j\big)$, $i,j\in\mathbb Z$. Up to reflections there is only one kind of star, with rays and images
+\[
+(1,0)\mapsto(\eta,0,H),\quad(\eta,1)\mapsto(1,\eta,0),\quad(-1,0)\mapsto(-\eta,0,H),\quad(\eta,-1)\mapsto(1,-\eta,0).
+\]
+The four images lie in an open half space: their inner products with $(1,0,z)$ are $\eta+Hz$, $1$, $-\eta+Hz$, $1$, and we take $z>\eta/H$. The gauge function is $g(y)=|y_2-j|+|s(y)-i|$. This defines a net that is regular for $\theta=l=1$, with $\Lambda=\varnothing$ and constants that depend on $\eta,\varrho$. At the centre of every cell all $b_w\le0$, and every point has distance at most $4\varrho$ from the centre of some cell.
+
+\section{Proof of Theorem \ref{main}}
+
+Let $\Omega\subset B_R$ and $\varepsilon>0$. Take $n$ with $\frac1{n+1}\le\varepsilon$ and let $e=2-\frac1{n+1}$, which is admissible by \eqref{allgood}. Take $\eta<1$ with $2\eta R\le\frac r4$ and then $\varrho\le1$ with $11\varrho\le\frac r4$. These two numbers do not depend on $h$. Apply Proposition \ref{net} to the net of $K_\varrho$. We obtain an isometric map $U$ with
+\[
+E_h(U;B_R)\le C(1+R^2)h^{2-\frac1{n+1}}\le C(1+R^2)h^{2-\varepsilon}\qquad(0<h\le1).
+\]
+For $x\in B_R$ take the centre $y$ of a cell at distance at most $4\varrho$. There $U(y)=K_\varrho(y)$, so
+\[
+|U(x)|\le|U(x)-U(y)|+|K_\varrho(y)-K_\varrho(x)|+|K_\varrho(x)|\le4\varrho+4\varrho+2\eta R+3\varrho\le\tfrac r2 .
+\]
+By Proposition \ref{moll} there is a smooth $u$ with $|u-U|\le h$ and $I_h(u;\Omega)\le\pi C_*E_h(U;B_R)\le C'h^{2-\varepsilon}$. If $h_0\le\min(1,\frac r2)$, then $u(\Omega)\subset B_r(0)$.\qed
+
+\section{Correspondence with Lean, and what is not covered}\label{sectable}
+
+The Lean source consists of 206 files with about 34,000 lines, mainly in the directory \lean{Crumple2/} (198 files); a few files in \lean{Crumple/} are also used (they contain the definition of the energy). For readability some constants are written here as a general $C$, and the notation differs from the source (for example, $\omega_h$ is \lean{eo} in the source, $E_h$ is \lean{Eo}, and $\ip\cdot\cdot$ is \lean{bf}).
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{p{.36\textwidth}p{.58\textwidth}}\toprule
+This text & Lean (file: names)\\\midrule\endhead
+Theorem \ref{main} & \lean{Main2: crumpling\_two\_minus}\\
+Proposition \ref{moll} & \lean{Point: dens\_cv\_le}; \lean{Reduce: exists\_mollified}\\
+Reduction at the end of Section \ref{secred} & \lean{Assemble: Construction, upper\_bound\_of\_construction}\\
+Lemma \ref{prof}, \eqref{Ebundle} & \lean{Prof}, \lean{Bun}, \lean{Bun2}, \lean{En2}\\
+Stars, classes, \eqref{nncos} & \lean{Star: Val, CB, Cls}; \lean{Marg: nn\_cos}\\
+Lemma \ref{good1} & \lean{Cone: good\_one}\\
+Proposition \ref{iter}, \eqref{allgood} & \lean{Unit: good\_of\_unit}; \lean{Iter: good\_all}; \lean{Far: E\_far}\\
+Definitions \ref{defnet}, \ref{defreg} & \lean{Net: Net}; \lean{Net3: Reg}\\
+Proposition \ref{net} & \lean{Fine: fine}; \lean{Net2: dich, agree}; \lean{Net3: new\_wiso, new\_grad}; \lean{Net4: osc\_rest, new\_energy}; \lean{Net5: thm}\\
+Proposition \ref{surf} & \lean{Iter: Surf, unit\_of\_surf}; \lean{RegZ: surf\_ex}\\
+\eqref{up}, \eqref{ring}, Lemma \ref{bulk} & \lean{Casc: NN\_up}; \lean{Bulk}; \lean{Bulk2: NN\_ring}; \lean{Vert}\\
+Lemma \ref{rows} & \lean{Rows: rows\_solution}; \lean{Casc: cascade\_edge, GG\_deriv}; \lean{Seq: seq\_exists}\\
+Plate vertices, orientation & \lean{Plate: NN\_pl, PP, shape}; \lean{Seq: shape2}\\
+The cascade is isometric, limit cylinder & \lean{Slab}, \lean{Tab}; \lean{CascMap}; \lean{CascLim} ($\Psi$\lean{\_lip}, stated only for vertical coordinate $\ge-3$; below that is the flat plate)\\
+Reflection, three bends & \lean{Mirror: bend\_lip}; \lean{Str1}, \lean{Str2}, \lean{Str3: KS\_lip}\\
+Lemma \ref{vd} & \lean{Vd*}; \lean{VdA: casc\_vertices}; \lean{BdE: bd\_exists}\\
+Lemma \ref{Gpos} & \lean{Gpt: t\_bd, g0}\\
+Lemma \ref{tile} & \lean{Tile: cov, disj, glue}; \lean{Poly}; \lean{Lad: tile}\\
+Definition of $K$, isometry & \lean{LadK: ladF}; \lean{Hol: glue}; \lean{SurK: Ok.glu}\\
+Lemma \ref{Gstar} & \lean{GS}, \lean{GSh: hem, gst\_cls} (true folds); \lean{LineOf: gst\_line} (no fold); \lean{EdS: Ok.vdG}; \lean{HjN}\\
+Perturbation of the apex & \lean{Gen: gen}; \lean{Fun: fun\_af}; \lean{Apx}; \lean{SysG}; \lean{SysH: sys\_ex}\\
+Regularity, shape far away & \lean{RegS, RegK, RegG, RegC, RegP, RegQ, RegR, RegZ} (gradient at the starting line: \lean{RegP: Ph\_e1}, \lean{RegQ: e1a}); \lean{OutA, OutB, OutC: out}\\
+Section \ref{secmiura} & \lean{Mi1: clsM}; \lean{Mi2: NM}; \lean{Mi3: KT\_lip}; \lean{Mi4: KT\_wiso, regM, mid}; the size estimate is in the proof of \lean{Main2: construction}\\\bottomrule
+\end{longtable}
+\end{center}
+
+\paragraph{Checks.} Claude compiled the complete source in a clean directory with Lean 4.37.1 and Mathlib v4.37.1, without errors, and the output of \lean{\#print axioms} for the main theorem is \lean{[propext, Classical.choice, Quot.sound]}. This text was written from the source by Claude Opus 5.6 (Anthropic), which also wrote the Lean proof. \emph{The text itself has not been checked by machine.} While writing it, the following were also checked numerically: the zero displacement and the bounds in Lemma \ref{prof}; the limit equations for Table \ref{tab} (exactly, with rational numbers); all equal lengths in the first 6 rows of the cascade for $b=0.1$ (error about $10^{-12}$); and the isometry of the Miura origami. The text was then reviewed twice by GPT-6.3 Astra Light (OpenAI, through Codex), which read the Lean source but did not compile it, and found no problem with the main theorem. The first review found places where the text did not agree with the source, among them Lemmas \ref{rows} and \ref{Gstar}. The second found some incomplete arguments (the distances in Lemma \ref{tile}, the perturbation of the apex, the gradient at the starting line) and some small differences from the source. All of these have been corrected.
+
+\paragraph{What is not covered.} (1) Whether $u$ intersects itself; (2) the three-dimensional energy; (3) numerical values of $C,h_0$; (4) the case of exponent exactly $2$ and any lower bound; (5) whether the individual lemmas of the paper are correct.
+
+\end{document}

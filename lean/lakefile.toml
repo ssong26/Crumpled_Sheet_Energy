@@ -1,0 +1,16 @@
+name = "CrumplingTwo"
+defaultTargets = ["Crumple2", "Plain"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Crumple"
+
+[[lean_lib]]
+name = "Crumple2"
+
+[[lean_lib]]
+name = "Plain"

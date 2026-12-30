@@ -1,0 +1,4 @@
+tip moved by 0 radii: stars that fail 0  crossing facet pairs 0
+tip moved by 0.5 radii: stars that fail 4  crossing facet pairs 13
+tip moved by 3 radii: stars that fail 8  crossing facet pairs 0
+tip moved by 10 radii: stars that fail 9  crossing facet pairs 0

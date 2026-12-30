@@ -1,0 +1,1045 @@
+% Compile with pdflatex. Needs fig_bundle.pdf and fig_two.pdf in the same directory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[lemma]{Definition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eo}{\varepsilon_1}
+\newcommand{\hx}{\hat e}
+\title{An upper bound $h^{2-\varepsilon}$ for the energy of a crumpled elastic sheet}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+We consider a thin elastic sheet of thickness $h$ that is confined to a ball of fixed, arbitrarily small radius. Conti and Maggi (2008) constructed deformations with energy of order $h^{5/3}$ per unit thickness, which is the energy of a network of stretching ridges. We show that for every $\varepsilon>0$ the confinement is possible with energy at most $Ch^{2-\varepsilon}$. This holds for the two-dimensional energy, which is the sum of a stretching term and $h^2$ times a bending term, with injective deformations. It also holds for the three-dimensional elastic energy of a sheet of thickness $h$ whose deformation is injective and orientation preserving. In particular the exponent $5/3$ is not optimal. Together with the lower bound $ch^2\log(1/h)$ in a recent preprint of Conti and Dondl, the optimal exponent for the two-dimensional energy of a disk is $2$. The construction starts from a fixed origami and replaces every crease by a bundle of nearly parallel creases, whose number doubles from row to row away from the vertices; small holes at the vertices are filled by explicit isometric fans. The resulting surface is again an exactly isometric origami, and the replacement is repeated about $1/\varepsilon$ times before the creases are smoothed. One lemma uses a computer-assisted proof with ball arithmetic. The upper bound for the two-dimensional energy, without the injectivity constraint, has been formalized in Lean by a different proof.
+\end{abstract}
+
+\section{Result and idea}
+
+\subsection{Result}
+Let $\Omega\subset\R^2$ be a bounded open set and let $B_r\subset\R^3$ be a ball of radius $r$. The two-dimensional energy is that of Conti and Maggi \cite{ContiMaggi}:
+\[
+I_h(u)=\int_\Omega \abs{Du^TDu-\Id}^2+h^2\abs{D^2u}^2\,dx .
+\]
+The three-dimensional energy is the elastic energy per unit thickness $E_h(\psi)=\frac1h\int_{\Omega\times(0,h)}W(\nabla\psi)\,dx\,dz$. We make only two assumptions on the Borel measurable function $W:\R^{3\times3}\to[0,\infty]$:
+\begin{itemize}
+\item[(W1)] $W(F)\le C_W\dist^2(F,SO(3))$ in some neighbourhood of $SO(3)$;
+\item[(W2)] $W$ is bounded on every compact subset of $GL^+(3)=\{\det F>0\}$.
+\end{itemize}
+We allow $W=\infty$ for $\det F\le0$, and we also allow $W\to\infty$ as $\det F\to0^+$.
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$, every bounded open set $\Omega$, every $r>0$ and every $W$ with (W1) and (W2) there are $C,h_0>0$ such that for $0<h<h_0$ there is $u_h\in W^{2,\infty}(\Omega;\R^3)$, with unit normal $N_h$, such that:
+\begin{enumerate}
+\item[(a)] $u_h$ is injective, $u_h(\Omega)\subset B_r$ and $I_h(u_h)\le Ch^{2-\varepsilon}$;
+\item[(b)] $\psi_h(x,z)=u_h(x)+zN_h(x)$ is injective on $\Omega\times(0,h)$, $\det\nabla\psi_h>0$, $\psi_h(\Omega\times(0,h))\subset B_r$ and $E_h(\psi_h)\le Ch^{2-\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+Let $m(r,h)=\inf\{I_h(u):u(\Omega)\subset B_r\}$ be the crumpling energy. Conti and Maggi proved $m(r,h)\le Ch^{5/3}$ and conjectured a lower bound of the same order for small $r$ \cite[Section 1.4]{ContiMaggi}. By Theorem~\ref{thm:main} there is no such lower bound. For the unit disk and $r<1$, Conti and Dondl \cite{ContiDondl} proved the lower bound $c(r)h^2\log\frac1h$. They state it for the energy in which $\abs{Du^TDu-\Id}^2$ is replaced by the squared distance of $Du$ from the set of linear isometries $\R^2\to\R^3$. This energy is at most $I_h$, since $\abs{\lambda-1}\le\abs{\lambda^2-1}$ for the singular values $\lambda\ge0$ of $Du$, so the lower bound holds for $I_h$ too. Together with it, the exponent of the crumpling energy of the unit disk is exactly $2$: $\lim_{h\to0}\log m(r,h)/\log h=2$. This corollary depends on the lower bound in that preprint, which we have not checked.
+
+\begin{itemize}
+\item \textbf{The proof uses a computer.} Finitely many numerical inequalities in Lemma~\ref{lem:unit} are verified by the program \texttt{certify\_mu1.py} in interval (ball) arithmetic. The rest is a written proof.
+\item \textbf{The paper is self-contained.} We only quote the following standard facts: the Gauss--Bonnet formula, the inverse and implicit function theorems, the contraction mapping principle (and the Krawczyk criterion, which follows directly from it), the intermediate value theorem, the formulas for right spherical triangles, the polar decomposition of matrices, the existence of smooth cut-off functions, the mapping degree and its homotopy invariance, and the fact that a proper local homeomorphism $\R^2\to\R^2$ is a homeomorphism. Every other step is proved in the text.
+\item \textbf{Formal verification.} The upper bound for the two-dimensional energy, without the injectivity constraint, has been formalized in Lean 4 by a different proof, which is described in the supplement. The formal proof does not verify the lemmas of this paper, and it does not cover injectivity or the three-dimensional energy; see Section~\ref{sec:lean}.
+\item \textbf{Scope.} The theorem is a scaling law for $h\to0$. The constant deteriorates extremely fast as $\varepsilon\to0$, and $h_0$ is so small that it has no numerical meaning. There is no contradiction with the law $h^{5/3}$ that is seen in experiments and simulations. The exponent $2$ itself, that is, $m\le Ch^2(\log\frac1h)^C$, is not proved.
+\end{itemize}
+
+\subsection{Idea}
+We start from a fixed Miura origami $O$ that folds $\Omega$ into $B_{r/2}$. If the sharp creases are smoothed directly, a crease of length $L$ and fold angle $\Theta$ has energy about $\Theta^{7/3}L^{1/3}h^{5/3}$. This is the classical $h^{5/3}$.
+
+\textbf{One replacement.} Replace a crease by $K$ nearly parallel creases (a bundle) that share the fold angle. The total energy is multiplied by $K\cdot K^{-7/3}=K^{-4/3}$. The bundles cannot be joined directly at the vertices of the origami. We cut a small hole there and fill it with a fan. On the boundary of the hole there are still short creases with fold angle of order $1$, and their number is proportional to the number of creases of the bundles at the hole. So the number of creases at the hole has to be fixed, and it doubles from row to row away from the hole (Figure~\ref{fig:bundle}). If $s$ is the relative size of the hole, the energy is multiplied by about $s^{1/3}$.
+
+\textbf{Repeated replacement.} The new surface is again an exactly isometric folded surface, and the same can be done at its vertices and creases. After $n$ steps the energy is about $s^{n/3}h^{5/3}$. With $s=h^\eta$ and $n\approx1/\eta$ we obtain $h^{2-O(\eta)}$.
+
+\textbf{Difficulties and remedies.}
+\begin{enumerate}
+\item \emph{Shifts.} When a crease is replaced by a bundle, the two parts of the sheet on its sides have to be shifted relative to each other by an amount $D>0$, and at every vertex the shifts have to balance like forces. If the shifts were taken from one equilibrium stress of the whole surface, the relative size of the holes would grow in the rows far from the hole, and there would be no room for them. Here every vertex chooses a set of positive balanced forces \textbf{of its own}. The shifts at the two ends of a crease may then differ, and the difference is carried by the small turn of a \textbf{conical bundle}. The price is that the surface of the next level has small prescribed angle defects at its vertices, and this can be solved (Section~\ref{sec:row}).
+\item \emph{Length.} The row spacing is fixed (length ratio $1$). The number of doublings is arbitrary, and the total length grows only linearly with it (Section~\ref{sec:unit}).
+\item \emph{Vertices.} A hole can be filled if the cone is the graph of a positive function over some plane. This is one and the same condition for sharp and for flat vertices, and all new vertices satisfy it again after the hole is filled (Section~\ref{sec:hole}). This is the induction.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_two.pdf}
+\caption{The replacement (not to scale). Left: a vertex; every crease is replaced by a bundle, the hole in the middle has boundary $\Gamma$ and tip $p$. Right: one crease $E$ of the new surface, enlarged; it is again replaced by a bundle, with a smaller hole at each of its two end vertices.}\label{fig:two}
+\end{figure}
+
+\subsection{Parameters and constants}\label{sec:par}
+Fix $0<\eta\le\frac1{100}$ and let
+\[
+s=h^\eta,\qquad n=\lceil1/\eta\rceil+1 .
+\]
+At the end we obtain $\hat C(\log\frac1h)^{n+2}h^{2-3\eta}$, and $\eta=\min(\frac\varepsilon4,\frac1{100})$ gives the theorem. The fixed parameters of replacement $i$ ($1\le i\le n$) are: $\kappa^{(i)}$ (the force on the fans), $\rho_*^{(i)}$ (the ratio of the shift to the size of the hole), $k_0^{(i)}$ (the number of creases at the hole) and $\Xi^{(i)}$ (the ratio of the row spacing to the width of the bundle). $\Lambda_i$ is the uniformity constant of the vertices after replacement $i$ (Section~\ref{sec:good}), and $\varepsilon_1^{(i)},\Phi^{(i)},M^{(i)}$ are smoothing parameters. They are chosen in the order
+\begin{equation}\label{eq:order}
+\begin{aligned}
+O,\eta\to\cdots\to\Lambda_{i-1}\to\kappa^{(i)}\to\rho_*^{(i)}&\to(\varepsilon_1^{(i)},\Phi^{(i)},M^{(i)})\to k_0^{(i)}\to\Xi^{(i)}\to\Lambda_i\to\cdots\\
+&\to\Lambda_n\to\sigma_0\to M'\to h_0 .
+\end{aligned}
+\end{equation}
+Later ones may depend on earlier ones, but not conversely. $C,c$ may depend on $\eta,O$ and the fixed parameters of all levels, but not on $h$, the row, the number of doublings or the vertex. $\hat C,\hat c$ may in addition depend on $\sigma_0,M'$. $C_{\rm abs}$ depends only on $n,O$ and the doubling unit, and in particular not on the numbers $k_0$ of the levels. All these constants may change from one occurrence to the next. In sections that concern only one replacement we drop the superscript $(i)$ and say on what the constants depend.
+
+\section{The base origami and motions across a crease}\label{sec:O}
+\textbf{2.1 The base origami $O$.} We take a Miura origami. In the sheet, the four creases at an interior vertex have the directions
+\[
+e_0=(1,0),\quad e_1=(\cos\gamma,\sin\gamma),\quad e_2=(-1,0),\quad e_3=(\cos\gamma,-\sin\gamma)
+\]
+or their mirror image. In space they are
+\[
+G_0=(a,0,b),\quad G_1=(\cos\beta,\sin\beta,0),\quad G_2=(-a,0,b),\quad G_3=(\cos\beta,-\sin\beta,0),
+\]
+with $a=\cos\gamma/\cos\beta$, $b=\sqrt{1-a^2}$ and $0<\beta<\gamma<\frac\pi2$. The angles between adjacent directions are the same in the sheet and in space. If $\gamma$ is close to $\frac\pi2$ and $\beta$ and the cells are small enough, then $O$ maps a neighbourhood of $\Omega$ into $B_{r/2}$. $O$ is injective: its image is the sum $A(i)+B(j)$ of two polygonal lines, where $A$ lies in the $xz$ plane and each of its segments has positive $x$ component, and $B$ lies in the $xy$ plane and each of its segments has positive $y$ component. So the parameters are determined first by $y$ and then by $x$. $O$ is defined on a block $P$ of finitely many cells. The construction below is carried out only at the interior vertices of $P$, and these cover a neighbourhood $\Omega'$ of $\Omega$. The interior vertices of $O$ are called \textbf{base vertices}, and the creases of $O$ are called \textbf{base creases}. From now on $O$ is fixed.
+
+\textbf{2.2 Motions across a crease.} Let $E=vv'$ be a crease of a folded surface, with the planes $A,B$ on its two sides and fold angle $\varphi_E\in(0,\pi)$ (the angle between the normals of the two sides). Let $\Sigma$ be the plane of symmetry that exchanges $A$ and $B$; it contains $E$. We replace $E$ by an isometric band that is symmetric with respect to $\Sigma$, and we do not move the planes of the faces in space. The curve cut out by $\Sigma$ is a straight segment $M_E$ in the development, called the \textbf{midline} (the symmetry gives a reflection of the band in the sheet, and $M_E$ is its axis). The position of the sheet $B$ behind the band is obtained from its position in the sharp case by reflection first in $E$ and then in $M_E$. This is the rotation about the intersection point of $E$ and $M_E$ by the \textbf{turn}
+\[
+\varsigma_E=2\angle(E,M_E)
+\]
+(a translation if they are parallel). For a point $v$ on $E$, the two images of $v$ seen from the two sides are symmetric with respect to $M_E$, and their distance is
+\begin{equation}\label{eq:DE}
+D_E(v)=2\dist(v,M_E),\qquad 2\sin\tfrac{\varsigma_E}2=\frac{D_E(v)-D_E(v')}{\abs E}.
+\end{equation}
+We call $D_E(v)$ the \textbf{shift} at $v$. Signs: $D_E>0$ means that the band is shorter than the path that goes to the line of intersection and then on along the other face, and $\varsigma_E>0$ means $D_E(v)>D_E(v')$; seen from $v'$, the turn is $-\varsigma_E$. If $D_E(v)=D_E(v')=D$, the sheet $B$ is translated by $-D\hx_E^\perp$, where $\hx_E$ is the direction of $M_E$ and $\perp$ is the counterclockwise rotation by $90^\circ$.
+
+\textbf{Cylindrical bundles.} If the band is a cylinder of radius $R$ tangent to $A$ and $B$, then
+\begin{equation}\label{eq:g}
+D_E=R\,g(\varphi_E),\qquad g(\varphi)=2\tan\tfrac\varphi2-\varphi\in[\tfrac1{12}\varphi^3,\infty),\qquad\text{width }w_E=R\varphi_E .
+\end{equation}
+For small $\varphi$ we have $w_E=12D_E\varphi_E^{-2}(1+O(\varphi_E^2))$. The cylinder exists for every $D_E>0$.
+
+\textbf{Conical bundles.} If the band is a circular cone tangent to $A$ and $B$, with apex on the line of $E$, it provides a turn $\varsigma_E\ne0$. \textbf{It does not always exist.}
+\begin{lemma}[Existence of conical bundles]\label{lem:coneexist}
+Let $0<\varphi<\pi$ and $m\ge12$. Consider regular pyramidal surfaces with $m$ creases through the apex that are circumscribed about a circular cone and tangent to $A$ and $B$. The turn they provide takes all values from $0$ continuously up to
+\[
+\varsigma_{\max}(\varphi,m)=\pi-2m\arctan\Bigl(\cos\tfrac\varphi2\tan\tfrac\pi{2m}\Bigr)\ge\tfrac14\varphi^2 .
+\]
+For the circular cone ($m=\infty$) one has $\varsigma_{\max}=\pi(1-\cos\frac\varphi2)$. So conical bundles exist for $0<\varsigma<\frac14\varphi^2$. If $\varsigma\varphi^{-2}$ is small, the angle between the lines of tangency and $E$ is $\vartheta=6\varsigma\varphi^{-2}(1+O(\varsigma\varphi^{-2}+\varphi^2+m^{-2}))$, and the ratio of the width of the bundle to the distance from the apex is about $2\vartheta$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf r$ be the half-angle of the cone and let $\psi$ be the angle about the axis between the two lines of tangency. On the unit sphere about the apex, the directions of $E$, of the axis and of one line of tangency form a right spherical triangle: the right angle is at the line of tangency, the legs are $\mathsf r$ (from the axis to the line of tangency) and $\vartheta$ (from $E$ to the line of tangency), the angle at $E$ is $\frac{\pi-\varphi}2$ and the angle at the axis is $\frac\psi2$. Hence
+\[
+\sin \vartheta=\tan \mathsf r\tan\tfrac\varphi2,\qquad \sin\tfrac\varphi2=\cos \mathsf r\,\sin\tfrac\psi2 .
+\]
+Each half facet of the circumscribed regular pyramidal surface has angle $\arctan(\sin \mathsf r\tan\frac\psi{2m})$ at the apex, and there are $2m$ of them. In the sharp case, the angle in the sheet from one line of tangency to $E$ and on to the other line of tangency is $2\vartheta$. So
+\[
+\varsigma=2\vartheta-2m\arctan\Bigl(\sin \mathsf r\,\tan\tfrac{\psi}{2m}\Bigr).
+\]
+As $\vartheta$ increases from $0$ to $\frac\pi2$, $\varsigma$ changes continuously from $0$ to $\varsigma_{\max}$ (for $\vartheta=\frac\pi2$ we have $\tan\mathsf r=\cot\frac\varphi2$, $\sin\mathsf r=\cos\frac\varphi2$ and $\psi=\pi$). For the inequality let $c=\cos\frac\varphi2$ and $x=\frac\pi{2m}$. Then
+\[
+\varsigma_{\max}=2m\arctan\frac{(1-c)\tan x}{1+c\tan^2x}\ge0.97\,\pi(1-c)\ge0.97\,\pi\cdot\tfrac4{\pi^2}\cdot\tfrac{\varphi^2}4>\tfrac14\varphi^2,
+\]
+where we used $1-\cos y\ge\frac4{\pi^2}y^2$ for $0\le y\le\frac\pi2$. The last statement is the expansion as $\vartheta\to0$: $\psi=\varphi+O(\mathsf r^2)$ and $\varsigma\approx2\vartheta(1-\frac{\varphi/2}{\tan(\varphi/2)})\approx\frac16\vartheta\varphi^2$.
+\end{proof}
+If the numbers $D_E(v)>D_E(v')\ge0$ at the two ends are given, the apex lies on the extension of $E$ at distance $\abs E D_E(v)/(D_E(v)-D_E(v'))$ from $v$, and the turn is given by \eqref{eq:DE}. So the conical bundle is determined by these two numbers. If $D_E(v')=0$, the apex is $v'$.
+
+\textbf{2.3 Closing up at a vertex.}
+\begin{lemma}\label{lem:close}
+Let $E_1,\dots,E_m$ be the creases at $v$ in cyclic order, let the sectors fit together in space, and let $S$ be the sum of the sector angles. Replace each crease by a band as in 2.2, with turn $\varsigma_i$ seen from $v$. Assume that $S$ is close to $2\pi$ and the $\varsigma_i$ are small. The sheet closes up after one turn around $v$ if and only if
+\begin{equation}\label{eq:close}
+S=2\pi-\sum_i\varsigma_i,\qquad\sum_iD_i(v)\,\hx_i^\perp=0,
+\end{equation}
+where $\hx_i$ is the direction of the midline $M_i$ in the development, pointing away from $v$. In this case the system of forces with directions $\hx_i$, lines of action $M_i$ and magnitudes $D_i(v)$ has zero resultant and zero total moment.
+\end{lemma}
+\begin{proof}
+Lay the sectors and bands out in the plane one after the other. Let $u_{i-1},u_i$ be the images of $v$ seen from the two sides of bundle $i$. They are symmetric with respect to $M_i$, so $u_i-u_{i-1}=-D_i(v)\hx_i^\perp$. The composition after one full turn is an orientation-preserving isometry of the plane with rotation angle $S+\sum\varsigma_i-2\pi$. If this angle is zero, the composition fixes the image of $v$ if and only if $\sum(u_i-u_{i-1})=0$. The midline is the perpendicular bisector of the segment $u_{i-1}u_i$ and passes through $\frac12(u_{i-1}+u_i)$, so the total moment is
+\[
+\sum_iD_i\hx_i^\perp\cdot\tfrac12(u_{i-1}+u_i)=-\tfrac12\sum_i\bigl(\abs{u_i}^2-\abs{u_{i-1}}^2\bigr)=0.\qedhere
+\]
+\end{proof}
+For fixed turns the second equation is linear and homogeneous in $(D_i(v))_i$. If there are no turns and $D_i$ is constant along each crease, it is the balance of forces $\sum D_ie_i=0$.
+
+\section{The doubling unit}\label{sec:unit}
+
+\subsection{Definition of the folded surface}
+Fix a fold angle $\varphi\in(0,\pi)$. The space coordinates are $(z,y,w)$, with $z$ along the crease. Face $A$ lies in the plane $w=0$ on the side $y\le0$, and face $B$ is the mirror image of $A$ with respect to $\Sigma$. In this section the unit of length is the radius of the bundle: the cylinder tangent to both faces has the axis $\{y=0,w=1\}$, and the angle along it ranges over $[0,\varphi]$. Let an even number $k_0\ge16$, an integer $J\ge50$ and a row spacing $x_0>0$ be given, and let
+\[
+d_j=\frac\varphi{k_0}2^{-j},\qquad z_j=jx_0\qquad(0\le j\le J).
+\]
+Stage $j$ is the part between row $j$ and row $j+1$.
+
+\textbf{Bulk.} The bulk vertices of row $j$ are
+\begin{equation}\label{eq:bulk}
+B_i^j=\bigl(z_j,\ r_j\sin(i+\tfrac12)d_j,\ 1-r_j\cos(i+\tfrac12)d_j\bigr),\qquad r_j=\frac{d_j}{2\sin(d_j/2)} .
+\end{equation}
+Adjacent points have distance $d_j$, and the segment between them has distance $\bar a_j=\frac{d_j}2\cot\frac{d_j}2$ from the axis. The bulk of stage $j$ consists of two kinds of facets:
+\begin{itemize}
+\item trapezoid $i$, with lower side $B^j_{i-1}B^j_i$ and upper side $B^{j+1}_{2i-1}B^{j+1}_{2i}$, both centred at the angle $id_j$;
+\item triangles with vertex $B^j_i$ and opposite side $B^{j+1}_{2i}B^{j+1}_{2i+1}$, both centred at the angle $(i+\frac12)d_j$.
+\end{itemize}
+\begin{lemma}\label{lem:bulk}
+At every interior vertex of the bulk (all surrounding facets are bulk facets), the sum of the angles on each side of the row is $\pi$. This also holds if row $J$ is followed by a cylinder with constant cross-section.
+\end{lemma}
+\begin{proof}
+By the half-angle formula, $\frac12(\bar a_j+r_j)=\frac{d_j}4\cdot\frac{1+\cos(d_j/2)}{\sin(d_j/2)}=\frac{d_j}4\cot\frac{d_j}4=\bar a_{j+1}$. So $\bar a_{j+1}-\bar a_j=r_j-\bar a_{j+1}$, and the squared height $x_0^2+(\bar a_{j+1}-\bar a_j)^2$ of the trapezoids equals the squared height $x_0^2+(r_j-\bar a_{j+1})^2$ of the triangles. These trapezoids and triangles are all isosceles and have the same height, so they can be laid side by side in the plane to form a strip in which rows $j$ and $j+1$ each lie on a straight line. On the side of the cylinder the facets are rectangles.
+\end{proof}
+
+\textbf{Margins.} Near $A$ every row has instead two other vertices: $P_0^j$ on face $A$, and $P_1^j$ between $P_0^j$ and $B_1^j$ ($B_0^j$ is not used). The facets of stage $j$ near $A$ are (Figure~\ref{fig:bundle})
+\begin{equation}\label{eq:facets}
+P_0^jP_0^{j+1}P_1^{j+1},\qquad P_0^jP_1^{j+1}P_1^j,\qquad P_1^jP_1^{j+1}B_1^{j+1},\qquad P_1^jB_1^{j+1}B_2^{j+1}B_1^j ,
+\end{equation}
+followed by the bulk facets. We require that
+\begin{equation}\label{eq:plane}
+P_1^j\ \text{lies in the plane of bulk trapezoid $1$, that is, of $B_1^j,B_1^{j+1},B_2^{j+1}$}\quad(0\le j<J),
+\end{equation}
+so the last facet in \eqref{eq:facets} is a planar quadrilateral. Row $J$ is followed by a cylinder with constant cross-section, the polygonal line $P_0^JP_1^JB_1^JB_2^J\cdots$. On the side of $B$ we take the mirror image with respect to $\Sigma$. Since $k_0\ge16$, the two margins do not interfere.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_bundle.pdf}
+\caption{Creases in the sheet on the side of the doubling unit near face $A$. The number of creases doubles from row to row and the row spacing is constant. Blue: the bulk. Red: the creases of the margin, given by Lemma~\ref{lem:unit}. The dashed line is the position $\xi=0.54$ where the boundary of the hole crosses; the part to its left is not used.}\label{fig:bundle}
+\end{figure}
+
+The folded surface can be developed if and only if the sum of the angles is $2\pi$ at every interior vertex. By \eqref{eq:plane}, the facets around $B_i^j$ ($i\ge2$) and their angles are the same as in the bulk, and Lemma~\ref{lem:bulk} applies. The remaining equations are
+\begin{equation}\label{eq:eqs}
+\text{sum of the angles}=2\pi\text{ at }P_0^j,\ P_1^j,\ B_1^j\ (1\le j\le J).
+\end{equation}
+There are no equations in row $0$, which is the boundary of the surface.
+
+\textbf{Names.} The creases $B_iB_{i+1}$ within a row are called \textbf{bulk row creases}, $P_0^jP_1^j$ and $P_1^jB_1^j$ are called \textbf{margin row creases}, and the creases that join two rows are called \textbf{longitudinal creases}.
+
+\subsection{The limit equations}
+Write the points near row $j$ as $(x_0(j+\xi),\ d_jY,\ d_j^2W)$. The scaled coordinates of $B_i^j$ are $\bigl(0,\,i+\frac12,\,\frac12(i+\frac12)^2-\frac1{24}\bigr)+O_i(d_j^2)$, and the remainder is an analytic function of $d_j^2$.
+\begin{lemma}[Formula for the angle defect]\label{lem:exp}
+Suppose that near the vertex $v$ the folded surface is the graph of a piecewise linear function of the plane coordinates $(z,y)$, with gradients $q_1,\dots,q_m$ on the successive sectors. Then
+\[
+2\pi-\text{sum of the angles}=\sum_i\int_{\triangle(0,q_i,q_{i+1})}(1+\abs q^2)^{-3/2}\,dq\qquad(\text{with sign}).
+\]
+In particular, if $q=(\frac{d^2}{x}g^{(1)},dg^{(2)})$, then
+\[
+\frac{x}{d^3}\bigl(2\pi-\text{sum of the angles}\bigr)=\mathcal A(g_1,\dots,g_m)+\zeta,\qquad\mathcal A=\frac12\sum_ig_i\wedge g_{i+1},
+\]
+where, for bounded $g$, $\zeta$ is a smooth function of $g$ and $d^2,d^4/x^2$, and $\zeta$ and its first derivatives with respect to $g$ are at most $C(d^2+d^4/x^2)$.
+\end{lemma}
+\begin{proof}
+By the Gauss--Bonnet formula, the difference between $2\pi$ and the sum of the angles is the signed area of the spherical polygon whose vertices are the normals of the facets. The normal $(-q,1)/\sqrt{1+\abs q^2}$ corresponds to central projection, which maps arcs of great circles to straight segments in the gradient plane, and the area element is $(1+\abs q^2)^{-3/2}dq$. The linear map $g\mapsto q$ has determinant $d^3/x$, and $\abs q^2=d^2(g^{(2)})^2+\frac{d^4}{x^2}(g^{(1)})^2$.
+\end{proof}
+
+Let $d_j^2$ and $d_j^4/x_0^2$ tend to zero. Then \eqref{eq:eqs} becomes the \textbf{limit equations}: at every vertex the gradient polygon of the piecewise affine function $W$ has signed area zero. In the limit equations, the point $(\xi,Y,W)$ of row $j+1$ is $(1+\xi,\frac12Y,\frac14W)$ in the scaling of row $j$, $B_i=(0,i+\frac12,\frac12(i+\frac12)^2-\frac1{24})$, and the equations do not contain $k_0,x_0,\varphi$ or $j$. The unknowns are $P_0=(\xi_0,Y_0,0)$ and $P_1=(\xi_1,Y_1,W_1)$, and \eqref{eq:plane} becomes
+\[
+W_1=\tfrac{13}{12}-\tfrac1{16}\xi_1+(Y_1-\tfrac32).
+\]
+In all rows except the last we fix $\xi_0=-\frac14$, and the unknowns are $q=(Y_0,\xi_1,Y_1)$. We write the three equations of row $j$ as $\mathcal E(q^{j-1},q^j,q^{j+1})=0$.
+
+\begin{lemma}[Computer-assisted]\label{lem:unit}
+\begin{enumerate}
+\item[(i)] There is $q^*=(Y_0^*,\xi_1^*,Y_1^*)=(-0.101923\ldots,0.323802\ldots,0.568945\ldots)$ with $\mathcal E(q^*,q^*,q^*)=0$. For it, twice the scaled area of each facet (the quadrilateral being divided into triangles) is at least $0.306$, and the scaled fold angles of the margin creases (the difference of the scaled gradients on the two sides) are at least $0.016$.
+\item[(ii)] Solving $\mathcal E=0$ for row $j-1$ in terms of rows $j,j+1$ gives a map $\Psi:(q^j,q^{j+1})\mapsto(q^{j-1},q^j)$. There is a fixed norm $\abs\cdot_T$ on $\R^6$ such that on the $\abs\cdot_T$-ball of radius $10^{-6}$ about $(q^*,q^*)$ the map $\Psi$ is defined, $\partial\mathcal E/\partial q^{j-1}$ is invertible, and the norm of the derivative of $\Psi$ is at most $0.795$.
+\item[(iii)] Let the last row be $(\xi_0,Y_0,\xi_1,Y_1)=(-0.3,-0.38,0.13,0.45)$, followed by a cylinder with constant cross-section. Then rows $J-1,\dots,J-49$ can be solved for one after the other, the derivative matrix is invertible at each step, twice the scaled area of each facet is at least $0.306$, and $(q^{J-49},q^{J-48})$ lies in the ball of (ii). For these rows and for the solution $q^*$ we have $Y_0<Y_1<\frac32$ with gaps at least $0.3$, the scaled interior angle of face $A$ at $P_0^j$ ($j<J$) is less than $\pi$, and the four scaled interior angles of the quadrilateral in \eqref{eq:facets} are less than $\pi$, all with fixed slack. The same holds for all rows in the ball of (ii).
+\item[(iv)] For the solution $q^*$ there are linear functions $l$ at $P_0,P_1,B_1$ such that the values of $W-W(v)-l$ at all adjacent vertices are greater than $0.0028,\,0.088,\,0.067$, respectively. The $(\xi,Y)$ coefficients of $l$ can be taken as $(-0.0087,0.1132)$, $(-0.0673,0.4224)$, $(-0.1134,1.9322)$.
+\item[(v)] The vertices of row $0$ have $\xi\le0.33$, and the vertices of row $1$ (in the coordinates of row $0$) have $\xi\ge0.74$. The $Y$ coordinates of the intersections of the line $\xi=0.54$ with the creases of stage $0$ are $-0.0617,0.0920,0.5074,0.6268,1.365,1.635,2.365,2.635$, and then repeat with period $1$; adjacent ones differ by at least $0.11$.
+\item[(vi)] The following ``forces per unit length'' are all positive and are balanced at $P_0,P_1,B_1$ and at the bulk vertices (the crease vectors in scaled coordinates, multiplied by these numbers, add up to zero). Bulk vertices: $1$ on each of the two creases to the right, $2$ to the left, $6$ on row creases that are bases of triangles, and $7$ on row creases that are upper sides of trapezoids. $B_1$: $5.53$ to the left (to $P_1^{j-1}$), $5.37$ to $P_1^j$, and the bulk values on the others. $P_0$ to $P_0^{j-1},P_0^{j+1},P_1^{j+1},P_1^j$: $1.116,\,1,\,0.05,\,0.0648$. $P_1$ to $P_0^{j-1},P_1^{j-1},P_0^j,P_1^{j+1},B_1^{j+1},B_1^j$: $1,\,1.289,\,0.5,\,2,\,2,\,0.6245$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The program \texttt{certify\_mu1.py} uses ball arithmetic with 900 binary digits and automatic differentiation, and encloses every quantity in an interval that contains the true value. (i) uses the Krawczyk criterion: let $\tilde q$ be an approximate solution and $\mathcal C_0$ an approximate inverse of the derivative; if $\abs{\mathcal C_0\mathcal E(\tilde q)}+\sup\norm{\Id-\mathcal C_0D\mathcal E}\varrho<\varrho$ on the box $\tilde q+[-\varrho,\varrho]^3$, then the box contains exactly one solution, and the derivative is invertible in the box. (ii) is evaluated directly on a box. (iii) uses the same criterion row by row, where the enclosure of each row is inserted into the next. (iv), (v) and (vi) are evaluated directly. The numbers in (vi) that are written as decimals are obtained by solving the balance equations, and the list gives approximate values.
+\end{proof}
+
+\textbf{Bulk vertices.} At $B_i$ ($i\ge2$), take $B_i$ as origin and subtract the tangent $(i+\frac12)Y$ in the $Y$ direction. Then $W$ has the value $\frac12$ at the two neighbours in the same row ($Y=\pm1$), the value $\frac1{32}+\frac1{24}(1-\frac14)=\frac1{16}$ at the two neighbours in the next row ($\xi=1,Y=\pm\frac14$), and the value $\frac18+\frac1{24}(1-4)=0$ at the neighbour in the previous row ($\xi=-1,Y=\pm\frac12$). After subtracting $\frac1{32}\xi$ the three values are $\frac12,\frac1{32},\frac1{32}$, all positive. The scaled fold angles of the bulk creases are fixed positive numbers: on the two sides of a row crease only $g^{(1)}$ differs, and on the two sides of a longitudinal crease $g^{(2)}$ differs by $\frac12$.
+
+\begin{lemma}[Stability]\label{lem:stab}
+There are absolute constants $\epsilon_*>0$ and $C$ with the following property. Replace the equation of row $j$ by $\mathcal E+\zeta_j=0$, where $\zeta_j$ is a $C^1$ function of $(q^{j-1},q^j,q^{j+1})$ and $\sup_j\norm{\zeta_j}_{C^1}\le\epsilon\le\epsilon_*$ in a fixed neighbourhood of the solution, and keep the last row fixed. Then the equations have a solution. In the last $49$ rows it differs from the solution of Lemma~\ref{lem:unit}(iii) by at most $C\epsilon$, and in row $J-49-m$ ($m\ge0$) it differs from $q^*$ by at most $C(10^{-6}\,0.8^m+\epsilon)$. The solutions for two perturbations $\zeta,\zeta'$ differ by at most $C\sup_j\norm{\zeta_j-\zeta'_j}_{C^0}$. The constant $C$ does not depend on $J$.
+\end{lemma}
+\begin{proof}
+In the last $49$ rows the derivative is invertible at each step. We solve row by row with the inverse function theorem, with error $C\epsilon$ (finitely many steps). After that, the perturbed equations can still be solved for $q^{j-1}$ and give maps $\Psi_j$ with $\norm{\Psi_j-\Psi}_{C^1}\le C\epsilon$. So their contraction factor is at most $0.8$, and $\abs{\Psi_j(q^*,q^*)-(q^*,q^*)}\le C\epsilon$. The stated bounds follow by induction; the inequalities in (ii) have slack, so the ball can be enlarged slightly, and for small $\epsilon_*$ the solution stays in the ball. The difference of two solutions satisfies $e_{j-1}\le0.8e_j+C\sup\norm{\zeta-\zeta'}_{C^0}$.
+\end{proof}
+
+\section{Good vertices}\label{sec:good}
+\begin{defn}\label{def:good}
+A \textbf{good vertex} is a cone with directions $e_k$ in the sheet (in cyclic order, with angles in $(0,\pi)$ between adjacent ones) and directions $G_k$ in space, such that every crease has fold angle in $(0,\pi)$ and there is a unit vector $\nu$ with $G_k\cdot\nu>0$, with all $(G_k\times G_{k+1})\cdot\nu$ nonzero and of the same sign, and such that the projections of the $G_k$ along $\nu$ \textbf{go around the origin exactly once}.
+\end{defn}
+In terms of the projection along $\nu$, the last two conditions say that the projection is star-shaped and goes once around the origin. So \textbf{the cone is the graph over the plane $\nu^\perp$ of a piecewise linear function that is homogeneous of degree one and positive away from the origin}. If there are only four creases, the last condition holds automatically: the four projected angles are all less than $\pi$, and their sum is a multiple of $2\pi$ and less than $4\pi$. Since the angles between adjacent $e_k$ are less than $\pi$, the $e_k$ span the plane positively, that is, every $-e_k$ is a nonnegative combination of the $e_i$. Adding these identities over $k$ we obtain numbers $D_k$, all positive, with $\sum D_ke_k=0$. The sum of the angles in the sheet is $2\pi$, or differs from $2\pi$ by a small prescribed angle defect.
+
+\textbf{The scaled family.} With $\nu$ as third axis, write the cone as
+\begin{equation}\label{eq:scale}
+\mathsf U(X,Y)=\bigl(\ell X,\ tY,\ \theta tW(X,Y)\bigr),\qquad a=t/\ell .
+\end{equation}
+The true gradient of the height is $(\theta aW_X,\theta W_Y)$. For a constant $\Lambda$, $\mathcal G(\Lambda)$ is the set of good vertices with the following properties: the number of creases is at most $\Lambda$; $W\ge\Lambda^{-1}\abs{(X,Y)}$; the angles between adjacent creases in the $(X,Y)$ plane lie in $[\Lambda^{-1},\pi-\Lambda^{-1}]$; the jump of $\nabla W$ across every crease lies in $[\Lambda^{-1},\Lambda]$; $\abs{\nabla W}\le\Lambda$ and $\theta,\theta a\le\Lambda$; and the scaled direction (unit vector) $(\alpha,\beta)$ of every crease satisfies
+\begin{equation}\label{eq:N}
+\text{(N)}\qquad a\le1:\ \abs\alpha\ge\Lambda^{-1}\ \text{or}\ \abs\alpha\le\Lambda a^2;\qquad a\ge1:\ \abs\beta\ge\Lambda^{-1}\ \text{or}\ \abs\beta\le\Lambda a^{-2}.
+\end{equation}
+\begin{itemize}
+\item \textbf{Strong vertices}: $\ell=t=\theta=1$ (times a common size). Among their creases, those whose fold angle has a lower bound independent of $k_0$ are called \textbf{strong creases}.
+\item \textbf{Flat vertices}: $\theta,\theta a\le C/k_0$. The sheet is then almost isometric to $\nu^\perp$.
+\end{itemize}
+The shapes $W$ form a compact set. The inner product of two directions $\mathsf U(\zeta_1),\mathsf U(\zeta_2)$ in the sheet is given by $W$ and $(\ell,t,\theta)$, and the angle defect is $\theta^2a$ times a smooth function of $W$ and $(\theta^2,(\theta a)^2)$, which at $(0,0)$ equals $\mathcal A$ of Lemma~\ref{lem:exp}. So the estimates below for scaled quantities are uniform as $(\theta^2,(\theta a)^2)\to(0,0)$.
+
+\textbf{Units for the shifts.} Let $(\alpha_E,\beta_E)$ be the scaled vector of the crease $E$, whose length is $\abs E\approx(\ell^2\alpha_E^2+t^2\beta_E^2)^{1/2}$. We write the shift as
+\begin{equation}\label{eq:tau}
+D_E=\sigma\,\tau_E\,\theta^2a\abs E .
+\end{equation}
+(Here $\sigma$ is the relative size of the hole, that is, the hole has scaled size $\sigma$.) Since $\abs E\hx_E\approx(\ell\alpha_E,t\beta_E)$, the balance $\sum D_E\hx_E=0$ is equivalent to $\sum\tau_E(\alpha_E,\beta_E)=0$ (up to a small perturbation at flat vertices). Let
+\begin{equation}\label{eq:mu0}
+\mu_E=(\alpha_E^2+a^2\beta_E^2)^{1/2}\quad(a\le1),
+\end{equation}
+so that $\abs E\approx\ell\mu_E$. The difference of the scaled gradients on the two sides of $E$ is $c_E(-\beta_E,\alpha_E)$ with $c_E\in[c,C]$ (taking $\abs{(\alpha_E,\beta_E)}\sim1$), and the difference of the true gradients is $\theta c_E(-a\beta_E,\alpha_E)$. So at flat vertices
+\begin{equation}\label{eq:phi}
+\varphi_E\approx c_E\,\theta\,\abs E/\ell\approx c_E\theta\mu_E .
+\end{equation}
+For $a\ge1$ we exchange the two coordinates, that is, we replace $(\ell,t,\theta,a)$ by $(t,\ell,\theta a,a^{-1})$; \eqref{eq:scale} and \eqref{eq:tau} are invariant under this exchange ($\theta^2a$ does not change).
+
+\textbf{The meaning of condition (N).} It excludes creases that are almost transverse after scaling, but not transverse enough. Let $a\le1$, let $E$ have the scaled direction $(\alpha,\beta)$, and let $\mu^2=\alpha^2+a^2\beta^2$. A true displacement $y$ in the sheet perpendicular to $E$ is $\frac y{\ell\mu}(-a\beta,\alpha/a)$ in scaled coordinates. Its components along $(-\beta,\alpha)$ and along $(\alpha,\beta)$ are
+\begin{equation}\label{eq:shear}
+\frac{y\mu}t,\qquad\frac{y\mu}t\cdot\frac{\alpha\beta(1-a^2)}{\mu^2} .
+\end{equation}
+By (N), $\abs{\alpha\beta}/\mu^2\le C(\Lambda)$ (use $\mu\ge\abs\alpha$ if $\abs\alpha\ge\Lambda^{-1}$, and $\mu\ge a\abs\beta$ if $\abs\alpha\le\Lambda a^2$). So a displacement across $E$ is also transverse in scaled coordinates, with bounded shear. Without (N), for example if $\alpha=\beta a$, the shear is of order $1/a$, and Lemma~\ref{lem:hole} fails.
+\begin{itemize}
+\item (N) holds automatically if $a$ and $a^{-1}$ are bounded ($\Lambda$ depends on the bound). So it only has to be verified for $a\to0$ and $a\to\infty$.
+\item (N) is preserved by small tilts of $\nu$. Let $a\le1$, let the new third axis be $\nu'\propto(-\theta al_1,-\theta l_2,1)$, let the first axis have the direction $(1,0,\theta al_1)$, and let the second axis be perpendicular to both. Then the new scaled coordinates of $\mathsf U(X,Y)$ are
+\begin{equation}\label{eq:tilt}
+X'=\frac{X+\theta^2a^2l_1W}{(1+\theta^2a^2l_1^2)^{1/2}},\qquad Y'=Y+O(\theta^2),
+\end{equation}
+so $\alpha$ changes by $O(a^2)$ and a factor close to $1$. For $a\ge1$ one chooses the second axis first, and the situation is symmetric.
+\end{itemize}
+
+\textbf{Vertices in the rows.} The vertices of row $j\ge1$ of the unit of Section~\ref{sec:unit} (with bundle radius $R$) are members of the scaled family: $(\ell,t,\theta)=(x_0R,\,d_jR,\,d_j)$, and $W$ is obtained from Lemma~\ref{lem:unit}(iv) and the computation after it by subtracting the linear function $l$ (that is, $\nu$ is a slightly tilted normal; for small $d_j$ the conditions on the projection hold automatically). There are at most $6$ creases, the scaled fold angles have a positive lower bound, and the scaled angle of the sector of face $A$ at $P_0$ is about $177^\circ$, which is less than $\pi$. Condition (N): for the longitudinal creases and the margin row creases, $\abs X$ and $\abs Y$ have positive lower bounds (the proof of Lemma~\ref{lem:cone} lists the values). For the bulk row creases $\abs Y=1$, and the whole row lies in a plane perpendicular to the axis of the bundle. So if the first axis is the axial direction (for cones, the direction of the generator through the vertex), then $X=0$ for cylinders, and $\abs X\le C\bar\sigma a^2$ for cones (the radial component of a chord is at most $d_j^2R$, the inner product of the radial direction and the generator is $\sin\mathsf r$, where $\mathsf r$ is the half-angle, and $x_0\mathsf r\approx x_0R/S\le\bar\sigma$, where $S$ is the distance from the apex). After tilting $\nu$ it is still $O(a^2)$. So these vertices belong to $\mathcal G(\Lambda_0)$ with an absolute constant $\Lambda_0$ (except in the last $49$ rows, where no holes are cut).
+
+\section{Bundles with prescribed angle defects}\label{sec:row}
+
+\subsection{The shifts on the creases}\label{sec:shiftrow}
+Suppose that holes will be cut at the vertices of rows $1\le j\le j_0$ of the bundle and not at those of rows $j\ge j_0+1$, and that $J\ge j_0+N_*$, where $N_*\ge50$ is an absolute constant that is fixed in the proof of Proposition~\ref{prop:row}. On every crease $E'$ at every vertex $u$ where a hole will be cut we prescribe a shift $D'_{E'}(u)>0$ of the next level, such that the second equation of \eqref{eq:close} holds. In rows $j\ge j_0+1$ we take $D'=0$. By \eqref{eq:DE} this determines the turn $\varsigma'_{E'}$ on each crease, and hence the angle defect at $u$ is prescribed: $S_u=2\pi-\sum_{E'\ni u}\varsigma'_{E'}(u)$.
+
+The choice is as follows, always in the units of \eqref{eq:tau} with $(\ell,t,\theta)=(x_0R,d_jR,d_j)$ and $\sigma=\sigma':=s\rho_*'$, where $\rho_*'$ is the $\rho_*$ of the next replacement:
+\begin{itemize}
+\item Rows $2\le j\le j_0$: $\tau$ is given by the numbers of Lemma~\ref{lem:unit}(vi) multiplied by $\lambda_E$ (one number for each bundle, between two positive constants), and at each vertex two of the numbers are adjusted so that \eqref{eq:close} holds exactly. The adjustments are $O(\sigma'+\text{deviation of the geometry})$. The bulk vertices are equivalent under the symmetry group of the row (rotations and reflections). We take equivariant data, so the values at the two ends of a bulk row crease are equal. At $B_1$, the two creases to the right and $B_1B_2$ have the bulk values, and the other two are adjusted.
+\item Row $1$: on the creases to the left (stage $0$), $D'$ is constant along the crease and equal to $\lambda_E$ times the numbers for the left creases in (vi). The number $\lambda_E$ is determined by the condition that the resultant of these forces along the midline is $c'_E=\frac{\lambda'}{1+\lambda'}D_E(v)$ with $\lambda'=\sigma'/k_0^2$; the same $\lambda'$ is used for all bundles at a vertex $v$ (this is used in Lemma~\ref{lem:fan} and Section~\ref{sec:step}). Then $\lambda_E$ automatically lies between two positive absolute constants (depending on the bound for $\varphi$): stage $0$ has about $k_0$ creases, and the \textbf{component along the midline} of the force on each is about $\sigma'\lambda_E\frac{d_0^3}{x_0}\cdot x_0R=\sigma'\lambda_Ed_0^3R$ (if $d_0/x_0$ is large, the force itself can be larger, but the excess is perpendicular to the midline and cancels by symmetry). So the resultant is about $\sigma'\lambda_ERd_0^3k_0=\sigma'\lambda_ER\varphi^3/k_0^2$, while $D_E(v)=Rg(\varphi)(1+O(k_0^{-1}+s))$ and $g(\varphi)\sim\varphi^3$. The others are the numbers of (vi) times $\lambda_E$ with small adjustments: four numbers (in the bulk the values on the right creases, on the upper sides of trapezoids and on the bases of triangles, and the value on $B_1P_1$ at the end $B_1$) satisfy the four equations of the bulk and of $B_1$, with a nondegenerate coefficient matrix; at each of $P_0$ and $P_1$ two of the numbers on the right creases or the row creases are adjusted.
+\end{itemize}
+(The four equations of row $1$: a bulk vertex has the two directions along the row and perpendicular to it. The direction along the row determines the difference between the values on the bases of triangles and on the upper sides of trapezoids, and the perpendicular direction determines the right value. The two equations of $B_1$ determine the value on $B_1P_1$ at its end $B_1$ and the common value on the bulk row creases. Explicitly, let $r,\tau_1,\tau_2,b$ be the right value, the upper-side value, the base value and the value on $B_1P_1$ at its end $B_1$. The left-hand sides of the four equations are $2r$ and $\tau_2-\tau_1$ for the bulk, and $2r+\xi_1^*b$ and $\tau_1+(Y_1^*-\frac32)b$ for $B_1$, and the right-hand sides are determined by the values on the left. The absolute value of the determinant is $2\xi_1^*=0.6476\ldots$.)
+
+The numbers in these choices and the geometry depend on each other. The existence of a solution that satisfies all requirements is proved in Proposition~\ref{prop:row}. The next lemma is only an estimate for given data: the geometry is close enough to $q^*$ of Lemma~\ref{lem:unit}, and $\tau$ lies between two positive constants.
+\begin{lemma}[The cones exist and are not wide]\label{lem:cone}
+Let $s\le\bar s$. For the data above, on all creases except those with $\varsigma'=0$ and for all $a=t/\ell$ (including $a\to0,\infty$),
+\[
+\abs{\varsigma'_{E'}}\le C\sigma'\varphi_{E'}^2,\qquad\frac{\text{width of the bundle}}{\abs{E'}}\le C\sigma',\qquad\mu_{E'}\ge c ,
+\]
+where $C,c$ do not depend on $a$ or the row. In particular the condition of Lemma~\ref{lem:coneexist} holds.
+\end{lemma}
+\begin{proof}
+Let $(X,Y)$ be the scaled vector of $E'$, so $\abs{E'}^2\approx\ell^2X^2+t^2Y^2$. Let $\Delta\tau$ be the difference of the values of $\tau$ at the two ends, expressed in the same unit. By \eqref{eq:DE}, \eqref{eq:tau} and \eqref{eq:phi},
+\[
+\frac{\abs{\varsigma'_{E'}}}{\varphi_{E'}^2}\le\frac{C\sigma'\abs{\Delta\tau}\,\theta^2a\,\ell^2}{c_{E'}^2\theta^2\abs{E'}^2}=\frac{C\sigma'\abs{\Delta\tau}}{c_{E'}^2(a^{-1}X^2+aY^2)}\le\frac{C\sigma'\abs{\Delta\tau}}{2c_{E'}^2\abs{XY}} .
+\]
+So it is enough that every crease with different $D'$ at its two ends has $\abs X,\abs Y\ge c$. By the coordinates in Lemma~\ref{lem:unit}(i), the values of $\abs Y$ for the longitudinal creases are $0.050$ for $P_0P_0'$, $0.38$ for $P_0P_1'$, $0.28$ for $P_1P_1'$, $0.18$ for $P_1B_1'$ (all are lower bounds) and $\frac14$ in the bulk, while $X\geq0.67$. For the margin row creases $P_0P_1$ and $P_1B_1$, $(\abs X,\abs Y)$ is at least $(0.57,0.67)$ and $(0.32,0.93)$. Here we use that holes are cut only up to row $J-N_*$, where the geometry is close to the solution $q^*$ of Lemma~\ref{lem:unit}; this also applies to the creases from row $j_0$ to row $j_0+1$ (with $D'=0$ at one end). The bulk row creases have $X=0$, but $D'$ is equal at their two ends and $\varsigma'=0$; the creases of stage $0$ have $\varsigma'=0$. The bound $\mu\ge c$ holds since $\mu\ge\abs X$ for $a\le1$, and after exchanging the coordinates $\mu\ge\abs Y$ for $a\ge1$. The width of the bundle follows from $\vartheta$ in Lemma~\ref{lem:coneexist} and the same estimate (with $\tau$ in place of $\Delta\tau$ and $D'/\abs{E'}$ in place of $\varsigma'$).
+\end{proof}
+
+\subsection{Existence}
+The \textbf{end profile} of the bundle of a crease $E=vv'$ is a given prismatic or pyramidal surface (with apex on the line of $E$): the bulk of its cross-section is part of a regular polygon, and only two vertices are changed in the margin on each side, with $P_0^J,P_1^J$ at the scaled positions of Lemma~\ref{lem:unit}(iii) (for pyramids, on the lines through the apex). It is determined by $\varphi_E$, the number of creases $k_02^J$ and the two numbers $D_E(v),D_E(v')$. The end profile extends along the middle part of $E$. Since its cross-section depends only on $(\varphi_E,k_02^J)$ and these two numbers, the doubling parts that start from $v$ and from $v'$ can be joined to the same end profile, and their row spacings may be different.
+\begin{prop}\label{prop:row}
+Let $\bar\sigma$ be the relative change of $D_E$ per row along the doubling part. There is $\bar k$, which depends only on the constants $c,C$ in the conditions below and not on $k_0$, and for every $k_0\ge\bar k$ there is $\bar s$ (which may depend on $k_0$ and the fixed parameters), with the following property. If $k_0\ge\bar k$, $\varphi\le\pi-c$, $d_0^2/x_0\le1/\bar k$, $J\ge j_0+N_*$, $s,\bar\sigma\le\bar s$, and in the conical case $d_0/x_0\le C$, then there is a bundle with the given end profile such that the angle defect at every vertex of rows $1\le j\le J$ has the value prescribed in 5.1, and the scaled variables differ from the solution of Lemma~\ref{lem:unit} by at most
+\begin{equation}\label{eq:dev}
+C(s+\bar\sigma+d_0^2+d_0^4/x_0^2)
+\end{equation}
+(in rows $\le J-N_*$, relative to $q^*$, plus $C\,0.8^{N_*}$). The fold angles of the longitudinal creases of stage $j$ are at most $Cd_j(1+d_j/x_0)$, and in rows $\le J-50$ at least $cd_j$ (if $d_j/x_0$ is large, the fold angles of cylindrical bundles can really be $d_j^2/x_0\gg d_j$). The normals of the facets in the bundle differ from the arc of normals between the two faces by at most $Cd_0(1+d_0/x_0)$. In stage $0$ the midline $M^{0}$ of the band is parallel to the midline $M_E$ of the end profile, and seen from $v$
+\begin{equation}\label{eq:shift}
+D_E=D_E^{0}+c'_E ,
+\end{equation}
+where $c'_E$ is the resultant along $M_E$ of the forces $D'$ on the creases of stage $0$. If there is no next level ($D'=0$) and the end profile is a cylinder, then $D_E=R\,g(\varphi)(1+O(k_0^{-1}))$.
+\end{prop}
+\begin{proof}
+\emph{Coordinates.} For cylinders we use the coordinates of Section~\ref{sec:unit}. For cones, let the $z$ axis be the line of tangency on face $A$, let $S$ be the distance from the apex, and let $R(z)$ be the radius of normal curvature of the cone along this generator. It is a linear function of $z$, and $x_0R/S\le\bar\sigma$. Near row $j$ we use the scales $(x_0R,\,d_jR(z_j),\,d_j^2R(z_j))$. The cone is $W=\frac12Y^2$ with error $O(d_j^2+\bar\sigma)$. The curve in which a plane perpendicular to the axis cuts the cone is displaced in the direction of tangency by $\frac{y^2}{2S}$, which after scaling is $\frac12\frac{x_0R}{S}\frac{d_j^2}{x_0^2}Y^2=O(\bar\sigma Y^2)$, where we used $d_0/x_0\le C$. So the conical case is a small $C^1$ perturbation of the cylindrical case, of size $C\bar\sigma$.
+
+\emph{Bulk.} In every row we take the vertices of a regular polygon perpendicular to the axis. The facets are isosceles trapezoids and isosceles triangles, and each row has one unknown, the scaled offset $c_j$ of the vertices from the cylinder (cone): $W=\frac12(i+\frac12)^2+c_j$ at $B_i^j$, with standard value $-\frac1{24}$. Let $\pi+\Delta_j$ be the sum of the angles of stage $j$ on the right side of row $j$. If $\beta$ is the base angle of the trapezoid and $\alpha$ the apex angle of the triangle, then $2\beta+\alpha=\pi+\Delta_j$, and the sum of the angles on the left side of row $j+1$ is $(\pi-\beta)+\frac{\pi-\alpha}2=\pi-\frac12\Delta_j$. So the angle defect at the bulk vertices of row $j$ is $-\Delta_j+\frac12\Delta_{j-1}$. The facets on the right side of row $j$, together with their mirror images in the plane of the row, form a vertex with sum of angles $2\pi+2\Delta_j$. We apply Lemma~\ref{lem:exp} to it (the estimate obtained in this way also holds if $d_j/x_0$ is large). For cylinders
+\[
+\frac{x_0}{d_j^3}\Delta_j=\mathsf e_j+O(d_j^2+d_j^4/x_0^2),\qquad\mathsf e_j:=c_j-\tfrac14c_{j+1}+\tfrac1{32} .
+\]
+(To check the coefficients: for large $x_0$, $\Delta_j\approx(2\cdot\text{upper side}-\text{lower side})/x_0$, and the side length in row $j$ is $d_j(1-c_jd_j^2-\frac1{24}d_j^2+\cdots)$.) Every bulk vertex of row $j$ has two creases to the right and one to the left, and the prescribed angle defect is $2\varsigma'_j-\varsigma'_{j-1}=O(s d_j^3/x_0)$. So the equations are
+\[
+4\mathsf e_{j-1}-\mathsf e_j=O(s+\bar\sigma+d_j^2+d_j^4/x_0^2),\qquad\mathsf e_J=O(\bar\sigma+d_J^2+\cdots),
+\]
+where the right-hand sides are $C^1$-small functions of $(c_{j-1},c_j,c_{j+1})$. Starting from the end profile we solve for $\mathsf e_{j-1}=\frac14\mathsf e_j+\cdots$ row by row, and then for $c_j=\frac14c_{j+1}-\frac1{32}+\mathsf e_j$. Both steps contract with factor $\frac14$, so $c_j$ differs from the standard value by at most \eqref{eq:dev}, independently of $J$.
+
+\emph{Margins.} By Lemma~\ref{lem:exp}, the equations at $P_0,P_1,B_1$, multiplied by $x_0/d_j^3$, differ from the limit equations $\mathcal E=0$ by the amount \eqref{eq:dev}, including derivatives; the prescribed angle defects contribute $O(s)$.
+
+\emph{The fixed point.} The prescribed angle defects contain $D'$, the $D'$ are adjusted according to the geometry, and the turns at $u$ also involve $D'$ at the adjacent vertices. So the equations of row $j$ depend indirectly on rows $j\pm2$, and Lemma~\ref{lem:stab} cannot be applied directly. The two halves of a bundle (on the side of $v$ and on the side of $v'$) are separated by the given end profile and are solved separately, and different bundles do not influence each other. Fix one half. The unknowns are
+\[
+\boldsymbol\tau=\bigl(\tau_{E'}(u)\bigr),\quad u\text{ in rows }1,\dots,j_0,\ E'\ni u,\ \text{and the number }\lambda_E\text{ of stage }0,
+\]
+with the supremum norm (by symmetry there are only finitely many bulk numbers in each row). Let $\mathcal B$ be the closed set of all $\boldsymbol\tau$ that differ from the numbers listed in 5.1 (times $\lambda_E$) by at most $\epsilon_0$, with $\lambda_E$ restricted to an interval between two positive constants. Here $\epsilon_0$ is an absolute small number such that all $\tau$ are positive, and the two ends of the bulk row creases of one row (including the two ends of $B_1B_2$) share the same number by symmetry. The map $\mathcal T:\mathcal B\to\mathcal B$ is defined in two steps.
+
+Step 1: from $\boldsymbol\tau$ to the geometry. For given $\boldsymbol\tau$ the turns $\varsigma'_{E'}$ are explicit functions of the crease lengths by \eqref{eq:DE}. The equations $S_u=2\pi-\sum\varsigma'_{E'}(u)$ for the angle defects involve only the geometry of three adjacent rows, with $\boldsymbol\tau$ as a parameter, and the scaled perturbation is at most $C\sigma'$, including its derivatives with respect to the geometry and to $\boldsymbol\tau$. We first solve the recursion of the bulk for $c_j$ and then the margins with Lemma~\ref{lem:stab}. This gives a unique geometry $\mathsf q(\boldsymbol\tau)$. It satisfies \eqref{eq:dev}, and its Lipschitz constant with respect to $\boldsymbol\tau$ is $C\sigma'$, independently of $J,a$. This step does not require $\boldsymbol\tau$ to be balanced.
+
+Step 2: from the geometry and the old $\boldsymbol\tau$ to the new $\boldsymbol\tau$. At each $u$, start from a chosen crease and lay the sectors and bands out in the sheet one after the other up to the last sector (we cut along the chosen crease), with the sector angles of $\mathsf q(\boldsymbol\tau)$ and the old turns $\varsigma'$. The midline directions $\hx_{E'}$ obtained in this way are defined for arbitrary trial data. We require $\sum D'_{E'}\hx_{E'}=0$ for the new $\tau$. This is linear in the new $\tau$; the other numbers are fixed as in 5.1 and we solve for two of them (for the bulk and $B_1$ in row $1$, four equations for four numbers). $\lambda_E$ is given explicitly by $c'_E$ and the angles between the creases of stage $0$ and the midline. After scaling, the coefficient matrices differ from those at $q^*$ by $C(\sigma'+\text{\eqref{eq:dev}}+0.8^{N_*})$, so they are uniformly invertible: a turn $\varsigma'\le C\sigma'\theta^2a$ changes the scaled direction by $\varsigma'(-a\beta,\alpha/a)$, which is at most $C\sigma'\theta^2$ for $a\le1$ and at most $C\sigma'(\theta a)^2$ for $a\ge1$, uniformly in $a$. So the new $\boldsymbol\tau$ differs from the numbers in 5.1 by at most $C(\sigma'+\text{\eqref{eq:dev}}+0.8^{N_*})$. Here $C$ is an absolute constant or depends only on the fixed parameters, and the constant in front of $0.8^{N_*}$ is absolute (it comes only from the doubling unit). So we first choose $N_*$ large, then $\bar k$ large and $\bar s$ small, and make this at most $\epsilon_0$, so that the new $\boldsymbol\tau$ is again in $\mathcal B$. Its Lipschitz constant with respect to the geometry is $C$, and with respect to the old $\boldsymbol\tau$ directly it is $C\sigma'$.
+
+\emph{Uniformity of these constants.} Consider first $\lambda_E$. The number of creases of stage $0$ lies between $ck_0$ and $Ck_0$. If the forces are the proportions in (vi) (with $\lambda_E=1$), the component of each along the midline is $\sigma'd_0^3R$ times a number $m_{E'}$. The $\xi$ components of the scaled crease vectors have positive upper and lower bounds, so $m_{E'}\in[c,C]$, independently of $a$ and $k_0$. Hence
+\[
+\lambda_E=\frac{c'_E}{\sigma'd_0^3R\sum_{E'}m_{E'}}=\frac{1}{1+\lambda'}\cdot\frac{D_E(v)}{R\varphi^3}\cdot\frac{k_0}{\sum_{E'}m_{E'}},
+\]
+where we used $d_0=\varphi/k_0$ and $\lambda'=\sigma'/k_0^2$. The second factor on the right is close to $g(\varphi)/\varphi^3$, which has positive upper and lower bounds for $\varphi\le\pi-\hat c$, and the third factor lies between $1/C$ and $1/c$. The two constants for $\lambda_E$ are chosen according to this bound, so the $\lambda_E$ obtained in Step 2 stays between them. $\frac1{k_0}\sum m_{E'}$ is an average, and its derivative with respect to the geometry (in the supremum norm) is at most the maximum of the derivatives of the terms. So the Lipschitz constant of $\lambda_E$ with respect to the geometry is also $C$, independently of $k_0$. Now consider $\mathcal B$. The condition ``the difference from the numbers in (vi) times $\lambda_E$ is at most $\epsilon_0$, and $\lambda_E$ lies in the given closed interval'' is linear in $(\boldsymbol\tau,\lambda_E)$. So $\mathcal B$ is a closed convex set in the supremum norm, and Lipschitz constants can be obtained from bounds of the derivatives. The equations of each row involve only quantities at most two rows away and the common number $\lambda_E$ (which is determined only by the geometry of rows $0$ and $1$), the partial derivatives have bounds independent of the row, and the number of quantities involved in each row (after grouping by symmetry) has an absolute upper bound. So the bounds for the sums over rows do not depend on $J$.
+
+Altogether the Lipschitz constant of $\mathcal T$ is $C\sigma'<1$, and there is a unique fixed point. At the fixed point the old and new $\boldsymbol\tau$ agree and the angle defects have the values computed from it. So the first equation of \eqref{eq:close} holds, the two sides of the cut coincide, and the second equation holds as well. The data are equivariant under $\Sigma$ and the symmetry group of the rows, and by uniqueness so is the solution; the side of face $B$ is obtained by symmetry.
+
+\emph{Fold angles and normals.} The true gradient is $(\frac{d_j^2}{x_0}g^{(1)},d_jg^{(2)})$ and the scaled gradient is bounded, so the jump of the true gradient across a longitudinal crease is at most $C(d_j+d_j^2/x_0)$. The difference of $g^{(2)}$ has a positive lower bound (Lemma~\ref{lem:unit}(i); the $\xi$ components of the scaled crease vectors are not zero), so the jump is at least $cd_j$ (in the last $49$ rows we only use the upper bound).
+
+\emph{Midlines.} Consider a transversal $\gamma_0$ through stage $0$ and a transversal $\gamma_1$ through the end profile, both from face $A$ to face $B$. The region between them contains all vertices of rows $1,\dots,J$. Replace the creases in it by the bands of the next level. By Lemma~\ref{lem:close} the closed paths around all vertices are trivial, so we obtain a flat simply connected sheet, and developing $A$ and $B$ together along $\gamma_0$ and along $\gamma_1$ gives the same result. Along $\gamma_1$ no bands are crossed, and we obtain the motion of the end profile. Along $\gamma_0$ the creases $E'$ of stage $0$ are crossed; they have $\varsigma'=0$, and at each of them the sheet behind it is translated additionally by $-D'\hx_{E'}^\perp$. Translations do not change directions, so they can be added: the motion of the end profile is the motion of the sharp stage $0$ followed by the translation $-\sum D'\hx_{E'}^\perp$. By the symmetry with respect to $\Sigma$, $\sum D'\hx_{E'}$ is parallel to the midline and has magnitude $c'_E$. The rotational parts of the two motions agree, so $M^0\parallel M_E$, and the translational parts give \eqref{eq:shift}.
+
+\emph{The last statement.} If $D'=0$, the whole bundle is flat and $D_E$ can be read off from the cross-section of the end profile. The ideal arc length from the point of tangency on $A$ to the one on $B$ is $\varphi=k_02^Jd_J$. The bulk of the polygonal cross-section has $k_02^J-3$ segments, each of length exactly $d_J$. On the side of $A$, the length from the point of tangency along $A$ to $P_0^J$ (with sign) and then through $P_1^J$ to $B_1^J$ equals the $y$ coordinate of $B_1^J$ plus $O(d_J^3)$, that is, $\frac32d_J+O(d_J^3)$. The same holds on the side of $B$. So $D_E/R=2\tan\frac\varphi2-\varphi+O(d_J^3)$, while $g(\varphi)\ge\frac1{12}\varphi^3$.
+\end{proof}
+Now let $D_E$ be given. For cylinders we choose $R$ by the last statement (continuity and monotonicity). For cones we choose $\vartheta$ of Lemma~\ref{lem:coneexist} such that the turn is exactly $\varsigma_E$, and the position of the apex is given by $D_E(v),D_E(v')$. The margin vertices $P_0^J,P_1^J$ change the length of the polygonal cross-section (in units of its radius) by $O(d_J^3)$. To convert this into the angle at the apex we multiply by the ratio $\tan\mathsf r=\sin\vartheta/\tan\frac\varphi2$ of the radius to the distance from the apex. So the angle changes by $O(\vartheta\varphi^2(k_02^J)^{-3})$, while $\varsigma_{\rm reg}\approx\frac16\vartheta\varphi^2$. Hence the turn is $\varsigma(\vartheta)=\varsigma_{\rm reg}(\vartheta)(1+O(k_0^{-1}))$, where $\varsigma_{\rm reg}$ is the function of Lemma~\ref{lem:coneexist} and the error is uniform for small $\vartheta$. For small $\vartheta$, $\varsigma_{\rm reg}$ is strictly increasing. Choose $\vartheta_\pm$ with $\varsigma_{\rm reg}(\vartheta_\pm)=(1\pm Ck_0^{-1})\varsigma_E$. Then $\varsigma(\vartheta_-)<\varsigma_E<\varsigma(\vartheta_+)$, and there is a solution in between (also if $\varsigma_E$ is very small).
+
+\begin{lemma}[Stage $0$]\label{lem:strip}
+The part $0.35\le\xi\le0.72$ of stage $0$ contains no vertices and is only divided by successive, mutually disjoint longitudinal creases, so it can be developed injectively. In units of $R$, the inverse of its development and the inverse of the development of the smooth cylinder (cone) agree on face $A$, their gradients differ by at most $Cd_0(1+d_0/x_0)$, and the distance of the folded surface from the smooth surface is at most $Cd_0^2$. The slope of the facets in the axial direction is at most $Cd_0^2/x_0$, and the rotation $\omega$ of the axial direction in the sheet under development satisfies $\abs\omega\le C\varphi d_0^2/x_0$.
+\end{lemma}
+\begin{proof}
+There are no vertices by Lemma~\ref{lem:unit}(v). In scaled coordinates the distance from the folded surface to the smooth surface is $O(1)$ and the scaled gradients are bounded; returning to the original units we obtain the bounds for the distance, the gradients and the slope. For the rotation, let $f,f'$ be two facets with common edge $e$, let $t_f$ be the projection of the axial direction $\partial_z$ onto $f$, let $\beta_0$ be the angle between $e$ and $\partial_z$, and let $\iota\le Cd_0^2/x_0$ be an upper bound for the angles between $\partial_z$ and the planes $f,f'$. The angle $\beta_f$ between $t_f$ and $e$ satisfies $\cos\beta_f=\cos\beta_0/\cos\angle(\partial_z,f)$, so $\abs{\beta_f-\beta_{f'}}\le C\iota^2\cot\beta_0$. The $Y$ coordinates of the two ends of each crease of stage $0$ differ by at least $0.05$, so $\cot\beta_0\le Cx_0/d_0$, and across one crease $\omega$ changes by at most $Cd_0^3/x_0$. Starting from face $A$ (where $\omega=0$), at most $C\varphi/d_0$ creases are crossed. For cones replace $\partial_z$ by the direction of the generators.
+\end{proof}
+
+\section{Filling a hole}\label{sec:hole}
+\subsection{Setting}
+Let $v$ be a good vertex in $\mathcal G(\Lambda)$; an angle defect of size $O(s\,\theta^2a)$ is allowed. Let $D_k>0$ satisfy \eqref{eq:close} and
+\[
+D_k=\sigma\rho_*\tau_k\,\theta^2a\abs{E_k},\qquad\tau_k\in[\Lambda^{-1},\Lambda],\qquad\sigma\le s .
+\]
+We multiply the unit of length by $\sigma$ (a cone is invariant under dilations) and assume $\sigma=1$ from now on: the hole has scaled size $1$, and $\abs{E_k}$ is replaced by the true length of the unit scaled vector. Every crease is replaced by a bundle of Section~\ref{sec:row} whose shift in stage $0$ is $D_k$ (the $D^0$ of \eqref{eq:shift}). The row spacing is
+\begin{equation}\label{eq:Xi}
+x_0R=\Xi\,\rho_*\abs{E_k} .
+\end{equation}
+By \eqref{eq:g} and \eqref{eq:phi}, at flat vertices ($a\le1$)
+\begin{equation}\label{eq:wx}
+w\approx\frac{12D}{\varphi^2}\sim\rho_*\frac t\mu,\qquad R=\frac w\varphi\sim\rho_*\frac{a\ell}{\theta\mu^2},\qquad x_0\sim\Xi\frac{\theta\mu^3}a,\qquad\frac{d_0^2}{x_0}\le\frac{C}{k_0^2\Xi},\qquad\frac{d_0}{x_0}\le\frac{C}{\mu^2k_0\Xi}
+\end{equation}
+(the constants in $\sim$ depend on $\Lambda$; we used $a\le C\mu$ and $\theta\le C$). So the conditions of Proposition~\ref{prop:row} hold for large $k_0,\Xi$, and in the conical case $\mu\ge c$ by Lemma~\ref{lem:cone}. By \eqref{eq:shear} and (N), the scaled width of a bundle is about $\rho_*$, and the scaled coordinates of points with the same axial coordinate differ by at most $C(\Lambda)\rho_*$. The scaled length of the row spacing is $\Xi\rho_*$. At strong vertices $\varphi\sim1$ and $x_0\sim\Xi$, with the same conclusions.
+
+The vector $\nu$ can be replaced by nearby vectors: for $\abs l\le r_0:=\frac1{4\Lambda}$, $W-l\cdot(X,Y)$ still satisfies all conditions (with doubled constants). We use this freedom to pass (N) on to the new vertices; the choice is made in the last paragraph of the proof of (iii) in Lemma~\ref{lem:hole}, and all other estimates are uniform for all these $\nu$. Let the point $p$ in the sheet be one of the images $u_i$ of $v$, let $c=v+\theta t\,\nu$ be a point in space, and let
+\begin{equation}\label{eq:delta}
+\delta(x)=\abs{x-p}^2-\abs{U(x)-c}^2,\qquad\Gamma=\{\delta=0\},
+\end{equation}
+where $U$ is the map with the bundles inserted. We keep $U$ outside $\Gamma$, and inside $\Gamma$ we take the fan from $p$ (with image $c$): every point of $\Gamma$ has the same distance to $p$ as its image to $c$, and the segments are mapped isometrically to segments. The position of the bundles along the creases is such that $\xi=0.54$ corresponds to the intersection of the crease with $\{W=\frac12\}$, and the part to the left of it is not used. We denote the resulting surface by $G$. Its fan consists of triangles: $U$ is isometric on every facet, so $\delta$ is an \textbf{affine function} on every facet, $\Gamma$ is a segment in every facet, and its vertices lie only on creases. The three sides of each triangle have the same lengths as the three sides of its image, so the map is isometric.
+
+\begin{lemma}\label{lem:hole}
+There are $\rho_*(\Lambda),\ \bar k(\Lambda,\rho_*),\ \bar\Xi(k_0)$ such that for $k_0\ge\bar k$, $\Xi\ge\bar\Xi$ and small $s$, $\Gamma$ is a polygon that is star-shaped about $p$ in scaled coordinates and crosses the bundles only in stage $0$, $G$ is piecewise isometric, and:
+\begin{enumerate}
+\item[(i)] in the hole and in a neighbourhood of $\Gamma$, $G$ is the graph of a function over $\nu^\perp$, whose scaled gradient is at most a constant $C(\Lambda)$ independent of $k_0$;
+\item[(ii)] every vertex of $\Gamma$ has exactly four creases: two on $\Gamma$, with scaled fold angles in $[c,C]$, one in the bundle and one from $p$, both with scaled fold angles in $[c/k_0,C/k_0]$. The directions of the two edges of $\Gamma$ differ by $\pi+O(1/k_0)$, and their scaled angles with the other two creases lie in $[c,\pi-c]$. Seen from $p$, the scaled angle between adjacent creases is at least $c/k_0$, and $\Gamma$ has at most $Ck_0$ edges. Here $c,C$ do not depend on $k_0$;
+\item[(iii)] for a suitable choice of $\nu$, $p$ and all vertices of $\Gamma$ are good vertices in $\mathcal G(\Lambda')$ with the same $(\ell,t,\theta)$, where $\Lambda'=\Lambda'(\Lambda,\rho_*,k_0,\Xi)$;
+\item[(iv)] for strong vertices let $G_\infty$ be the map obtained by replacing the bundles by smooth cylinders in the limit $s\to0$ (all turns of the bundles tend to zero). Then $\abs{G-G_\infty}\le C/k_0$, and on the same side of $\Gamma$, $DG$ and $DG_\infty$ differ by $C/k_0$. In the hole, $G_\infty$ is the map $\mathcal W(x)=\abs{x-p}\,w(\frac{x-p}{\abs{x-p}})$, homogeneous of degree one (with $c$ as origin), where $w:S^1\to S^2$ is a closed $C^{1,1}$ curve of unit speed, $w\cdot\nu<0$, $(w\times w')\cdot\nu$ is nonzero and of constant sign, and $w$ goes around $\nu$ exactly once.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{The sharp case} ($\rho_*=0$). Here $\abs{x}=\abs{U}$ (with $v$ as origin), so
+\[
+\delta=2U\cdot c-\abs c^2=(\theta t)^2(2W-1).
+\]
+$\Gamma$ is the level set $W=\frac12$, and the folded surface is obtained by reflecting the part $W<\frac12$ in the plane $W=\frac12$; it is the graph of $W^\sharp=\max(W,1-W)$. Since $W$ is homogeneous of degree one and positive, $\Gamma$ is star-shaped, and the scaled derivative of $\delta$ along the rays is $(\theta t)^2$ on $\Gamma$.
+
+\emph{The error from the bundles.} Claim: in a region of bounded scaled size, $\delta/(\theta t)^2$ differs from $2W-1$ uniformly by $C(\rho_*+k_0^{-1}+s)$, and so does its scaled derivative along the creases. By symmetry let $a\le1$, let $E$ be a crease, and recall $\abs E\approx\ell\mu$.
+\begin{itemize}
+\item On the faces: the translation $u_i-p$ of the sheet is a sum of some of the $D_k\hx_k^\perp$. The change of $\abs{x-p}^2$ is $2(x-v)\cdot(u_i-p)+O(D^2)$, and $(\ell X,tY)\cdot\frac{D_k}{\abs{E_k}}(-t\beta_k,\ell\alpha_k)=O(\rho_*\theta^2a\ell t)=O(\rho_*(\theta t)^2)$, $D_k^2\le C\rho_*^2\theta^4a^2\ell^2\mu^2\le C\rho_*^2(\theta t)^2$. The prescribed angle defects and the turns $\varsigma\le Cs\varphi^2$ of the bundles rotate a face about the image of $v$. This does not change the distance to that image, and it changes $\abs{x-p}^2$ by $O(s)$ times the quantities above.
+\item In a bundle, for the smooth cylinder: let $z$ be the axial coordinate of a point, $y'$ its transverse coordinate in the sheet, and $\varkappa$ its position in the plane of the cross-section (relative to $E$), $\abs{y'},\abs\varkappa\le Cw$. In comparison with the sharp case, $\abs x^2-\abs U^2=y'^2-\abs\varkappa^2=O(w^2\varphi^2)=O(\rho_*^2(\theta t)^2)$, since $w\varphi\le C\rho_*\theta t$. The difference of the heights is $O(w\varphi)=O(\rho_*\theta t)$, so the difference of $2U\cdot c$ is $O(\rho_*(\theta t)^2)$.
+\item In a bundle, the difference between the folded surface and the smooth cylinder: by Lemma~\ref{lem:strip} the difference of the heights is $CRd_0^2\le C w\varphi/k_0^2$. The difference $CR\varphi d_0^2$ of the transverse coordinates contributes only $C(w\varphi)^2/k_0^2$. The rotation $\omega$ in the sheet changes the axial coordinate across the bundle by $\abs\omega w$, which contributes to $\abs x^2$ at most $C\abs E\,\abs\omega w\le C\abs Ew\varphi^3/(k_0^2x_0)$. With $x_0=\Xi\rho_*\abs E\varphi/w$ this is $Cw^2\varphi^2/(k_0^2\Xi\rho_*)\le C\rho_*(\theta t)^2/(k_0^2\Xi)$.
+\item The derivative along $E$ (scaled, that is, multiplied by $\abs E$): the axial slope $Cd_0^2/x_0$ of the facets contributes the change $\abs Ed_0^2/x_0=C\varphi w/(k_0^2\Xi\rho_*)\le C\theta t/(k_0^2\Xi)$ of the height, and the rest is as above. In the region of the hole, conical and cylindrical bundles differ relatively by $O(s)$.
+\end{itemize}
+At strong vertices all quantities are of order $1$ and the estimates are the same.
+
+\emph{The shape of $\Gamma$.} The scaled derivative of $\delta/(\theta t)^2$ along $E$ is at least $c$ near $\Gamma$, and the scaled derivatives in all directions are bounded (the gradients of the facets in a bundle lie between the gradients of the two faces, with error $C/k_0$). By (N), across the whole bundle at a fixed axial coordinate the scaled coordinates change only by $C\rho_*$, so $\delta/(\theta t)^2$ changes only by $C\rho_*$. Hence in a bundle $\Gamma$ is a Lipschitz graph of the axial coordinate over the transverse coordinate. Its axial variation after scaling is at most $C\rho_*$, plus the error $C(\rho_*+k_0^{-1}+s)$ of its position. With $\rho_*$ fixed we take $\Xi\ge\bar\Xi$, so that the ratio of these numbers to the row spacing $\Xi\rho_*$ is less than $0.1$ ($k_0^{-1}/\rho_*$ and $s/\rho_*$ are small too). So $\Gamma$ crosses the bundles only within $\xi\in(0.4,0.7)$, it meets only the longitudinal creases of stage $0$, and the ratio of the distance between adjacent intersection points to the width of the bundle is at least $c/k_0$. In a bundle the scaled angle between the rays from $p$ and the direction of $E$ is $O(\rho_*)$, so the derivative of $\delta$ along the rays is positive on $\Gamma$, and $\Gamma$ is star-shaped.
+
+\emph{The gradients of the fan.} The scaled gradient of a triangle of the fan is determined by its edge on $\Gamma$ (common to both sides; the slope along the edge is given by the outer facet) and by the direction from $p$ to a vertex (the height falls from $1$ to $\frac12+O(\rho_*+k_0^{-1})$). The scaled angle between these two directions has a positive lower bound (by the condition on the derivative of $\delta$ along the rays), so the gradients are bounded, and the gradients of adjacent triangles differ by $C/k_0$. Across $\Gamma$ the slope along the rays changes from negative to positive, so the scaled fold angle lies in $[c,C]$. By the graph property the true fold angle is less than $\pi-c$. The scaled fold angles of the creases in the bundles lie in $[c/k_0,C/k_0]$: the transverse jump of the gradient is of order $d_0=\varphi/k_0$, which by \eqref{eq:phi} is about $1/k_0$ after scaling; the axial jump is at most $Cd_0^2/x_0$, which by \eqref{eq:wx} is at most $C/(k_0^2\Xi)$ after scaling (for both kinds of creases in (N)). The edges of $\Gamma$ are determined by the gradients of $\delta$ on adjacent facets, which differ by $C/k_0$, so the directions of the two edges differ by $\pi+O(1/k_0)$. The lower bounds for their angles with the direction of $E$ and with the rays come from the two conditions on the derivatives.
+
+\emph{Graph.} Let $P$ be the projection onto $\nu^\perp$ and let $Q=\{\delta\le c_1(\theta t)^2\}$, $c_1=\min(c\,\Xi\rho_*,c)$, where $c$ is an absolute small number such that the bundles in $Q$ stay within $\xi<0.72$. The normal $N$ of every facet satisfies $N\cdot\nu>0$. For faces and bundles this follows from the arc between the normals of the two faces (error $C/k_0$). A triangle of the fan is formed by $p$ and an edge of $\Gamma$. The projection of $\Gamma$ is also star-shaped about the image of $p$ in scaled coordinates. This has to be checked edge by edge, since $\Gamma$ can have very short edges. In facet $i$ the edge of $\Gamma$ lies along a level line of $\delta$. Its scaled direction $e$ (unit vector) differs by $C(\rho_*+k_0^{-1}+s)$ from the direction perpendicular to the gradient $g$ of $W$, where $g$ is the scaled gradient at that place and lies between the gradients of the two faces. Since $W$ is homogeneous of degree one, the inner products of the gradients of both faces with the point $m\in\{W=\frac12\}$ on the crease are $\frac12$. So $g\cdot m\ge c$ and $\det(m,e)\ge c>0$, independently of the length of the edge (the edges in the faces are treated in the same way). So the projections of all triangles have the same orientation, and the gradients are bounded. Hence $P\circ G$ preserves the orientation on every facet. The only vertices in the interior of $Q$ are $p$ and the vertices of $\Gamma$. At each vertex the projected angles between adjacent creases lie in $(0,\pi)$ and their sum is a multiple of $2\pi$. The vertices of $\Gamma$ have only four creases, so the sum is less than $4\pi$ and hence equal to $2\pi$. At $p$, the projection of $\Gamma$ differs from $\{W=\frac12\}$ by $C(\rho_*+k_0^{-1})$ in scaled coordinates and goes around once. So $P\circ G$ is an orientation-preserving local homeomorphism in the interior of $Q$, and the number of preimages of each point equals the mapping degree. In scaled coordinates it differs uniformly by $C(\rho_*+k_0^{-1}+s)$ from the map $P\circ G^\sharp$ of the sharp case (the projection of the graph of $W^\sharp$, a homeomorphism), and this number is much smaller than $c_1$ ($\Xi$ large, or $\rho_*,k_0^{-1}$ small). The scaled distance between the images of $\{\delta=c_1(\theta t)^2\}$ and $\{\delta\le\frac12c_1(\theta t)^2\}$ is at least $cc_1$ (since $W$ is Lipschitz). So the linear homotopy between the two maps does not meet the latter on $\partial Q$. Hence the degree is $1$ at the points of the image of $\{\delta\le\frac12c_1(\theta t)^2\}$, $P\circ G$ is injective there, and $G$ is a graph. The part outside the hole has not been changed. This is (i).
+
+\emph{Fold angles of the creases from $p$.} Let $m$ be a vertex of $\Gamma$, let $e_a,e_b$ be the directions of the two edges of $\Gamma$, and let $e_o,e_i$ be the outward and the inward crease (all unit vectors after scaling), $e_b=-e_a+O(1/k_0)$. Take new coordinates whose third axis is the bisector of the normals of the two facets on the two sides of the edge $e_a$. The fold angle at the edge $e_a$ is less than $\pi-c$, so the angle of both normals with it is less than $\frac\pi2-c$. Near $m$ the folded surface is the graph of a piecewise linear function $V$ in the new coordinates (with the same scales as before). Let $g_1,g_2$ be the gradients of the two outer facets and $a_1,a_2$ those of the inner ones ($g_1,a_1$ are adjacent along $e_a$, and $g_2,a_2$ along $e_b$). Let $\mathsf n\perp e_a$ point outwards. By the choice of the bisector, $g_1=\gamma\mathsf n$ and $a_1=-\gamma\mathsf n$ with $\abs\gamma\in[c,C]$ after scaling, and $V$ vanishes along $e_a$. We have $\gamma>0$ because $\Gamma$ is a ``valley'': the height increases on both sides. Moreover
+\[
+g_2-g_1=\omega_1\nu_1,\ \nu_1\perp e_o;\qquad a_2-a_1=\omega_2\nu_2,\ \nu_2\perp e_i;\qquad c/k_0\le\abs{\omega_1}\le C/k_0,\quad\abs{\omega_2}\le C/k_0 .
+\]
+The vertices of the hole have no angle defect. So by Lemma~\ref{lem:exp} the gradient polygon $g_1g_2a_2a_1$ has signed area zero with respect to the weight $(1+\abs q^2)^{-3/2}$. It is a narrow strip along the segment $a_1g_1$. Its widths in the direction $e_a$ at the two ends are $\omega_1\nu_1\cdot e_a$ and $\omega_2\nu_2\cdot e_a$, with linear interpolation between them, and the weight is symmetric about the midpoint of the segment (the origin). So
+\begin{equation}\label{eq:sum0}
+\omega_1\,\nu_1\cdot e_a+\omega_2\,\nu_2\cdot e_a=O(k_0^{-2}).
+\end{equation}
+The numbers $\nu_1\cdot e_a,\nu_2\cdot e_a$ are bounded away from zero (by the lower bounds for the angles), so the two terms have opposite signs and comparable size, and $\abs{\omega_2}\ge c/k_0$. This completes (ii).
+
+\emph{(iii), the tip $p$.} Near $p$ the height falls from $1$ in all directions, with scaled slope at least $c$. With $-\nu$ the conditions for a good vertex hold; the lower bounds for the angles between adjacent creases and for the fold angles are in (ii).
+
+\emph{(iii), the vertices $m$ of $\Gamma$.} We take the average in $V(e_b)=g_2\cdot e_b=a_2\cdot e_b$ and use $g_1+a_1=0$, \eqref{eq:sum0} and $e_b=-e_a+O(1/k_0)$:
+\[
+V(e_b)=\tfrac12(\omega_1\nu_1+\omega_2\nu_2)\cdot e_b=O(k_0^{-2}).
+\]
+Subtraction gives
+\[
+2\gamma\,\mathsf n\cdot e_b=(g_1-a_1)\cdot e_b=(\omega_2\nu_2-\omega_1\nu_1)\cdot e_b,\qquad\abs{\mathsf n\cdot e_b}\ge c/k_0 .
+\]
+Let $l=\kappa_1\mathsf n$, where $\abs{\kappa_1}$ is a fixed small constant and the sign is such that $-\kappa_1\mathsf n\cdot e_b>0$. Then $V-l$ is $0$ on $e_a$ and at least $c\abs{\kappa_1}/k_0-C/k_0^2\ge c'/k_0$ on $e_b$. On $e_o$ it is $(\gamma-\kappa_1)\mathsf n\cdot e_o\ge c$, and on $e_i$ it is $-(\gamma+\kappa_1)\mathsf n\cdot e_i\ge c$ ($e_i$ points inwards). Adding a linear function along $e_a$ of size $\frac{c'}2/k_0$ we make all four values positive. The corresponding direction $\nu'\propto(-l,1)$ (in true coordinates) satisfies $G\cdot\nu'>0$. Its inner products with the four normals are proportional to $1+\nabla V\cdot l$, which is positive for small $\kappa_1$. The condition on the winding number holds automatically since there are four creases. So $m$ is a good vertex, with constants that depend on $k_0$ and are uniform in $(\theta^2,(\theta a)^2)$.
+
+\emph{(iii), condition (N).} Let $a\le1$ ($a\ge1$ is symmetric). (N) only has to be verified for $a\le a_0$, where $a_0$ may depend on $\Lambda,\rho_*,k_0,\Xi$. We show that then, for a suitable choice of $l$, \emph{every} crease at $p$ and at the vertices of $\Gamma$ has $\abs\alpha\ge c'(\Lambda,\rho_*,k_0,\Xi)>0$. By \eqref{eq:tilt}, the subsequent change to the own $\nu'$ of each vertex changes this only by $O(a^2)$ and does not affect the conclusion. We divide the bundles $E$ into two classes: (A) $\abs{\alpha_E}\ge\Lambda^{-1}$ and (B) $\abs{\alpha_E}\le\Lambda a^2$.
+\begin{itemize}
+\item \emph{Creases in the bundles.} The scaled directions of the creases of stage $0$ differ from that of $E$ by $O(1/(k_0\Xi))$, so in class (A) $\abs\alpha\ge\frac1{2\Lambda}$. In class (B) $\mu\approx a$ and $\abs E\approx t$, and by \eqref{eq:wx} $w\sim\rho_*\ell$, so the scaled length of the spacing $Rd_0$ is $\sim\rho_*/k_0$, independently of $a$. The $Y$ coordinates of the two ends of each crease of stage $0$ differ by a number between $0.05$ and $1$ (Lemma~\ref{lem:unit}(i)), and the scaled length of the row spacing is about $\Xi\rho_*$. So $\abs\alpha\ge c/(k_0\Xi)-Ca^2$.
+\item \emph{Creases from $p$.} The end point $m$ lies in some bundle $E$, at scaled distance $O(\rho_*)$ from $E\cap\{W=\frac12\}$, so in class (A) $\abs\alpha\ge\frac1{2\Lambda}$. In class (B) consider the transverse distance of $m$ from $E$, that is, its distance from $\Sigma$. Since $k_0$ is even, $\Sigma$ corresponds to $Y=\frac{k_0}2$, with bulk around it. For $0.4<\xi<0.7$ the $Y$ coordinates of the bulk creases are $i+\frac12\pm\frac\xi4$, which differ from integers by at least $0.32$. So the transverse scaled distance is at least $c\rho_*/k_0$. In a conical bundle stage $0$ narrows slightly; the effect on the transverse distance is $Ck_0\Xi\rho_*s$ times the spacing, which is negligible for small $s$. The scaled distance between $p$ and the $u_i$ in the first direction is only $O(\rho_*\theta^2a^2)$. We obtain $\abs\alpha\ge c\rho_*/k_0-Ca^2$.
+\item \emph{Edges of $\Gamma$.} On facet $i$ use the horizontal scaled coordinates $(X,Y)$. The edges of $\Gamma$ are perpendicular to the scaled gradient of $\delta$, so $\abs\alpha\ge c\abs{\partial_Y\delta}/(\theta t)^2$. Since $c=v+\theta t\nu$ and $\nu\propto(-\theta al_1,-\theta l_2,1)$,
+\[
+\frac{\delta}{(\theta t)^2}=\frac{2(W-l\cdot(X,Y))}{(1+\theta^2l_2^2+\theta^2a^2l_1^2)^{1/2}}+e_i ,
+\]
+where the affine function $e_i$ depends on $l$ only through the position of the bundle along $E$. More precisely, the shape of the bundle is fixed and only its position along $E$ changes. If a cylindrical bundle is moved along $E$ by $z$, the map on facet $i$ changes from $U_i(x)$ to $U_i(x-z\hx)+zG$ ($G$ is the direction of $E$ in space, and the two faces do not change), and by \eqref{eq:delta}
+\[
+\partial_z\nabla\delta=-2\bigl(DU_i^TG-\hx\bigr).
+\]
+This is a constant vector whose component along $\hx$ is $O(\iota^2+\omega^2)$ and whose component perpendicular to $\hx$ is $O(\omega)$, where $\iota\le Cd_0^2/x_0$ and $\omega\le C\varphi d_0^2/x_0$ are the axial slope and the rotation of Lemma~\ref{lem:strip}. We have $\abs{dz/dl_2}\le C\abs E$, and the second true components of $\hx$ and $\hx^\perp$ are $t\beta/\abs E$ and $\ell\alpha/\abs E$. With $d_0^2/x_0\le C\theta a/(k_0^2\Xi\mu)$ and $\varphi\sim\theta\mu$,
+\[
+\abs{\partial_{l_2}\partial_Ye_i}\le\frac{C t}{(\theta t)^2}\bigl(\ell\abs\alpha\,\omega+t\abs\beta(\iota^2+\omega^2)\bigr)\le\frac C{k_0^2\Xi}.
+\]
+For conical bundles we use instead dilations about the apex. Take the apex as origin in the sheet and in space, let $S$ be the distance from the apex, and let $U_i(x)=Qx+b$ on facet $i$. Moving by $dz$ along $E$ means replacing $b$ by $(1+\frac{dz}S)b$, so $\partial_z\nabla\delta=-2Q^{\mathsf T}b/S$. The vector $b/S$ consists of the deviation of $\hx$ and $G$ under $Q$ (as above, with $\iota,\omega$) and a radial error (of order $\omega w/S$). Conical bundles are used only on creases with $\mu\ge c$, and $S\ge\abs E$, $w/S=O(s)$. So there is only an additional relative error $O(s)$, and the conclusion is the same. Hence for $l_1=0$, $\abs{l_2}\le r_0$ and every $i$, $\partial_Y\delta/(\theta t)^2$ is a monotone function of $l_2$ with derivative in $[-2.1,-1.9]$ (strong vertices do not need this step, because $a=1$). $\Gamma$ can meet at most $N\le Ck_0$ facets. For each $i$, the $l_2$ with $\abs{\partial_Y\delta}/(\theta t)^2<\frac{r_0}{2N}$ form an interval of length at most $\frac{r_0}{1.9N}$, and the total length of these intervals is less than $2r_0$. So we can choose $l_2\in[-r_0,r_0]$ such that $\abs\alpha\ge cr_0/N$ for every edge.
+\end{itemize}
+Take $a_0$ so small that the terms $Ca^2$ above are at most half of the main terms. $l$ is chosen when the hole is cut for the first time. When the surface is solved again later, the geometry changes only by $O(s)$; the inequalities have slack and remain true.
+
+\emph{(iv).} At a strong vertex $U$ and its gradient differ from the smooth case $U_\infty$ by $C/k_0$ (Lemma~\ref{lem:strip}). $\Gamma$ and $\Gamma_\infty$ and their directions also differ by $C/k_0$, and the gradients of the fan depend smoothly on these quantities. $U_\infty$ is $C^{1,1}$ and the derivative of $\delta_\infty$ along the rays does not vanish on $\Gamma_\infty$, so by the implicit function theorem $\Gamma_\infty$ is $C^{1,1}$ in polar coordinates, and $w$ is $C^{1,1}$. The fan is isometric, so $w$ has unit speed. $w\cdot\nu<0$ because the height of $\Gamma$ is smaller than the height of $c$. The last two properties hold because the proof of (i) applies to $G_\infty$ as well (the projection of the fan preserves the orientation and goes around once).
+\end{proof}
+
+\subsection{The forces of the next level on a hole}
+On the hole, which is $\Gamma\,\cup$ fan $\cup$ stage $0$, the $D'$ of the next level are constant along the creases ($\varsigma'=0$), all vertices of the hole have zero angle defect, and the hole is given exactly by the formulas above. We take $D'$ to be a positive multiple of the following equilibrium forces. We write equilibrium forces as a piecewise affine function $f$ on the sheet: the force on a crease is the jump of $\nabla f$ across it (perpendicular to the crease, positive if convex), and the jumps around a vertex add up to zero, which is the balance. So on a simply connected planar crease pattern, positive equilibrium forces are the same as functions $f$ that are strictly convex at every crease. Equilibrium forces are invariant under the anisotropic scaling \eqref{eq:scale} (the jump $\tau(-\beta,\alpha)$ corresponds to $D$ proportional to $\tau\abs E$), and in the following we always use scaled coordinates.
+\begin{lemma}\label{lem:fan}
+There are $\kappa(\Lambda)>0$ and $c(\Lambda)>0$ such that for $\rho_*\le c\kappa$ and $k_0\ge\bar k$ there are equilibrium forces on the development of the hole that are positive on every crease, are equal on the creases of stage $0$ of every bundle to $\lambda_E$ times the numbers for the left creases of row $1$ in Lemma~\ref{lem:unit}(vi), and whose resultant on the bundle $E$ is along the midline with magnitude $\lambda D_E(v)$, where $\lambda$ is a common number. If $\lambda$ is such that the resultants on the bundles are $\sim1$, the forces on $\Gamma$ are at least $c\kappa$, and the forces on the creases from $p$ are at least $c/k_0$.
+\end{lemma}
+\begin{proof}
+The forces on a bundle are symmetric with respect to $\Sigma$, so the resultant is along the midline, and $\lambda_E$ is chosen so that the resultant is $c_E:=\lambda D_E(v)\sim1$. By Lemma~\ref{lem:close} the total force and the total moment of these forces around the hole are zero. So there is a piecewise affine function $f$ outside $\Gamma$ whose gradient jumps are these forces. As $\rho_*\to0$ it converges (after subtracting an affine function) to $f_O$, the function that is homogeneous of degree one with forces $c_E$ at the sharp vertex. In scaled coordinates a bundle is contained in the $C\rho_*$ neighbourhood of $E$ (by \eqref{eq:shear}), so we can achieve $\abs{f-f_O}\le C\rho_*$ in a bounded region, and the gradients in a bundle lie between the gradients of the two faces.
+
+Let $f(p)=\kappa$, let $f$ be linear on every segment $pm$ ($m\in\Gamma$), and take $p=0$. Let $m\in\Gamma$ be a vertex, let $g_1,g_2$ be the gradients of $f$ on the two outer facets at $m$, and let $g_2-g_1=\omega\nu$, where $\nu$ is the unit normal of the crease in the bundle and $\omega$ is its force. Let $r_k=f(m)-g_k\cdot m$ be the value at $p$ of the affine extension from facet $k$, so $\abs{r_k}\le C\rho_*$. The gradients on the inner triangles are $a_k=g_k-\beta_kN_k$, where $N_k$ is the outer unit normal of edge $k$ of $\Gamma$. From $a_k\cdot m=f(m)-\kappa$ we obtain $\beta_kN_k\cdot m=\kappa-r_k$, so $\beta_k\ge c\kappa$ if $\rho_*\le c\kappa$. These are the forces on the edges of $\Gamma$. The jump across the crease from $p$ is
+\[
+a_2-a_1=\omega\nu-(\kappa-r_2)\frac{N_2}{N_2\cdot m}+(\kappa-r_1)\frac{N_1}{N_1\cdot m},\qquad r_2-r_1=-\omega\,\nu\cdot m .
+\]
+It is perpendicular to $m$. The scaled distance of the extension of the crease in the bundle from $p$ is at most $C(\rho_*+\frac1{k_0\Xi})\le C\rho_*$ (the scaled width of the bundle is $O(\rho_*)$, the scaled angle between the crease and $E$ is $O(\frac1{k_0\Xi})$, and we take $\Xi\ge1/\rho_*$). So $\nu$ and $m^\perp/\abs m$ differ by $O(\rho_*)$, $\abs{r_2-r_1}\le C\rho_*\omega$, and the first term contributes $\omega(1-O(\rho_*))$. The sum of the last two terms is at most $C(\kappa+\rho_*)\abs{N_2-N_1}+C\rho_*\omega$. The two edges of $\Gamma$ have the common vertex $m$, and their directions are determined by the gradients $DU$ of the outer facets and the data at $m$. So $\abs{N_2-N_1}\le C\varphi_m$, where $\varphi_m\le C/k_0$ is the scaled fold angle of the crease in the bundle. On the other hand $\omega\ge c\,c_E/k_0$ with $c$ independent of $k_0$, since $\Gamma$ crosses about $k_0$ creases of each bundle and the ratios of their forces lie between absolute constants. So we first choose $\kappa$ small and then $\rho_*$ small, and the jump is at least $\frac12\omega$.
+\end{proof}
+In the units of \eqref{eq:tau}, these forces give $\tau\in[\Lambda'^{-1},\Lambda']$ (after increasing $\Lambda'$).
+
+\section{The induction}\label{sec:induct}
+\subsection{The cluster of a vertex}\label{sec:cluster}
+Let the vertex $v$ of the folded surface be a good vertex in $\mathcal G(\Lambda)$ with parameters $(\ell,t,\theta)$, let the lengths of the creases be comparable with the scaled size, and let the values of $\theta^2a$ at the two ends of a crease differ by at most a constant factor (so the units of $D_E$ given by the two ends are comparable; $(\ell,t,\theta)$ itself need not be comparable). At $v$ we cut a hole of relative size $s$ and replace the creases by bundles. The \textbf{cluster} of $v$ consists of the hole and the doubling parts of the bundles that start from $v$. Let $a\le1$ and let $\mu=\mu_E\in[ca,C]$ be as in \eqref{eq:mu0}: the true length is about $\ell\mu$ and the fold angle about $\theta\mu$ (for $a\ge1$ exchange the two directions). Longitudinal creases have $\mu\sim1$ and transverse creases $\mu\sim a$; the creases on $\Gamma$ and from $p$ can have intermediate values. By \eqref{eq:Xi} and \eqref{eq:wx} (with sizes multiplied by $s$), the parameters of the new vertices are, up to constant factors:
+\begin{itemize}
+\item vertices of the hole: $(s\ell,st,\theta)$;
+\item row $j$ of the bundle of $E$, with the direction of $E$ as longitudinal direction:
+\[
+(\ell',t',\theta')=\Bigl(s\ell\mu,\ \frac{st}\mu2^{-j},\ \theta\mu2^{-j}\Bigr),\qquad a'=\frac a{\mu^2}2^{-j}.
+\]
+\end{itemize}
+The nominal values of row $0$ satisfy $\theta'^2a'=\theta^2a$, and $\theta'^2a'$ is multiplied by $\frac18$ from row to row. So the values of $\theta^2a$ at the two ends of the new creases are again comparable (creases of the hole, stage $0$, two adjacent rows, one row). The creases in the middle part of a bundle are not replaced again. Every row of the doubling part has length about $\Xi\rho_*s\abs E$, so the whole doubling part has length $\le CsJ\abs E\ll\abs E$, because $J\le C\log\frac1h$ (see \eqref{eq:K} below). By (N) and \eqref{eq:shear}, each bundle is contained in the $C\rho_*s$ neighbourhood of its crease in scaled coordinates, and conical bundles are not wide either (Lemma~\ref{lem:cone}). The bundles are used only outside $\Gamma$, where the scaled distance from $v$ is at least $cs$, and the scaled angles between the creases are at least $\Lambda^{-1}$. Since $\rho_*$ is small, the bundles and the holes are mutually disjoint. The smallness conditions of Proposition~\ref{prop:row} all hold: $d_0^2/x_0\le C/(k_0^2\Xi)$, the relative change of $D_E$ per row is $\bar\sigma\le Cs$, and in the conical case $\mu\ge c$ and $d_0/x_0\le C$.
+
+\subsection{Three quantities}
+For a vertex $v$ define
+\begin{equation}\label{eq:chi}
+\chi_v=\begin{cases}\theta^{1/3}t\,\ell^{-2/3}h^{-1/3}&a\le1\\(\theta a)^{1/3}\ell\,t^{-2/3}h^{-1/3}&a\ge1\end{cases},\qquad
+q_v=\theta^2\max(a^{-1},a^3).
+\end{equation}
+$\chi$ is the ratio of the smaller side of the cell to the smoothing width $(h/\Theta)^{1/3}L^{2/3}$. The main energy (Lemma~\ref{lem:lens}) of the class of creases at $v$ with the largest energy is
+\begin{equation}\label{eq:e}
+\Theta^{7/3}L^{1/3}h^{5/3}=q_v\chi_v\,h^2,
+\end{equation}
+where $\Theta=\theta,L=\ell$ for $a\le1$ and $\Theta=\theta a,L=t$ for $a\ge1$; this follows by insertion. The other creases at $v$ have smaller $\Theta,L$, and their energy is at most a constant times this.
+\begin{lemma}\label{lem:count}
+In the cluster of $v$ (with $J$ the maximal number of doublings):
+\begin{enumerate}
+\item[(a)] the $\chi$ of the vertices of the hole is about $s^{1/3}\chi_v$, and the nominal value in row $0$ of every bundle satisfies $\chi_0\ge cs^{1/3}\chi_v$. Along a bundle, $\chi$ is constant while $a_j\ge1$ and is multiplied by $2^{-4/3}$ per row while $a_j\le1$;
+\item[(b)] $\sum q\le C(J+1)q_v$, and every new vertex has $q\le Cq_v$;
+\item[(c)] $\sum q\chi\le C(J+1)s^{1/3}q_v\chi_v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By symmetry let $a\le1$. For the hole, $\theta^{1/3}(st)(s\ell)^{-2/3}=s^{1/3}\theta^{1/3}t\ell^{-2/3}$, $q$ does not change, and the number of vertices is finite.
+
+In row $0$ of a bundle $a_0=a/\mu^2$. If $a_0\le1$, then $\chi_0=(\theta\mu)^{1/3}\frac{st}\mu(s\ell\mu)^{-2/3}h^{-1/3}=s^{1/3}\mu^{-4/3}\chi_v$ and $q_0=\theta^2\mu^2\cdot\mu^2/a=\mu^4q_v$. If $a_0\ge1$, then $\chi_0=(\theta\mu a_0)^{1/3}s\ell\mu(st/\mu)^{-2/3}h^{-1/3}=s^{1/3}(\mu/a)^{4/3}\chi_v$ and $q_0=\theta^2\mu^2a_0^3=\theta^2a^3\mu^{-4}=(a/\mu)^4q_v$. Since $\mu\in[ca,C]$, in both cases $\chi_0\ge cs^{1/3}\chi_v$, $q_0\le Cq_v$ and $q_0\chi_0\le Cs^{1/3}q_v\chi_v$.
+
+Along the rows $\ell_j$ is constant and $t_j,\theta_j,a_j\propto2^{-j}$. For $a_j\le1$ we have $\theta_j^{1/3}t_j\propto2^{-4j/3}$, and for $a_j\ge1$ we have $(\theta_ja_j)^{1/3}t_j^{-2/3}\propto4^{-j/3}2^{2j/3}=1$. Row $j$ has about $C2^j$ vertices. For $a_j\ge1$, $2^jq_j=2^j\theta_j^2a_j^3=2^{-4j}q_0$ and $\chi_j=\chi_0$, and the sums are at most $Cq_0$ and $Cq_0\chi_0$. For $a_j\le1$, $2^jq_j=2^j\theta_j^2/a_j=\theta^2\mu^4/a\le Cq_v$ is independent of $j$, while $\chi_j\leq\chi_0\min(1,(2^j/a_0)^{-4/3})$. Here $\frac{\theta^2\mu^4}a\chi_0$ is $\mu^{8/3}s^{1/3}q_v\chi_v$ if $a_0\le1$, and $\mu^4(\mu/a)^{4/3}s^{1/3}q_v\chi_v\le\mu^{8/3}s^{1/3}q_v\chi_v$ if $a_0\ge1$ (since $\mu^2\le a$). Summing over $j\le J$ gives (b) and (c).
+\end{proof}
+
+\subsection{The replacement rule}\label{sec:rule}
+We start from $F_0=O$ (the positive equilibrium forces $c_e$ of $O$ give a $D$ that is constant along the creases, $D_e=s\rho_*^{(1)}c_e$ times a constant). In step $i$ ($1\le i\le n$) a hole is cut at every good vertex $v$ with $\chi_v\ge h^{-3\eta}$. The rule is applied to the \textbf{nominal values} above and not to the solved geometry: one value $s^{1/3}\chi_v$ for the hole of a cluster, and one value for each row.
+\begin{itemize}
+\item If the hole is not replaced, the whole cluster is not replaced.
+\item If the hole is replaced, then in every bundle $E$ rows $1,\dots,j_0(E)$ are replaced as well: these are the rows whose nominal value is at least $h^{-3\eta}$ ($\chi$ does not increase along the rows), and we always take $j_0(E)\ge1$. By Lemma~\ref{lem:count}(a), row $1$ then has $\chi\ge ch^{-3\eta}$, and only this order of magnitude is used below. Row $1$ has to be replaced together with the hole because the $D'$ on the creases of stage $0$ have to be constant along the creases.
+\item Creases with no replaced end stay as they are. A crease with only one replaced end $v$ (this occurs only between rows $j_0$ and $j_0+1$) is replaced by a conical bundle with apex at the other end $v'$ ($D_E(v')=0$); near $v'$ it has no doubling and no hole.
+\end{itemize}
+The $D_E$ are chosen by Lemma~\ref{lem:fan} at strong vertices and vertices of holes, and as in Section~\ref{sec:shiftrow} at vertices of the rows, with $\sigma=s$ and multiplied by $\rho_*^{(i)}$. The number $J_E$ of doublings of the bundle satisfies ($\approx$ means up to a factor $2$)
+\begin{equation}\label{eq:K}
+K=2^{J_E},\qquad K^{4/3}\approx h^{\eta}\,w_E\,\varphi_E^{1/3}h^{-1/3}\abs E^{-2/3},
+\end{equation}
+where $w_E$ is the nominal width of the bundle at \textbf{the end that is replaced}. If both ends are replaced we take the smaller width; the two differ by at most a constant factor, and both ends use the same $J_E$. If only $v$ is replaced, $w_E$ is the width at $v$ (the other end is the apex, where the width is zero, and is not included in the comparison), and the width at distance $r$ from the apex $v'$ is about $w_Er/\abs E$. The meaning is that the spacing $w_E/K$ in the middle part is $h^{-\eta}$ times the smoothing width. Since $w_E\sim st/\mu$, $\varphi_E\sim\theta\mu$ and $\abs E\sim\ell\mu$, the right-hand side is about $h^\eta s\chi_v\mu^{-4/3}\ge ch^{-\eta}$, so $K\to\infty$ and $J_E\le C\log\frac1h$. Moreover $(K/a_0)^{4/3}\sim h^{2\eta}\chi_v(\mu/a)^{4/3}\ge ch^{-\eta}$, so $a_j\le1$ in the last rows.
+
+The last rows: by the formulas in Lemma~\ref{lem:count}, the $\chi$ of row $J_E$ is about $s^{1/3}\mu^{-4/3}\chi_vK^{-4/3}\sim s^{-2/3}h^{-\eta}=h^{-5\eta/3}$ (the same in both cases). This is less than $h^{-3\eta}$, also in row $J_E-N_*$, so $j_0(E)\le J_E-N_*$ for small $h$. Moreover, all vertices that ever occur satisfy
+\begin{equation}\label{eq:chimin}
+\chi\ge ch^{-5\eta/3}
+\end{equation}
+(for the vertices of holes $\chi\ge ch^{-3\eta+\eta/3}$).
+
+\subsection{The induction step}\label{sec:step}
+Let $F_i$ be the exactly isometric folded surface after $i$ steps. In step $i+1$ we first select the vertices of $F_i$ that will be replaced and their $D'$. With Proposition~\ref{prop:row} and the exact formulas for the holes we solve the clusters of step $i$ again, such that the angle defects of the vertices have the prescribed values. The result is $F_i^\sharp$. Then we replace the creases of $F_i^\sharp$ by bundles and cut holes at the vertices, and obtain $F_{i+1}$.
+\begin{itemize}
+\item \textbf{Earlier levels do not move.} For a cluster of step $i$ at the vertex $v\in F_{i-1}^\sharp$, the planes outside it and the values $(D_E(v),D_E(v'))$ of the end profiles of the bundles are given, and they are kept when the cluster is solved again.
+\item \textbf{Closing up within a cluster.} By \eqref{eq:shift} the turn of stage $0$ is the same as that of the end profile, and $D_E^0(v)=D_E(v)-c'_E$. The forces of the next level on the hole are chosen by Lemma~\ref{lem:fan} (for $D^0$): $c'_E=\lambda' D^0_E(v)$ with the number $\lambda'=\sigma'/k_0^2=O(s)$ common to the cluster (5.1). So $D^0_E(v)=D_E(v)/(1+\lambda')$ is proportional to $D_E(v)$. The first equation of \eqref{eq:close} does not change and the second is homogeneous, so both still hold exactly, and the hole can be constructed exactly as in Section~\ref{sec:hole}, with no angle defect at its vertices. By Lemma~\ref{lem:close} (applied to $D^0$) the forces of Lemma~\ref{lem:fan} are indeed balanced. Proposition~\ref{prop:row} is solved for each bundle separately and uses only $D_E(v),D_E(v')$ and $\lambda'$, not the fan. The hole and the fan are constructed after the bundles have been solved, so there is no circularity.
+\item \textbf{$F_{i+1}$ is isometric.} At every replaced vertex of $F_i^\sharp$ \eqref{eq:close} holds. At a vertex that is not replaced the sum of the angles is $2\pi-\sum\varsigma'$, the conical bundles have their apex there, and after the replacement the sum of the angles is $2\pi$. So the closed paths around every hole and every vertex are trivial, and the surface develops onto a simply connected sheet. The development is injective at distance more than $Cs$ from the boundary and still covers $\Omega$. Indeed, $O$ is taken on a rectangle larger than $\Omega$, and there is a natural homeomorphism between $F_{i+1}$ and it (every cluster corresponds to the vertices and creases that it replaces; see $\pi_i$ in Section~\ref{sec:bilip}). The development is an orientation-preserving local homeomorphism that differs from this homeomorphism by $O(s)$: $O$ has only finitely many facets, and the relative position in the sheet of the kept parts of two adjacent facets changes by a translation $D_E\le Cs$ and a turn $\le Cs$, so the difference is $Cs$ on the kept parts; the other points have intrinsic distance at most $Cs$ from kept points, the development does not increase lengths, and the homeomorphism moves points in this region also only by $Cs$. So the mapping degree is $1$ at points at distance more than $Cs$ from the boundary of the rectangle, and each such point has exactly one preimage.
+\item \textbf{The new vertices are good.} For the vertices of holes this is Lemma~\ref{lem:hole}(iii), and for the vertices of rows it is the end of Section~\ref{sec:good}; both are stable under small perturbations. The same holds for condition (N): the vertices of $O$ have $a=1$, the vertices of holes satisfy it by Lemma~\ref{lem:hole}(iii), and the vertices of rows by the end of Section~\ref{sec:good}. So the construction can be continued.
+\end{itemize}
+If a cluster of step $i$ is not replaced again, its angle defects are zero and it need not be solved again.
+
+\textbf{Constants.} The fixed parameters of step $i$ are chosen in the order \eqref{eq:order}. The vertices of each generation belong to $\mathcal G(\Lambda_i)$ with constants independent of $h$ and of the row, because the dependence on $s,\theta^2,(\theta a)^2$ is uniformly continuous and the geometry of the rows is uniform in $J$. Moreover, the change of the normals caused by a replacement at flat vertices has a bound independent of $k_0$: the gradient of $W^\sharp=\max(W,1-W)$ is not larger than that of $W$, the normals of a bundle lie between the normals of the two faces, and the error is $C(\Lambda)(\rho_*+k_0^{-1}+s)$ times this, a factor which can be made smaller than $1$. The scaled gradients at the vertices of rows are determined by the doubling unit. The true fold angles in a bundle are at most $C_{\rm abs}(d_0+d_0^2/x_0)$, and by \eqref{eq:wx} the last term is at most $C(\Lambda)\theta/(k_0^2\Xi)\cdot(a/\mu)$, which is less than $\theta/k_0$ for large $\Xi$. So, starting from a flat vertex (true fold angles $\le C_{\rm abs}/k_0$, where $k_0$ is the parameter of the earliest bundle to which it belongs), the total change of the normals near it in all later steps is at most $C_{\rm abs}/k_0$.
+
+\textbf{Termination.} We stop after $n$ steps. (Some vertices may still have $\chi$ larger than $h^{-3\eta}$; their energy is controlled by Lemma~\ref{lem:count}(c).) The last folded surface is denoted by $F$. Strong vertices have $\ell=t$ and $\mu\sim1$, and the nominal value in generation $i$ is $C(s^i/h)^{1/3}$, the same for all of them. So all of them stop being replaced in the same step: the strong vertices of $F$ all belong to the same generation $i_*$, $1\le i_*<n$ (since $s^{n-1}\le h$). They are the boundary vertices and tips of the holes of step $i_*$, and the clusters that contain them are not replaced any more at all. The strong creases there have length about $r_*:=s^{i_*}$, and $\chi\sim(r_*/h)^{1/3}\geq ch^{-5\eta/3}$; in particular $r_*\gg h$. In the following we drop the superscript of $\varepsilon_1^{(i_*)},\Phi^{(i_*)},M^{(i_*)}$ and write $k_*$ for $k_0^{(i_*)}$.
+
+\section{Bi-Lipschitz bounds}\label{sec:bilip}
+In this section we prove that the last folded surface $F$ does not come close to self-contact on any scale. The method is to compare $F$ on every scale with the folded surface of an earlier generation. We compare only two things: the facets that are kept have not moved in space, and their distances in the sheet have changed very little. We do not compare gradients. In this section $\hat C,\hat c$ may depend on all fixed parameters of all generations, but not on $h$.
+
+\subsection{The surfaces of the generations}
+Let $U_i=F_i^\sharp$ ($0\le i<n$, $U_0=O$; in clusters that are not replaced again $F_i^\sharp=F_i$) and $U_n=F$. Let $\Sigma_i$ be the corresponding polyhedral surface and $d_i$ its intrinsic distance. $U_{i+1}$ is obtained directly from $U_i$ by replacement (Section~\ref{sec:step}). For $i<n$, $\Sigma_i$ has angle defects $O(s)$ at the vertices where holes will be cut and cannot be developed as a whole, so we use the intrinsic distance. $\Sigma_n$ is the sheet, and $d_n(x,y)=\abs{x-y}$. For a vertex $v$ let $m_v=\min(\ell,t)$ be the smaller side of its cell. ``In the $v$-scale'' means measured in the scaled coordinates of $v$; a true length is at least $\hat cm_v$ times the length in the $v$-scale.
+
+\begin{lemma}[Shape of the facets]\label{lem:facet}
+For every $\Sigma_i$, $0\le i\le n$:
+\begin{enumerate}
+\item[(i)] All facets are convex polygons.
+\item[(ii)] Except at apexes of cones, the interior angle in the $v$-scale of a facet at its vertex $v$ lies in $[\hat c,\pi-\hat c]$, and the lengths of the two sides in the $v$-scale are at least $\hat c$. Here the collinear segments $P_0^{J-1}P_0^J$ and the middle part are regarded as one side of face $A$, and similarly for face $B$.
+\item[(iii)] Let $e=vv'$ be a side of a facet such that neither $v$ nor $v'$ is the apex of a cone. Then its distance from the sides of this facet that are not adjacent to it is at least $\hat c\min(m_v,m_{v'})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The angles between adjacent creases at good vertices are less than $\pi$ (Definition~\ref{def:good}). At the vertices of rows without holes, the facets of the bulk are triangles and isosceles trapezoids, and for the facets of the margin and for face $A$ at $P_0^j$ ($j<J$) we use Lemma~\ref{lem:unit}(iii). It remains to consider the angle of face $A$ at $P_0^J$. At $P_0^J$ there are only three creases (to $P_0^{J-1}$, to $P_1^J$, and the middle part), and the three angles add up to $2\pi$. If one angle is greater than $\pi$, the sum of the other two equals the angle in space between the directions of its two sides, and the three directions lie in one plane. If all three angles are less than $\pi$, the three directions also lie in one plane (a spherical triangle with perimeter $2\pi$ and sides less than $\pi$ is a great circle). In both cases the three facets are coplanar. But the fold angle of the crease of the middle part is not zero, because the scaled height of $P_1^J$ is $W_1=\frac{13}{12}-\frac{0.13}{16}+0.45-\frac32>0$. So one angle equals $\pi$. The angle of the triangle $P_0^{J-1}P_0^JP_1^J$ and the angle of the strip of the middle part are less than $\pi$, so the angle of face $A$ there is exactly $\pi$, and the crease to $P_0^{J-1}$ is collinear with the middle part. At the apex of a cone every angle differs by $O(s)$ from an angle of the good vertex before the replacement, or is a small angle within a conical bundle.
+
+(ii) The angles are covered by the definition of $\mathcal G(\Lambda)$ and Lemma~\ref{lem:unit}(iii). For the lengths: the sides on the boundary of a hole and from $p$ by the proof of Lemma~\ref{lem:hole} (the scaled spacing of the creases of the bundles where they cross $\Gamma$ is at least $c\rho_*/k_0$, and by (N) the shear is bounded); the sides in the rows by Lemma~\ref{lem:unit}; the middle parts are longer. Each later replacement cuts off only a length $Cs$ in the $v$-scale at the two ends of each side.
+
+(iii) Let $vv_2,v'v_2'$ be the two sides adjacent to $e$. The height above the line of $e$ is a linear function on the facet. Along the boundary of the convex polygon from $v$ to $v'$ on the other side the height is first nondecreasing and then nonincreasing. So after removing the two adjacent sides, the minimum of the height on the remaining chain is attained at one of its end points $v_2$ or $v_2'$. By (ii) the height of $v_2$ in the $v$-scale is at least $\hat c$, and the true height is at least $\hat cm_v$; the same holds for $v_2'$.
+\end{proof}
+
+\textbf{Sizes.} The formulas before Lemma~\ref{lem:count} and (N) ($\mu\sim1$ or $\mu\sim a$) show that the new cells produced from a vertex with parameters $(\ell,t)$ have sides of length at most $\hat Cs\max(\ell,t)$. If a vertex is not replaced in the step after the one that produced it, it is never replaced. So step $i+1$ replaces only vertices that were produced in step $i$. The sides of their cells are at most $\hat Cr_i$, $r_i:=s^i$, and the holes and the widths of the bundles in this step are at most $\hat Cr_{i+1}$. The two ends of a replaced crease are comparable after an exchange of the two axes.
+
+\textbf{Corresponding points.} Remove from every facet of $\Sigma_i$ the parts occupied by the holes and bundles of step $i+1$. The remaining part $R_i$ is contained unchanged in $\Sigma_{i+1}$, with the same position in space. $\Sigma_i\setminus R_i$ consists of disks $H_v$ around the replaced vertices $v$ and strips $S_E$ around the replaced creases $E$, and $\Sigma_{i+1}\setminus R_i$ consists of the corresponding holes $H'_v$ and bundles $S'_E$ (including the doubling parts). $S_E$ and $S'_E$ have the same two lateral sides, which lie in the facets on the two sides of $E$; if one end is the apex of a cone, the strip shrinks to a point there. The homeomorphism $\pi_i:\Sigma_{i+1}\to\Sigma_i$ is the identity on $R_i$ and is constructed on the rest as follows.
+
+\emph{Transversals.} Let $G$ be the direction of $E$ in space, $\hat n$ the bisector of the normals of the two faces at $E$, and $\hat b=G\times\hat n$. For cylindrical bundles let $\zeta(x)$ be the coordinate of the image of $x$ along $G$, and for conical bundles let $\zeta(x)$ be the distance of the image of $x$ from the image of the apex (with the same definition on $\Sigma_i$ and $\Sigma_{i+1}$). The normals of all facets of $S_E$ and $S'_E$ are close to the arc between the normals of the two faces (error $C/k_0+Cs$), and the fold angle satisfies $\varphi_E\le\pi-\hat c$, so $N\cdot\hat n\ge\hat c$; moreover $N$ is almost perpendicular to $G$. So in every facet the tangent direction $\pm N\times G$ of the level lines $\{\zeta=\mathrm{const}\}$ (for cones replace $G$ by the radial direction from the apex, which differs from it by $O(s)$) has a component along $\hat b$ of absolute value at least $\hat c$, and its sign does not change across creases.
+
+The level lines do not branch at vertices. To see this, let $u$ be a vertex in row $j$ of the bundle and let $\nu_u$ be the true direction of the $W$ axis of its scaled coordinates $(\xi,Y,W)$, that is, the normal of the smooth cylinder (cone) there. Consider first the projection along $\nu_u$, that is, the coordinates $(\xi,Y)$. The scaled areas of the facets are positive (Lemma~\ref{lem:unit}(i)(iii) and \eqref{eq:dev}). $P_0$ has four creases and four projected angles less than $\pi$, so they go around exactly once (by the counting after Definition~\ref{def:good}). $P_0^J$ in the last row has only three creases. The angle of face $A$ there is exactly $\pi$ (see the proof of Lemma~\ref{lem:facet}) and the other two projected angles are less than $\pi$, so the sum is a positive multiple of $2\pi$ less than $3\pi$, and they also go around once. For the other vertices, the $Y$ coordinates of the vertices in each row are strictly increasing along the row (Lemma~\ref{lem:unit}(iii)), so of the two creases in the row one points up and one points down. The creases to the next row all point to the side of increasing $\xi$, those to the previous row to the side of decreasing $\xi$, and the projected angles between adjacent creases lie in $(0,\pi)$. So the angles on the left and right side together make exactly one turn. The true gradients are small, so the (oriented) normals of the facets satisfy $N\cdot\nu_u>0$. Moreover $N\cdot\hat n\ge\hat c$. So for every direction on the segment between $\nu_u$ and $\hat n$ the inner products with the normals of the facets are positive, the projections of adjacent creases onto the plane perpendicular to it are always linearly independent, and the winding number does not change. Hence the projection along $\hat n$ also goes around exactly once, and near $u$ the folded surface is a graph over $\hat n^\perp$. In this plane, if one moves in the longitudinal direction with fixed $\hat b$ coordinate, the derivative of $\zeta$ has the same sign in all facets and its absolute value has a positive lower bound (for cylinders $\zeta$ is the longitudinal coordinate, and for cones the difference is $O(s)$). So near $u$ the level line through $u$ is the graph of a continuous function of the $\hat b$ coordinate.
+
+Each lateral side joins the vertices $P_0$ of the rows, or their mirror images, one after the other, and $\zeta$ is strictly monotone along it. From now on we consider only values of $\zeta$ between two cuts near the ends (chosen in the next paragraph, both outside $\Gamma$). The boundary of this part of $S'_E$ consists of the cuts and the two lateral sides. Each of these level lines is a compact one-dimensional manifold with end points on the lateral sides. The $\hat b$ coordinate is strictly monotone along it, so there are no closed components, and every component goes from one lateral side to the other. $\zeta$ takes the given value only once on each lateral side, so there is exactly one component. Its length is at most $\hat C$ times the width of the bundle, that is, at most $\hat Cr_{i+1}$. The same holds in $S_E$. If one end is the apex of a cone, the level line degenerates to this point there. The lateral sides belong to both surfaces and have the same position in space, so the two functions $\zeta$ agree on them.
+
+\emph{Strips and disks.} Near each end of a bundle at a hole choose one level line that lies completely outside $\Gamma$, at distance at most $\hat Cr_{i+1}$ from $v$. In the direction of $E$ its distance from $v$ is at most $\hat Cs\abs E$, so for small $s$ the cuts at the two ends do not intersect and most of $E$ remains between them. We add the part of the bundle between the cut and the hole to $H'_v$, and the corresponding part of the strip to $H_v$. From now on $S'_E,S_E$ denote the remaining parts. $\pi_i$ maps every level line of $S'_E$ proportionally to arc length to the level line of $S_E$ with the same value of $\zeta$. It is the identity on the lateral sides, it \emph{does not change} $\zeta$, and it is continuous at apexes. $H'_v$ and $H_v$ are disks of diameter at most $\hat Cr_{i+1}$ (a hole glued along arcs to several mutually disjoint pieces of bundles). $\pi_i$ is already defined on the boundary $\partial H'_v$ as a homeomorphism onto $\partial H_v$, and we extend it to a homeomorphism of the disks.
+
+The points $x$ and $\pi_i(x)$ either lie in the disks $H'_v,H_v$ of the same $v$, or on two level lines with the same value of $\zeta$ and the same end points. So $\abs{U_{i+1}(x)-U_i(\pi_i(x))}\le\hat Cr_{i+1}$.
+
+For $m>i$ and $x\in\Sigma_m$ we call $\hat x=\pi_i\circ\cdots\circ\pi_{m-1}(x)$ the \textbf{corresponding point} of $x$ in $\Sigma_i$. It is uniquely determined by $x$ and depends \emph{continuously} on $x$, and taking corresponding points successively gives the same result as taking them at once. Adding the errors of the generations we obtain
+\begin{equation}\label{eq:hat}
+\abs{U_m(x)-U_i(\hat x)}\le\hat Cr_{i+1} .
+\end{equation}
+
+\textbf{Kept points.} Corresponding points are not necessarily kept until $F$, but distances in the sheet can only be compared for kept points. For every $z\in\Sigma_{i+1}$ there is a point $z^\circ$ of a facet of $\Sigma_i$ that is kept until $F$, such that
+\begin{equation}\label{eq:kept}
+d_{i+1}(z,z^\circ)\le\hat Cr_{i+1},\qquad d_i(\pi_i(z),z^\circ)\le\hat Cr_{i+1} .
+\end{equation}
+If $z\in R_i$ let $z_1=z$. Otherwise let $z_1\in R_i$ be an end point of the level line through $z$ (it lies on a lateral side), or a point of $R_i$ on the boundary of the disk $H'_v$ that contains $z$, for example the intersection of a cut with a lateral side (the interior points of the cuts are not in $R_i$ and cannot be used). By the construction above, $d_{i+1}(z,z_1)$ and $d_i(\pi_i(z),z_1)$ are both at most $\hat Cr_{i+1}$. Let $z_1$ lie in the facet $f$. In a later step $k$ ($k\ge i+2$) two kinds of regions are removed from what is left of $f$ at that time: corners at replaced vertices, which lie in holes, have diameter at most $\hat Cr_k$ and border on the remaining part along the edge of $\Gamma$; and strips along replaced creases $E'$, which lie outside $\Gamma$ and have width at most $\hat Cr_k$. The bundles are used only outside $\Gamma$ and are mutually disjoint. So if we start from a point in a strip and move perpendicularly to $E'$ (for conical bundles, along a circular arc centred at the apex) towards the interior of $f$, then within $\hat Cr_k$ we either reach the lateral side of the strip or enter a corner occupied by a hole. In the latter case, moving by another $\hat Cr_k$, we reach the part of the edge of $\Gamma$ that borders on the remaining part of $f$ (this is the edge of $\Gamma$ in $f$ without its two ends covered by the strips on the two sides; by Section~\ref{sec:cluster} the strips are separated from each other in scaled coordinates, so it is not empty). In both cases we reach the remaining part, and in the next step we start from this point. No lower bound for the true angles of $f$ is needed here: where the angle is so small that the strips on the two sides would intersect, the region already lies in the hole. We do this for $k=i+2,\dots,n$. The total displacement is at most $\sum_{k\ge i+2}\hat Cr_k\le\hat Cr_{i+2}$, and the last point is $z^\circ$.
+
+\begin{lemma}[Distances in the sheet]\label{lem:reg}
+Let $x,y$ be points of facets of $\Sigma_i$ that are kept in $F$. Then their distance in the sheet of $F$ satisfies
+\[
+\abs{x-y}\le(1+\hat Cs)\,d_i(x,y)+\hat Cr_{i+1}.
+\]
+\end{lemma}
+\begin{proof}
+For a facet $f$ of $\Sigma_i$ let $g_f$ be the rigid motion that puts $f$ into the sheet of $F$ (it is determined by the kept part of $f$). Let $f,f'$ have the common crease $E$. If $E$ is not replaced, it does not change later either, and $g_f=g_{f'}$ on $E$. If $E$ is replaced by a bundle in step $i+1$, then the \emph{middle part of the bundle is not replaced again}. We go from $f$ to $f'$ across the middle part, and by \eqref{eq:DE}, for $q\in E$,
+\[
+\abs{g_f(q)-g_{f'}(q)}=D_E(q)\le\max(D_E(v),D_E(v')) .
+\]
+Later steps do not enter here. Take a shortest path from $x$ to $y$ in $\Sigma_i$ (slightly deformed where it passes through vertices) that crosses the creases $E_1,E_2,\dots$ at $q_1,q_2,\dots$. In every facet it is a segment, whose length is preserved by $g_f$, so by the triangle inequality
+\[
+\abs{x-y}\le d_i(x,y)+\sum_jD_{E_j}(q_j).
+\]
+By \eqref{eq:tau}, $D_E\le\hat Cs\theta^2a\ell=\hat Cs\theta^2t$ if $a\le1$ and $D_E\le\hat Cs(\theta a)^2\ell$ if $a\ge1$. So always $D_E\le\hat Csm_E$ with $m_E=\min(m_v,m_{v'})\le\hat Cr_i$.
+
+It remains to estimate the sum. A facet is a planar convex set, and the length of a segment in it is the straight distance of its end points in space, so there is no shorter path. Hence a shortest path passes through every facet at most once. We count only the creases with $D_{E_j}>0$, that is, those replaced in this step. There are about $K$ creases from the apex of an old cone, and $K$ is not bounded, but they are not replaced again, so $D_E=0$ and they do not count. Neither end of a replaced crease is the apex of a cone in $\Sigma_i$, and at most $\hat C$ creases start from such an end. Suppose that the shortest path crosses the replaced crease $E=uu'$ at $q$ and enters the facet $f$; $m_u,m_{u'},m_E$ are comparable. Claim: the next part of the path, of length $\hat cm_E$ (or up to its end if that is shorter), crosses at most $\hat C$ further creases. Let $\hat c_1$ be a small constant.
+If the distance from $q$ to $u$ in the $u$-scale is less than $\hat c_1$, then, since the true length $\hat cm_u$ is at most $\hat c$ in the $u$-scale, this part of the path stays in the neighbourhood of $u$ of radius $2\hat c_1$ in the $u$-scale. By Lemma~\ref{lem:facet}(ii) the only creases there are those that start from $u$, and each facet is passed at most once, so at most $\hat C$ creases are crossed. The same holds for $u'$.
+If the distance from $q$ to $u$ in the $u$-scale and the distance to $u'$ in the $u'$-scale are both at least $\hat c_1$, then by the bounds for the scaled angles in Lemma~\ref{lem:facet}(ii) the distance from $q$ to the two adjacent sides of $f$ is at least $\hat cm_E$, and by (iii) the same holds for the other sides. So this part of the path stays in $f$ and crosses no creases. This proves the claim.
+We assign this part of the path to $E$. Every point of the path is assigned at most $\hat C$ times. So $\sum D_{E_j}\le\hat Cs\sum m_{E_j}\le\hat Cs\,d_i(x,y)$, plus the contribution $\hat Csr_i=\hat Cr_{i+1}$ of at most $\hat C$ creases near the end point.
+\end{proof}
+In particular, let $x\in F$, let $x^{(k)}$ be its corresponding point in $\Sigma_k$ ($x^{(n)}=x$), and let $x_k:=(x^{(k+1)})^\circ$ be the kept point of $\Sigma_k$ from \eqref{eq:kept}. Then
+\begin{equation}\label{eq:hatp}
+d_i(\hat x,x_i)\le\hat Cr_{i+1},\qquad\abs{x-x_i}\le\hat Cr_{i+1}\qquad(0\le i<n).
+\end{equation}
+The first inequality is \eqref{eq:kept}. For the second, $\abs{x-x_{n-1}}=d_n(x,x_{n-1})\le\hat Cr_n$. For $i<k<n$, $x_k$ and $x_{k-1}$ are both points of $\Sigma_k$ that are kept until $F$. By \eqref{eq:kept} their distances $d_k$ from $x^{(k)}$ are at most $\hat Cr_{k+1}$ and $\hat Cr_k$, and by Lemma~\ref{lem:reg} $\abs{x_k-x_{k-1}}\le\hat Cr_k$. Now sum over $k$.
+
+\subsection{Lifting}
+\begin{lemma}[Lifting]\label{lem:lift}
+Let $U$ be a map from a polyhedral surface $\Sigma$ to $\R^3$ that is isometric on every facet, let $d$ be the intrinsic distance, and let the closed ball $B(x,4Lr)\subset\Sigma$ be compact and disjoint from the boundary of $\Sigma$. Let $\nu$ be a unit vector such that on this ball the normals satisfy $N\cdot\nu\ge1/L$ almost everywhere, $L\geq 2$, and such that $P\circ U$ is a local homeomorphism ($P$ is the projection onto $\nu^\perp$). Then $\abs{U(y)-U(y')}\ge d(y,y')/L$ for $y,y'\in B(x,r)$.
+\end{lemma}
+\begin{proof}
+The map $g=P\circ U$ is $1$-Lipschitz and linear on every facet, with smallest singular value $N\cdot\nu\ge1/L$. So lifts of curves are at most $L$ times longer. All rays from $g(x)$ in $B(g(x),2r)$ can be lifted from $x$: the lifts have length at most $2Lr$ and do not reach the boundary of $B(x,4Lr)$. Their end points give a continuous right inverse $k:B(g(x),2r)\to B(x,2Lr)$ (lifts under a local homeomorphism depend continuously on the ray), and $k$ makes curves at most $L$ times longer. For $y\in B(x,r)$ let $c$ be a shortest path from $x$ to $y$. Then $g(c)$ lies in $B(g(x),r)$, and its lift from $x$ is both $c$ and $k\circ g(c)$. By the uniqueness of lifts $k(g(y))=y$. Hence $d(y,y')\le L\abs{g(y)-g(y')}\le L\abs{U(y)-U(y')}$ (the segment $[g(y),g(y')]$ lies in $B(g(x),2r)$).
+\end{proof}
+For all surfaces used below $P\circ U$ is a local homeomorphism: the orientations agree, and the projection goes around every vertex exactly once. For the holes at strong vertices this is in the proof of Lemma~\ref{lem:hole}. Near flat vertices all normals differ from a fixed normal by $C_{\rm abs}/k_0$, and the projection along this normal is a graph. If the direction of projection is moved continuously to $\nu$, $N\cdot\nu$ stays positive, the projections of adjacent creases never coincide, and the winding number does not change.
+
+\begin{lemma}[Nearby points stay nearby]\label{lem:near}
+Let $m>i$ and $x\in\Sigma_m$, let $U_i$ satisfy the conditions of Lemma~\ref{lem:lift} with $\nu,L$ on $B_i(\hat x,r)$, and let $\hat Cr_{i+1}\le r/(100L^2)$. Then $d_i(\hat x,\hat y)\le L\,d_m(x,y)+\hat Cr_{i+1}$ for all $y\in\Sigma_m$ with $d_m(x,y)\le r/(100L^2)$.
+\end{lemma}
+\begin{proof}
+Move $z$ along a shortest path from $x$ to $y$ in $\Sigma_m$. Then $\hat z$ moves continuously, starting from $\hat x$. As long as $d_i(\hat x,\hat z)\le\frac r{4L}$, Lemma~\ref{lem:lift} and \eqref{eq:hat} give
+\[
+d_i(\hat x,\hat z)\le L\abs{U_i(\hat x)-U_i(\hat z)}\le L\abs{U_m(x)-U_m(z)}+\hat Cr_{i+1}\le L\,d_m(x,y)+\hat Cr_{i+1}\le\frac r{8L}
+\]
+(with $\hat C$ large enough; the $\hat C$ in the condition $\hat Cr_{i+1}\le r/(100L^2)$ is taken in the same way). So the continuous function $d_i(\hat x,\hat z)$ starts from $0$ and cannot take values in $(\frac r{8L},\frac r{4L}]$, and the inequality holds along the whole path.
+\end{proof}
+
+\subsection{Normals}
+Let $S_0$ be the set of vertices of $O$ and let $S_i$ be the set of strong vertices on the holes at $S_{i-1}$ ($1\le i\le i_*$, including the tips of the holes). Let $\mathcal S_i\subset\Sigma_i$ be the union of $S_i$ and all strong creases of $U_i$. The points of $S_i$ have mutual distance at least $\hat cr_i$, and the strong creases have length about $r_i$. Choose $\delta_*>0$, depending on the fixed parameters of all generations but not on $h$, so small that every point of $\Sigma_i$ at distance at most $4\delta_*r_i$ from $\mathcal S_i$ is either near some $v\in S_i$, where all creases start from $v$, or near a strong crease, with no other creases there (the radius near $v$ is taken larger than that near the strong creases).
+
+\textbf{Type.} Let $x\in\Sigma_m$. If $j\le\min(m,i_*)$ is the \emph{smallest} index such that the corresponding point of $x$ in $\Sigma_j$ has distance at least $\delta_*r_j$ from $\mathcal S_j$, we say that $x$ is of type $j$. So for all $j'<j$, $x$ is in the $\delta_*r_{j'}$ neighbourhood of $\mathcal S_{j'}$. The type records the last generation in which $x$ lies in the structure produced by a strong crease or strong vertex. After that only flat vertices and weak creases near $x$ are replaced.
+\begin{lemma}\label{lem:normal}
+There is $\delta\in(0,\delta_*)$, independent of $h$, such that for small $h$: if $x\in\Sigma_m$ is of type $j$ and $j\le m\le n$, then all normals of $U_m$ on $B_m(x,\delta r_j)$ differ from a fixed unit vector by at most $\alpha_0$. Here $\alpha_0$ is a given small absolute constant (we only need that the numbers $k_0$ of all generations are larger than $4nC_{\rm abs}/\alpha_0$; $n$ depends only on $\eta$ and is fixed before $k_0$).
+\end{lemma}
+\begin{proof}
+Let $m=j$. If $j=0$, $x$ lies in a face of $O$ at distance $\delta_*$ from the creases. If $j\ge1$, the corresponding point of $x$ in $\Sigma_{j-1}$ has distance at most $\delta_*r_{j-1}$ from $\mathcal S_{j-1}$. So near $x$ the surface $U_j$ is obtained directly by step $j$ from the star of some $v\in S_{j-1}$, or from a strong crease and the two faces at it, and all its creases are of generation $j$ (also if $j=i_*$). The distance of $x$ from $\mathcal S_j$ is at least $\delta_*r_j$, and in particular this holds for the distance from the boundary $\Gamma$ of the hole and from the tip $p$. Let $\delta<\delta_*/2$. Then $B_j(x,\delta r_j)$ either lies in the hole at $v$, where the normals of the folded surface differ by $C/k_0^{(j)}$ from those of the homogeneous map $\mathcal W$, and the normal of $\mathcal W$ varies on the scale $\hat cr_j$ at distance at least $\frac12\delta_*r_j$ from $p$; or it lies outside the hole and meets only planes and bundles, where the normals in the bundles differ from those of the smooth cylinder (cone) by $C/k_0^{(j)}$, and the width of the bundles is at least $\hat cr_j$. The last statement holds because the replaced crease is either near a strong vertex $v$ ($\ell=t$, $\theta\sim1$, and all creases have fold angle at least $\hat c$, also if $v$ is the tip of an old hole), or is a strong crease (both ends are strong vertices, with comparable shifts). So the normals vary by at most $\hat C\delta+C/k_0^{(j)}$ in this ball, where $C$ depends only on parameters chosen before $k_0^{(j)}$. Take $\delta$ small.
+
+Let $m>j$. Suppose that the previous paragraph holds with radius $\delta_1r_j$ and error $\frac12\alpha_0$, where $\delta_1\le\delta_*/2$. Let $\delta=\delta_1/800$. By Lemma~\ref{lem:near} ($i=j$, $L=2$, $r=\delta_1r_j$), the corresponding points in $\Sigma_j$ of all $y\in B_m(x,\delta r_j)$ lie in $B_j(\hat x,\frac12\delta_1r_j)$. Let $y_k$ be the corresponding point of $y$ in $\Sigma_k$, $j\le k\le m$. We compare the normal of $U_{k+1}$ at $y_{k+1}$ with that of $U_k$ at $y_k$ step by step (for almost every $y$, such that no $y_k$ lies on a crease; the homeomorphisms $\pi_k$ are taken piecewise smooth).
+
+\emph{$y_k$ does not lie in $H_v$ of a strong vertex or $S_E$ of a strong crease} ($j\le k<\min(m,i_*)$; after step $i_*$ strong vertices and strong creases are not replaced). Otherwise the distance $d_k$ of $y_k$ from some point $z$ of $\mathcal S_k$ is at most $\hat Cr_{k+1}$. For $k=j$ this contradicts the fact that $y_j$ has distance at least $\frac12\delta_*r_j$ from $\mathcal S_j$. For $k>j$, $z$ lies on the boundary, at the tip or in the interior of the hole $H'_u$ of some $u\in S_{k-1}$, so $d_{k-1}(\pi_{k-1}(z),u)\le\hat Cr_k$. Near $u$, $U_{k-1}$ satisfies the conditions of Lemma~\ref{lem:lift} with the good-vertex vector of $u$, and by Lemma~\ref{lem:near} (from $\Sigma_k$ to $\Sigma_{k-1}$, $r=\hat cr_{k-1}$) $d_{k-1}(\pi_{k-1}(z),y_{k-1})\le\hat Cr_k$. So the distance of $y_{k-1}$ from $u\in\mathcal S_{k-1}$ is at most $\hat Cr_k$. Going back in this way from generation to generation to $\Sigma_j$, we find that $y_j$ has distance at most $\hat Cr_{j+1}$ from $\mathcal S_j$, a contradiction.
+
+So $y_k$ either lies in $R_k$, and then the two normals are equal, or it lies in $H_v$ of a flat vertex or $S_E$ of a weak crease. If $j=0$, $y_0$ has a fixed distance from the creases of $O$, and only the first case occurs. If $j\ge1$, the creases near $\hat x$ are all produced directly by step $j$ from the star of a strong vertex or from a strong crease, and the flat vertices and weak creases replaced at $y_k$ are descendants of these. By ``Constants'' in Section~\ref{sec:step}, the true fold angles there and the differences between the normals at a vertex are at most $C_{\rm abs}/k_0^{(j)}$. The normals in $H'_v$ and the normals of the faces at $v$, and the normals in $S'_E$ and the normals of the two faces at $E$, also differ by at most $C_{\rm abs}/k_0^{(j)}$ (an end of a weak crease can be a distant strong vertex, for example for the creases from a tip to the boundary of the hole, and the bound still holds). So in every step the normal changes by at most $C_{\rm abs}/k_0^{(j)}$. There are at most $n$ steps, and the sum is less than $\frac14\alpha_0$.
+\end{proof}
+If $x\in\Sigma_m$ ($m\ge i_*$) has no type, then its corresponding point in $\Sigma_{i_*}$ has distance at most $\delta_*r_{i_*}$ from $\mathcal S_{i_*}$.
+
+\subsection{Proof of the bound}
+\begin{lemma}\label{lem:bilip}
+There is $c_0>0$, depending only on the constants up to and including $\rho_*^{(i_*)}$ of step $i_*$, such that $\abs{F(x)-F(y)}\ge c_0\abs{x-y}$ for small $h$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} Let $1\le i\le i_*$. There are $L_i\ge2$, depending only on $\Lambda_{i-1},\rho_*^{(i)}$, and $\delta>0$ independent of $h$, such that for every $x\in\Sigma_i$, $U_i$ satisfies the conditions of Lemma~\ref{lem:lift} on $B_i(x,\delta r_{i-1})$ with some $\nu$ and with $L_i$. ($O$ is taken on a rectangle larger than $\Omega$. Here and below, $x$ has a fixed distance from the boundary that is independent of $h$, and the balls used do not meet the boundary.) We distinguish two cases according to the corresponding point $\hat x$ of $x$ in $\Sigma_{i-1}$.
+\begin{itemize}
+\item $\hat x$ has distance at most $\delta_*r_{i-1}$ from $\mathcal S_{i-1}$. Then $U_{i-1}$ satisfies the conditions of Lemma~\ref{lem:lift} on $B_{i-1}(\hat x,\delta_*r_{i-1})$ with the $\nu$ below. By Lemma~\ref{lem:near} (from $\Sigma_i$ to $\Sigma_{i-1}$), for small $\delta$ the corresponding points of $B_i(x,4L_i\delta r_{i-1})$ all lie in the $2\delta_*r_{i-1}$ neighbourhood of $\mathcal S_{i-1}$. So these points lie either in the facets at $v$, the hole at $v$ and the bundles of the creases at $v$, or in the two faces at a strong crease and its bundle. Near $v\in S_{i-1}$ let $\nu$ be the good-vertex vector of $v$. The faces at $v$, the bundles of the creases (with normals between those of the two faces, error $C/k_0^{(i)}$) and the hole at $v$ (Lemma~\ref{lem:hole}(i)) all satisfy $N\cdot\nu\ge2/L_i$, with $L_i$ independent of $k_0^{(i)}$. Near a strong crease let $\nu$ be the bisector of the normals of the two sides; the fold angle is less than $\pi-c$, and the conclusion is the same.
+\item Otherwise $x$ is of type $j$ with $j\le i-1$. We use Lemma~\ref{lem:normal} ($m=i$) with $r_j\ge r_{i-1}$ and $L=2$.
+\end{itemize}
+$F$ also satisfies the conditions of Lemma~\ref{lem:lift} on $B_n(x,\delta r_{i_*-1})$, with the constant $2L_{i_*}$ (and a smaller $\delta$). In the first case, only flat vertices of generation $i_*$ are replaced there after step $i_*$, and the total change of the normals is at most $C_{\rm abs}/k_0^{(i_*)}$, which is less than $1/(2L_{i_*})$ because $k_0^{(i_*)}$ is chosen after $L_{i_*}$. The balls correspond to each other by Lemma~\ref{lem:near} (from $\Sigma_n$ to $\Sigma_{i_*}$), and the normals are compared as in the proof of Lemma~\ref{lem:normal}, following the corresponding points step by step. In the second case we use Lemma~\ref{lem:normal} ($m=n$).
+
+\emph{Step 2.} Let $\varrho=\abs{x-y}$ and let $A$ be a large constant that is chosen at the end.
+
+$\varrho<Ar_{i_*}$: for small $h$ we have $Ar_{i_*}\ll\delta r_{i_*-1}$, and Lemma~\ref{lem:lift} for $F$ gives $\abs{F(x)-F(y)}\ge\varrho/(2L_{i_*})$.
+
+$Ar_{i+1}\le\varrho<Ar_i$, $1\le i<i_*$: consider the corresponding points of $x,y$ in $\Sigma_i$. By Step 1 and Lemma~\ref{lem:near}, $d_i(\hat x,\hat y)\le L_i\varrho+\hat Cr_{i+1}\le\hat CAr_i\ll\delta r_{i-1}$, so Lemma~\ref{lem:lift} can be applied. With \eqref{eq:hat}, and with \eqref{eq:hatp} and Lemma~\ref{lem:reg} for the kept points $x_i,y_i$,
+\[
+\abs{F(x)-F(y)}\ge\abs{U_i(\hat x)-U_i(\hat y)}-\hat Cr_{i+1}\ge\frac{d_i(\hat x,\hat y)}{L_i}-\hat Cr_{i+1}\ge\frac{\varrho-\hat Cr_{i+1}}{(1+\hat Cs)L_i}-\hat Cr_{i+1}\ge\frac\varrho{2L_i} ,
+\]
+where the last step holds because $r_{i+1}\le\varrho/A$, $A$ is large and $h$ is small.
+
+$\varrho\ge Ar_1$: we compare $F$ with $U_0=O$ in the same way. $d_0(\hat x,\hat y)=\abs{\hat x-\hat y}_O$ is the distance in the sheet of $O$, and $O$ is a bi-Lipschitz injection whose constant replaces $1/L_i$.
+
+$A$ may depend on all fixed parameters. It does not enter $c_0$, which is determined by $O$ and $L_1,\dots,L_{i_*}$ only.
+\end{proof}
+
+\section{Smoothing}\label{sec:smooth}
+\subsection{The cross-section of a crease}
+\begin{lemma}\label{lem:prof}
+Let $0<\theta\le\bar\theta<\frac\pi2$ and $V(s)=(s\cos\theta,\abs s\sin\theta)$. There is a smooth curve $\beta=\beta_\theta:\R\to\R^2$ parametrized by arc length, $\beta'=(\cos\alpha,\sin\alpha)$, such that $\beta=V$ for $\abs s\ge1$ and
+\begin{equation}\label{eq:prof}
+\abs\alpha\le\bar\alpha<\tfrac\pi2,\quad\abs\alpha+\abs{\alpha'}+\abs{\alpha''}\le C\theta,\quad\abs{\beta-s\beta'}\le C\theta,\quad\abs\psi+\abs{\psi'}+\abs{\psi''}\le C\theta^2,
+\end{equation}
+where $\psi=\frac12(s^2-\abs\beta^2)$ and $\bar\alpha,C$ depend only on $\bar\theta$. $\beta_\theta$ and its derivatives are Lipschitz in $\theta$.
+\end{lemma}
+\begin{proof}
+Choose $\kappa_0\in(0,\frac12)$ such that $\bar\alpha:=\bar\theta(1+\pi\kappa_0)<\frac\pi2$. Let $\alpha=\theta(a_0+\mu b_0)$, where $a_0$ is a smooth odd function with $\abs{a_0}\le1$ that equals $1$ on $[\kappa_0,\infty)$, and $b_0$ is a smooth odd function whose support in $s>0$ lies in $(\kappa_0,1)$, with $0\le b_0\le1$ there and $\int_0^1b_0\ge\frac12(1-\kappa_0)\ge\frac14$. We have to choose $\mu$ such that $\int_0^1\cos\alpha\,ds=\cos\theta$. For $\mu=0$ the left-hand side is $\ge\cos\theta$. The cosine is concave on $[0,\frac\pi2]$, so $\cos(\theta+\theta\mu b_0)\le\cos\theta-\theta\mu b_0\sin\theta$ for $s\in(\kappa_0,1)$, and the left-hand side is at most
+\[
+\kappa_0+(1-\kappa_0)\cos\theta-\tfrac14\theta\mu\sin\theta\le\cos\theta+\tfrac12\kappa_0\theta^2-\tfrac{1}{2\pi}\mu\theta^2 ,
+\]
+which for $\mu=\pi\kappa_0$ is at most $\cos\theta$. So there is such a $\mu\in[0,\pi\kappa_0]$. The function $\theta^{-2}(\int_0^1\cos\alpha-\cos\theta)$ is smooth in $(\theta,\mu)$ (also at $\theta=0$), and its derivative with respect to $\mu$ is $-\int_0^1b_0\frac{\sin\alpha}\theta<0$, so $\mu$ depends smoothly on $\theta$.
+
+Let $\beta(s)=\bigl(\int_0^s\cos\alpha,\ \sin\theta-\int_s^1\sin\alpha\bigr)$ for $s\ge0$, extended so that the first component is odd and the second even ($\alpha$ is odd, so the extension is smooth). Then $\beta=V$ for $s\ge1$. From $\abs\alpha\le C\theta$ we obtain $\beta=(s+O(\theta^2),O(\theta))$, and the other estimates are verified directly.
+\end{proof}
+
+Let the crease in the sheet be $\{(x,0):0<x<L\}$, let $G$ be the image of its direction, and let $F(x,y)=xG+V(y)$, where $V$ takes values in the plane $G^\perp$ of the cross-section (a translation has been subtracted). For a given width function $f(x)>0$ let
+\begin{equation}\label{eq:lens}
+u(x,y)=(x+ff'\psi(s))\,G+f\beta(s),\qquad s=y/f(x).
+\end{equation}
+Then $u=F$ for $\abs y\ge f(x)$. Differentiating ($\partial_xs=-sf'/f$) we obtain
+\begin{equation}\label{eq:Du}
+\partial_xu=\bigl(1+(ff')'\psi-f'^2s\psi'\bigr)G+f'(\beta-s\beta'),\qquad\partial_yu=f'\psi'G+\beta' .
+\end{equation}
+From $\psi'=s-\beta\cdot\beta'$ and $\abs{\beta'}=1$ we get $(\beta-s\beta')\cdot\beta'=-\psi'$, so $\partial_xu\cdot\partial_yu=f'\psi'\bigl((ff')'\psi-f'^2s\psi'\bigr)$, $\abs{\partial_yu}^2-1=f'^2\psi'^2$ and $\abs{\partial_xu}^2-1=O(\theta^2(f'^2+\abs{ff''}))$. Hence, if $f'^2+\abs{ff''}+\abs{f^2f'''}\le C$,
+\begin{equation}\label{eq:strain}
+\abs{Du^TDu-\Id}\le C\theta^2(f'^2+\abs{ff''}),\quad\abs{D^2u}\le\frac{C\theta}f,\quad\abs{u-F}\le C\theta f,\quad\abs{Du-DF}\le C\theta .
+\end{equation}
+Where $f$ is constant, $u$ is exactly isometric (a cylinder).
+
+\subsection{The width function and the energy of one crease}
+Let $0<\varepsilon\le\frac1{10}$, $0<\Theta\le1$, $M\ge1$ and $L\ge20Mh$, and let $A=(h/\Theta)^{1/3}$ and $\xi=x(L-x)/L$. Let $\kappa_\circ$ be a smooth nondecreasing function with $\kappa_\circ(t)=5$ for $t\le4$, $\kappa_\circ(t)=t$ for $t\ge6$, and $\kappa_\circ(t)\ge t$ everywhere (for example, let the derivative increase monotonically from $0$ to $1$ on $[4,6]$, symmetrically about the midpoint). Let
+\begin{equation}\label{eq:width}
+\zeta=Mh\,\kappa_\circ\!\Bigl(\frac\xi{Mh}\Bigr),\qquad f=\frac{\varepsilon\zeta}{1+(\varepsilon/A)\zeta^{1/3}} .
+\end{equation}
+Let $x_\circ=\min(x,L-x)$ be the distance from the nearer end; we use $f$ for $x_\circ\ge Mh/2$. Then $x_\circ/2\le\xi\le\zeta\le10x_\circ$, so
+\begin{equation}\label{eq:fb}
+f\le10\varepsilon x_\circ,\quad f\le5Ax_\circ^{2/3},\quad f\ge c\min(\varepsilon x_\circ,Ax_\circ^{2/3}),\quad\abs{f^{(n)}}\le Cfx_\circ^{-n}\ (n=1,2,3).
+\end{equation}
+The constant $C$ in the last inequality does not depend on $\varepsilon,A,M,L,h$: $\zeta$ satisfies the same inequality, and the function $g(t)=t/(1+at^{1/3})$ satisfies $t^n\abs{g^{(n)}(t)}\le C_ng(t)$ with $C_n$ independent of $a\ge0$ (with $\tau=at^{1/3}$, $t^ng^{(n)}(t)/g(t)$ is a rational function of $\tau$ whose denominator is a power of $1+\tau$ and whose numerator has at most the degree of the denominator, so it is bounded for $\tau\ge0$). For $x_\circ\le4Mh$, $f$ is a constant, denoted by $w_0(\varepsilon,A,M)$, which does not depend on $L$.
+\begin{lemma}\label{lem:lens}
+Let the half fold angle satisfy $\theta\le C\Theta$ and $\theta\le\bar\theta$. With the width \eqref{eq:width}, in the part $x_\circ\ge Mh/2$,
+\begin{equation}\label{eq:lensE}
+\int_{\{\abs y<f\}}\abs{Du^TDu-\Id}^2+h^2\abs{D^2u}^2\le C\Bigl(\Theta^{7/3}h^{5/3}L^{1/3}+\frac{\Theta^2}\varepsilon h^2\log\frac Lh\Bigr),
+\end{equation}
+where $C$ does not depend on $\Theta,\varepsilon,M,L,h$. The strain there is at most $C\Theta^2\varepsilon^2$, and
+\begin{equation}\label{eq:curv}
+h\abs{D^2u}\le C\Theta\Bigl(\frac1{\varepsilon M}+\frac{\Theta^{1/3}}{M^{2/3}}\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:strain} and \eqref{eq:fb} the strain is at most $C\Theta^2(f/x_\circ)^2$. So
+\[
+\text{stretching energy}\le C\Theta^4\int f\Bigl(\frac f{x_\circ}\Bigr)^4dx\le C\Theta^4A^5\int_0^Lx_\circ^{10/3-4}dx\le C\Theta^4\Bigl(\frac h\Theta\Bigr)^{5/3}L^{1/3},
+\]
+\[
+\begin{aligned}\text{bending energy}&\le Ch^2\Theta^2\int\frac{dx}f\le Ch^2\Theta^2\int_{x_\circ\ge Mh/2}\Bigl(\frac1{\varepsilon x_\circ}+\frac1{Ax_\circ^{2/3}}\Bigr)dx\\&\le C\frac{\Theta^2}\varepsilon h^2\log\frac Lh+C\Theta^{7/3}h^{5/3}L^{1/3}.\end{aligned}
+\]
+The bound for the strain uses $f\le10\varepsilon x_\circ$, and \eqref{eq:curv} uses $\abs{D^2u}\le C\Theta/f$ and $f\ge c\min(\varepsilon Mh,A(Mh)^{2/3})$.
+\end{proof}
+
+\subsection{Parameters}\label{sec:disjoint}
+Every crease $e$ gets the width \eqref{eq:width} with parameters $(\Theta_e,\varepsilon_e,M_e)$ and length $L_e$; its fold angle is at most $C\Theta_e$:
+\begin{itemize}
+\item \textbf{Strong creases} (the boundaries of the holes of step $i_*$): $(1,\eo,M)$, with $L_e\sim r_*$ (up to constant factors that depend on $k_*$); there are finitely many. Creases from the tip $p$ of a hole at a strong vertex: $(\frac C{k_*},\frac{\eo}{k_*},M)$. Weak creases that go outwards from the vertices on the boundary of a strong hole: at this end also $M$ and $\eo$. $M_e$ is the same for all creases in one vertex disk, so the widths of the creases are constant in the disk.
+\item \textbf{All other weak creases}: $\Theta_e$ is an upper bound for the true fold angle, and
+\begin{equation}\label{eq:Me}\begin{gathered}
+\varepsilon_e=\sigma_0\min\Bigl(1,\ \angle_e,\ \frac{\mathrm{dist}_e}{L_e}\Bigr),\\
+M_e=M'\max\Bigl(1,\frac{\Theta_e}{\varepsilon_e}\Bigr).
+\end{gathered}\end{equation}
+Here $\angle_e$ is the smallest angle of $e$ with an adjacent crease at its two ends, and $\mathrm{dist}_e$ is the distance of $e$ from the non-adjacent creases of the same facet. This formula is also used for the middle parts of the bundles.
+\item If one end of a weak crease is on the boundary of a strong hole and the other end is a flat vertex, we use the width $f_1$ of $(\Theta_e,\eo,M)$ on the third at the former end, the width $f_2$ of $(\Theta_e,\varepsilon_e,M_e)$ on the third at the latter end, and $f=f_1^{1-\varpi}f_2^\varpi$ in between, where $\varpi=\varpi(x/L)$ is a smooth cut-off function. Here $L\sim r_*\gg h$, and for small $h$ both $f_1,f_2$ are comparable with $Ax^{2/3}$ in the middle, so \eqref{eq:fb} and Lemma~\ref{lem:lens} hold for this $f$ (with constants $\hat C$).
+\end{itemize}
+Let $T_e=\{\abs y<f_e(x),\ x_\circ\ge M_eh/2\}$. Every flat vertex $v$ (including the boundaries of flat holes, tips, vertices of rows and apexes of cones) gets a disk of radius $\varrho_v=h\max_{e\ni v}M_e$, and the vertices on the boundaries of strong holes and their tips get disks of radius $Mh$.
+
+\textbf{The smoothing regions do not overlap.} In every facet, the $T$ regions of two adjacent sides are contained in the triangles over these sides with base angles $\arctan(10\varepsilon_e)$. If $10\varepsilon_e$ is less than a quarter of the angle between the sides, they are separated by the bisector. For weak creases this holds since $\sigma_0$ is small. For facets at a strong boundary the angles are at least $c$ (at $p$ at least $c/k_*$), and it holds since $\eo$ is small. For non-adjacent sides, $f_e\le10\varepsilon_eL_e\le10\sigma_0\cdot$(distance of the two sides). The distance of a strong crease from non-adjacent creases is at least $\hat cr_*$, and $f_e\le\hat Ch^{1/3}r_*^{2/3}\ll r_*$. Consider a weak crease with one end on the boundary of a strong hole (with $\eo$ or the interpolated width, which does not satisfy \eqref{eq:Me}). Near the strong end its angles with adjacent creases are at least $c$ (Lemma~\ref{lem:hole}(ii)), and since $\eo$ is small the regions are separated by the bisectors. In the rest $f_e\le\hat Ch^{1/3}r_*^{2/3}$, while the distances from adjacent and non-adjacent creases are at least $\hat cr_*$ (on the third at the flat vertex \eqref{eq:Me} is used, as above), which is much larger than $f_e$ for small $h$.
+
+In the middle part of a bundle there are $K$ creases (up to the constant $k_0$), with $\Theta=C\varphi_E/K$ and spacing $w_E/K$. We have $\varepsilon_e\ge c\sigma_0w_E/(K\abs E)$, or $\varepsilon_e$ is limited by the angles with the row creases and the oblique creases of row $J_E$, $\varepsilon_e\ge c\sigma_0\min(a_J,a_J^{-1})$ with $a_J=\frac{w_E}{Ks\abs E}$. The regions do not overlap by the definition of $\varepsilon_e$. This also holds near the apex of a conical bundle: at distance $r$ from the apex the spacing is $w_Er/(K\abs E)$, and $f_e\le10\varepsilon_er\le10\sigma_0w_Er/(K\abs E)$. Moreover, by \eqref{eq:K}, at distance more than $c\abs E$ from the apex, $f_e\le C(h/\Theta_e)^{1/3}\abs E^{2/3}$ is at most $Ch^\eta$ times the spacing.
+
+\textbf{Lower bounds for $\varepsilon_e$.} The minimum in \eqref{eq:Me} is taken over all sides of the same facet. An old facet loses a piece at each corner in every step, and its sides belong to many different generations. Because of Lemma~\ref{lem:facet} we need not trace every pair of sides through the generations. Let $e=vv'$ be a crease of $F$ and let $m_v$ be the smaller side of the cell of $v$. The distance of $e$ from the non-adjacent sides of the same facet is at least $\hat c\min(m_v,m_{v'})$ (Lemma~\ref{lem:facet}(iii); if $v'$ is the apex of a cone see the fourth item).
+\begin{itemize}
+\item $e$ is a crease (not replaced) on a hole, from $p$, of stage $0$ or in the rows. The cells at its two ends are comparable after an exchange of the axes (by (N), $\mu\sim1$ or $\mu\sim a$), and $L_e\le\hat C\max(\ell,t)$, so the ratio is at least $\hat c\min(a,a^{-1})$. The true angles with adjacent creases at both ends are also at least $\hat c\min(a,a^{-1})$.
+\item $e$ is the middle part of a bundle. Its ends are in row $J_E$ (for the combined side of face $A$ the end points are in row $J_E-1$, whose scales differ only by constant factors). Here $L_e\le\abs E$ and $m_v\ge\hat c\min(s\abs E,w_E/K)$, so the ratio is at least $\hat c\min\bigl(s,\frac{w_E}{K\abs E}\bigr)=\hat cs\min(1,a_J)$. The angles are at least $\hat c\min(a_J,a_J^{-1})$. Since $a_J\le1$ in the last rows, the relevant quantity is the spacing $\frac{w_E}{K\abs E}=sa_J$.
+\item The side $P_0^{J-2}P_0^{J-1}$ of face $A$ is adjacent to the combined side but not to the middle part. Its distance from the middle part is at least the axial length $\hat cs\abs E$ of $P_0^{J-1}P_0^J$. Divided by the length of either of the two it is at least $\hat cs$, and the conclusion does not change.
+\item One end $v'$ is the apex of a cone. A facet with vertex $v'$ is either a triangle in the conical bundle (with no non-adjacent sides), or an old facet outside the conical bundle. In the latter case its interior angle and side lengths at $v'$ in the $v'$-scale are still at least $\hat c$, the proof of Lemma~\ref{lem:facet}(iii) applies, and $m_{v'}\ge\hat c\min(a,a^{-1})\abs E$. Among the angles at $v'$ we also have to count the angle $\frac{w_E}{K\abs E}$ between adjacent creases in the conical bundle.
+\end{itemize}
+So except for middle parts and at apexes $\varepsilon_e\ge\hat c\sigma_0\min(a,a^{-1})$, where $a$ is the parameter of the cell at the end point. For middle parts and conical bundles $\varepsilon_e\ge\hat c\sigma_0\frac{w_E}{K\abs E}$; these are treated separately below. The constants of the generations differ only by finitely many factors, and $\hat c$ does not depend on $h$.
+
+\textbf{The disks are small.} Let the flat vertex $v$ have parameters $(\ell,t,\theta)$. If $a\le1$, then $\Theta\le C\theta$, and the true angles between creases and the ratios of spacing to length are at least $ca$, so $\varepsilon\ge c\sigma_0a$. From $h=\theta t^3\ell^{-2}\chi^{-3}$,
+\[
+\frac{h\Theta}{\varepsilon\,t}\le\hat C\frac{h\theta\ell}{t^2}=\hat C\,\theta^2a\,\chi^{-3}.
+\]
+If $a\ge1$, then $\Theta\le C\theta a$, $\varepsilon\ge c\sigma_0/a$ and $h=\theta a\,\ell^3t^{-2}\chi^{-3}$, so $\frac{h\Theta}{\varepsilon\ell}\le\hat C\theta^2a\chi^{-3}$, which is the same. If $\Theta\le\varepsilon$ we use $h/t=\theta a^2\chi^{-3}\le C\chi^{-3}$ ($a\le1$) and $h/\ell=\theta a\cdot a^{-2}\chi^{-3}\le C\chi^{-3}$ ($a\ge1$). By \eqref{eq:chimin} and $\theta^2a\le C$, $\varrho_v$ is at most $\hat Ch^{5\eta}$ times the smaller side of the cell. For two more kinds of vertices $\varepsilon$ has an additional factor $s$, and they lose only an additional factor $s^{-1}=h^{-\eta}$:
+\begin{itemize}
+\item Vertices of row $J_E$ (the ends of the creases of the middle part). The cell is $(\ell',t',\theta')$ with $\ell'\sim s\abs E$, $t'\sim w_E/K$, $\theta'\sim\varphi_E/K$ and $a_J=t'/\ell'=\frac{w_E}{Ks\abs E}\le1$. In the middle part $\varepsilon\ge\hat c\sigma_0\frac{w_E}{K\abs E}=\hat c\sigma_0sa_J$, so $\frac{h\Theta}{\varepsilon t'}\le\hat C\frac{h\theta'}{sa_Jt'}=\hat Cs^{-1}\theta'^2a_J\chi_J^{-3}$.
+\item Apexes $v'$ of cones. The cell is the cell $(\ell,t,\theta)$ before the replacement; let $a\le1$ ($a\ge1$ is symmetric). We have $\Theta\sim\varphi_E/K$ and $\varepsilon\ge\hat c\sigma_0\frac{w_E}{K\abs E}$, and $K$ cancels in the ratio. With $\varphi_E\sim\theta\mu$, $\abs E\sim\ell\mu$ and $w_E\sim st/\mu$ (the width at the replaced end; the cells at the two ends are comparable), $\frac\Theta\varepsilon\le\hat C\frac{\varphi_E\abs E}{w_E}\le\hat C\frac{\theta\mu^3}{sa}\le\hat C\frac\theta{sa}$, so $\frac{h\Theta}{\varepsilon t}\le\hat Cs^{-1}\theta^2a\chi^{-3}$.
+\end{itemize}
+A factor $h^{4\eta}$ remains. If $v$ is not the apex of a cone and is not $P_0^J$ in face $A$ or $B$, then by Lemma~\ref{lem:facet}(ii) every facet at $v$ contains, in the $v$-scale, a triangle with vertex $v$, two sides of length at least $\hat c$ and an angle in $[\hat c,\pi-\hat c]$ between them. So the distances from $v$ to other vertices and to creases that do not contain $v$ are at least $\hat cm_v$. The angle of face $A$ at $v=P_0^J$ is $\pi$, and $v$ lies in the interior of the combined side. Its distance from sides that are not adjacent to the combined side is bounded below by Lemma~\ref{lem:facet}(iii), and its distance from the adjacent side at $P_0^{J-1}$ by the angle there and $\abs{P_0^{J-1}P_0^J}$; both are at least $\hat cm_v$. Face $B$ is the same. If $v$ is the apex of a cone, the facets in the conical bundle are triangles with vertex $v$, two sides of length at least $c\abs E$ and a small angle, and the distance of the base from $v$ is at least $\hat c\abs E$. The angles and side lengths at $v$, in the $v$-scale, of the facets outside the bundle differ by $O(s)$ from those before the replacement, and the previous argument applies. So here, too, the distances are at least $\hat cm_v$, where $m_v$ is the smaller side of the cell before the replacement. Hence the disks $B(v,3\varrho_v)$ are mutually disjoint and meet only the creases at $v$, and $L_e\ge20M_eh$ also holds.
+
+Let $u_L$ be the map given by \eqref{eq:lens} in every $T_e$ and equal to $F$ elsewhere. It is defined outside the vertex disks.
+
+\subsection{Vertices}
+\textbf{Vertices $\mathsf m$ on the boundary of a strong hole.} At $\mathsf m$ there are two strong creases, which are almost collinear, and two weak creases (Lemma~\ref{lem:hole}(ii)). Take one of the strong creases $e$, extend it to a whole line and the two faces at it to half planes, and smooth with the constant width $w_0(\eo,h^{1/3},M)$. This gives a cylindrical map $V$, which is exactly isometric. In $B(\mathsf m,4Mh)$ the gradients of $F$ on the four sectors differ by $O(1/k_*)$ from the gradients of the sharp crease of $V$ on the same side. The directions of the two strong creases differ by $O(1/k_*)$. The narrow wedge between them has width at most $CMh/k_*$, which is much smaller than $w_0$, and lies in the $T$ region. There the smoothed cross-sections are compared, and their parameters differ only by $C(\eo,M)/k_*$: on $x_\circ\le4Mh$ the $T$ regions of both strong creases have the same constant width, $w_0\ge c(\eo,M)h$, and $\beta_\theta$ is Lipschitz in $\theta$. So on $Mh\le\abs{x-\mathsf m}\le4Mh$
+\begin{equation}\label{eq:closem}
+\abs{Du_L-DV}\le\frac{C(\eo,M)}{k_*},\qquad\abs{u_L-V}\le\frac{C(\eo,M)h}{k_*} .
+\end{equation}
+Let $\varpi$ be a cut-off function that is $0$ for $t\le1$ and $1$ for $t\ge2$, and let $u=V+\varpi(\abs{x-\mathsf m}/(Mh))(u_L-V)$ in $B(\mathsf m,2Mh)$. Then $\abs{Du-DV}\le C(\eo,M)/k_*$ in $B(\mathsf m,4Mh)$, and the strain there is $O(C(\eo,M)/k_*)$.
+
+\textbf{The tip $p$ of a strong hole.} Take $p$ and its image as origins and scale the size of the hole to $1$. By Lemma~\ref{lem:hole}(iv) the smooth case $G_\infty$ is in the hole the map $\mathcal W(X)=\abs Xw(X/\abs X)$, homogeneous of degree one.
+\begin{lemma}\label{lem:cap}
+There is an injective $C^{1,1}$ immersion $\Phi:\R^2\to\R^3$ with $\abs{\Phi(X)}=\abs X$, and $\Phi=\mathcal W$ for $\abs X\ge1$.
+\end{lemma}
+\begin{proof}
+Take spherical coordinates with polar axis $-\nu$, and let $\vartheta(\omega)$ and $\phi(\omega)$ be the polar angle and the azimuth of $w(\omega)$. Lemma~\ref{lem:hole}(iv) says that $0<\vartheta<\frac\pi2$ and that $\phi'$ is nonzero and of constant sign, going around once ($\vartheta>0$ because $(w\times w')\cdot\nu\ne0$ implies that $w$ does not pass through the pole). After changing the direction of the azimuth let $\phi'>0$; then $\phi(\omega)-\omega$ is $2\pi$-periodic. For $0\le\tau\le1$ let $w_\tau(\omega)$ have polar angle $(1-\tau)\frac\pi2+\tau\vartheta(\omega)$ and azimuth $(1-\tau)\omega+\tau\phi(\omega)$. The derivative of the azimuth with respect to $\omega$ is positive, so every $w_\tau$ is an injective immersed closed curve; $w_1=w$, $w_0$ is a great circle of unit speed, and $(\tau,\omega)\mapsto w_\tau(\omega)$ is $C^{1,1}$.
+
+Let $\tau(r)$ be a smooth nondecreasing function that is $0$ for $r\le\frac14$ and $1$ for $r\ge1$, and let $\Phi(r\omega)=r\,w_{\tau(r)}(\omega)$. Since $\abs{\Phi(r\omega)}=r$, two points with the same image have the same $r$, and since $w_{\tau(r)}$ is injective they coincide. $\partial_\omega\Phi=r\partial_\omega w_\tau\ne0$ is perpendicular to $w_\tau$, and the radial component of $\partial_r\Phi$ is $1$, so $\Phi$ is an immersion. For $r\le\frac14$, $\Phi$ is a linear isometric embedding, which is smooth at the origin.
+\end{proof}
+There are only finitely many strong vertices, and their geometry converges as $h\to0$. So $\Phi$ can be fixed for the limit geometry. It depends only on constants chosen up to $\rho_*^{(i_*)}$ and not on $\eo,M,k_*,h$, and the deviation for small $h$ is included in the errors. Let $\Phi_h(x)=Mh\,\Phi((x-p)/(Mh))$ (with the image point as origin). It equals the cone $\mathcal W$ for $\abs{x-p}\ge Mh$. In $Mh\le\abs{x-p}\le\hat cr_*$ there are only the weak creases from $p$, and by Lemma~\ref{lem:hole}(iv) and \eqref{eq:strain}
+\begin{equation}\label{eq:closep}
+\abs{Du_L-D\mathcal W}\le\frac C{k_*},\qquad\abs{u_L-\mathcal W}\le\frac C{k_*}\abs{x-p} .
+\end{equation}
+In $B(p,2Mh)$ let $u=\Phi_h+\varpi(\abs{x-p}/(Mh))(u_L-\Phi_h)$.
+
+\textbf{Flat vertices $v$.} Take one facet at $v$, and let $A$ be the extension of the affine map $F$ on it. In $B(v,2\varrho_v)$ let $u=A+\varpi(\abs{x-v}/\varrho_v)(u_L-A)$. Let $\Theta_v$ be an upper bound for the true fold angles of the cell at $v$: $\Theta_v=C\max(\theta,\theta a)$ if the parameters are $(\ell,t,\theta)$; for tips of flat holes and apexes of cones use the cell before the replacement.
+\begin{lemma}\label{lem:weak}
+In $B(v,2\varrho_v)$ we have $\abs{Du-DA}\le C\Theta_v$, $\abs{Du^TDu-\Id}\le C\Theta_v^2$, $h\abs{D^2u}\le CM'^{-2/3}$, and
+\[
+h^2\int_{B(v,2\varrho_v)}\abs{D^2u}^2\le\hat Ch^2\Bigl(\Theta_v^2+\sum_{e\ni v}\frac{\Theta_e^2}{\varepsilon_e}\Bigr)+\hat C\sum_{e\ni v}\Theta_e^{7/3}h^{5/3}L_e^{1/3} .
+\]
+The constant $C$ does not depend on the number of creases at $v$.
+\end{lemma}
+\begin{proof}
+We first show that the sum of all fold angles at $v$ is at most $C\Theta_v$, with $C$ independent of the number of creases. Vertices of rows without holes have at most $7$ creases and vertices on the boundary of a hole have $4$, so this is clear for them. At the tip of a flat hole the fold angles of the fan are at most $C\Theta_v/k_0$ and there are at most $Ck_0$ of them. At the apex $v'$ of a cone there are about $K$ creases. The sum of the fold angles of each conical bundle is at most $C$ times the fold angle $\varphi$ of the crease that it replaces (in the notation of Lemma~\ref{lem:coneexist} it is at most $\psi$, where $\sin\frac\psi2=\sin\frac\varphi2/\cos\mathsf r$ and $\mathsf r$ is small; the two creases in the margin are bounded in the same way by Lemma~\ref{lem:unit}(iii)), and at most two conical bundles have their apex at $v'$. The gradient on each facet is $DA$ multiplied from the right by a product of rotations about axes in the plane of the sheet, whose total angle is at most $C\Theta_v$, and the tangential part of this product deviates by $O(\Theta_v^2)$. So
+\[
+\abs{DF-DA}\le C\Theta_v,\qquad\abs{DA^T(DF-DA)}\le C\Theta_v^2 .
+\]
+By \eqref{eq:strain}, $\abs{Du_L-DA}\le C\Theta_v$ and $\abs{u_L-A}\le C\Theta_v\varrho_v$.
+
+Next consider the tangential part of $u_L$. In $T_e$, by \eqref{eq:Du}, the main part of $\partial_xu-G$ is $f'(\beta-s\beta')$, whose first component in the cross-section is $O(\Theta_e^2)$. The first component of the difference between $\beta'$ and the planar direction is also $O(\Theta_e^2)$, and the other terms are $O(\Theta_e^2)$. So $\abs{DA^T(Du_L-DA)}\le C\Theta_v^2$. $F$ is continuous in the whole disk, and integrating from $v$ we obtain $\abs{DA^T(F-A)}\le C\Theta_v^2\varrho_v$. On $\varrho_v\le\abs{x-v}\le2\varrho_v$, $u_L$ equals $F$ outside the $T_e$, and inside $T_e$ we integrate transversally from the boundary of $T_e$ (over a length at most $\varrho_v$). This gives $\abs{DA^T(u_L-A)}\le C\Theta_v^2\varrho_v$. Hence $Du=DA+\varpi(Du_L-DA)+\nabla\varpi\otimes(u_L-A)$ satisfies $\abs{DA^T(Du-DA)}\le C\Theta_v^2$ and $\abs{Du-DA}\le C\Theta_v$, and the strain is $O(\Theta_v^2)$.
+
+Second derivatives. For $\abs{x-v}\le\varrho_v$ we have $u=A$. For $\varrho_v\le\abs{x-v}\le2\varrho_v$, in $T_e$ we have $\abs{D^2u_L}\le C\Theta_e/f_e$ and $f_e\ge c\min(\varepsilon_e\varrho_v,(h/\Theta_e)^{1/3}\varrho_v^{2/3})$, while $\varrho_v\ge M_eh$, so
+\[
+h\abs{D^2u_L}\le C\Bigl(\frac{\Theta_e}{\varepsilon_eM_e}+\Theta_e^{4/3}M_e^{-2/3}\Bigr)\le CM'^{-2/3} .
+\]
+The cut-off function contributes at most $Ch\Theta_v/\varrho_v\le C/M'$, because $\varrho_v\ge M'h$. For the integral, the area of $T_e$ in the annulus is at most $Cf_e\varrho_v$, so its contribution is at most $Ch^2\Theta_e^2\varrho_v/f_e\le Ch^2\Theta_e^2\bigl(\varepsilon_e^{-1}+(\Theta_e/h)^{1/3}\varrho_v^{1/3}\bigr)$ with $\varrho_v\le L_e$, and the contribution of the cut-off function is $Ch^2\Theta_v^2$.
+\end{proof}
+
+Everywhere else let $u=u_L$. Then $u$ belongs to $W^{2,\infty}$ on a neighbourhood of $\overline\Omega$.
+
+\subsection{Bounds for the derivatives}
+Let $\bar\mu=\sup h\abs{D^2u}$. By \eqref{eq:curv}, $h\abs{D^2u}\le C(\frac1{\eo M}+M^{-2/3})$ in the $T$ regions of the strong creases and of the creases from $p$, and the same holds for the cylinder $V$. In the transition regions of these two kinds of vertices, the cut-off functions contribute at most $\frac CM$ and $\Phi$ at most $\frac{C_\Phi}M$, plus $C(\eo,M)/k_*$. For weak creases and flat vertices the bound is $CM'^{-2/3}$ by \eqref{eq:Me} and Lemma~\ref{lem:weak}. So
+\begin{equation}\label{eq:mu}
+\bar\mu\le\mu(M)+\frac{C(\eo,M)}{k_*}+\frac{C}{M'^{2/3}},\qquad\mu(M)\to0\ (M\to\infty,\ \eo,\Phi\text{ fixed}).
+\end{equation}
+If the constants are chosen in the order \eqref{eq:order}, $\bar\mu$ can be made arbitrarily small. For the strain we have, outside the disks $B(p,2Mh)$,
+\begin{equation}\label{eq:smallstrain}
+\abs{Du^TDu-\Id}\le C\eo^2+\frac{C(\eo,M)}{k_*}+C\sigma_0^2+\max_i\frac{C_{\rm abs}}{(k_0^{(i)})^2} ,
+\end{equation}
+where the last term comes from the disks at flat vertices. In $B(p,2Mh)$ the strain is bounded, and the smallest singular value of $Du$ is at least some $\sigma_\Phi>0$ that depends only on $\Phi$ (for large $k_*$). So $u$ is an immersion everywhere, and the unit normal $N$ is Lipschitz with $\abs{DN}\le C_\Phi\abs{D^2u}$; outside the disks $B(p,2Mh)$, $C_\Phi$ can be replaced by $C$.
+
+\section{Energy}\label{sec:energy}
+\subsection{The two-dimensional energy}
+By Lemma~\ref{lem:lens} the energy of each crease is at most $\hat C\bigl(\Theta^{7/3}h^{5/3}L^{1/3}+\frac{\Theta^2}\varepsilon h^2\log\frac1h\bigr)$. By Lemma~\ref{lem:count}(b), each step multiplies the sum $\sum q$ over all vertices by at most $C(J+1)$. So for all vertices that occur in any of the steps
+\begin{equation}\label{eq:sumq}
+\sum q_v\le C\Bigl(\log\frac1h\Bigr)^{n},\qquad q_v\le C .
+\end{equation}
+\textbf{First term, creases at vertices that are not replaced.} By \eqref{eq:e} it is at most $\hat Ch^2\sum q_v\chi_v$. There are three classes:
+\begin{itemize}
+\item vertices of rows that are not replaced because their nominal value is $\chi<h^{-3\eta}$ (except strong vertices); they contribute $\le \hat Ch^{2-3\eta}\sum q_v$;
+\item clusters that are not replaced at all because the nominal value of the hole is $s^{1/3}\chi_v<h^{-3\eta}$ (including the clusters of strong vertices); by Lemma~\ref{lem:count}(c) they contribute $\le \hat CJ\,q_v\,(s^{1/3}\chi_v)h^2\le \hat CJq_vh^{2-3\eta}$;
+\item all vertices produced in step $n$ (whatever their $\chi$); applying Lemma~\ref{lem:count}(c) $n$ times, starting from $q\chi\sim h^{-1/3}$, they contribute $\le(CJs^{1/3})^nh^{-1/3}h^2\le \hat C(\log\frac1h)^nh^2$, because $s^{n/3}\le h^{1/3}$.
+\end{itemize}
+\textbf{First term, the middle parts of the bundles.} There are $K$ creases, and by \eqref{eq:K}
+\[
+K\Bigl(\frac{\varphi_E}K\Bigr)^{7/3}\abs E^{1/3}h^{5/3}=K^{-4/3}\varphi_E^{7/3}\abs E^{1/3}h^{5/3}\sim\frac{\varphi_E^2\abs E}{w_E}h^{2-\eta},\qquad\frac{\varphi_E^2\abs E}{w_E}\sim\frac{\theta^2\mu^4}{sa}\le \frac{Cq_v}s
+\]
+($a\ge1$ is symmetric). So the sum is $\le \hat Ch^{2-2\eta}\sum q_v$. Conical bundles with apex $v'$ are treated in the same way.
+
+\textbf{Second term.} For cells with $a\le1$ we have $\Theta^2/\varepsilon\le\hat C\theta^2/a$, and for $a\ge1$ it is $\le\hat C\theta^2a^2\cdot a$; both are at most $\hat Cq_v$. For the middle parts of bundles, if $\varepsilon$ is limited by the spacing, the sum is $K(\varphi_E/K)^2\cdot\hat CK\abs E/w_E\le\hat Cq_v/s$. If it is limited by the angles, the sum is $\hat C\varphi_E^2(a_J+a_J^{-1})/K$, where $\varphi_E^2a_J/K\le\hat C\varphi_E^2a_0\le\hat C\theta^2a\le\hat Cq_v$ and $\varphi_E^2/(Ka_J)=s\varphi_E^2\abs E/w_E\le\hat Cq_v$. The total is $\le\hat Ch^{2-\eta}\log\frac1h\sum q_v$. The strong creases and the creases at the tips give $\hat Ch^2\log\frac1h$.
+
+\textbf{Disks.} At flat vertices the bending energy is, by Lemma~\ref{lem:weak}, $\hat Ch^2\Theta_v^2\leq \hat Ch^2q_v$ plus the parts already counted ($\Theta_v^2\le C\theta^2\max(1,a^2)\le Cq_v$). The stretching energy is $\le C\Theta_v^4\varrho_v^2\le\hat Ch^2(\Theta_v^4+\Theta_v^2(\Theta_v^2/\varepsilon)^2)\le\hat Ch^2q_v$ (because $\Theta_v^2\le Cq_v\le C$), with an additional factor $s^{-2}$ at apexes of cones and in row $J_E$. Each strong vertex contributes $\hat Ch^2$, and there are finitely many. The total is $\le\hat Ch^{2-2\eta}\sum q_v$.
+
+Everywhere else $u=F$ and the energy is zero. So
+\[
+I_h(u)\le\hat C\Bigl(\log\frac1h\Bigr)^{n+2}h^{2-3\eta}\le Ch^{2-\varepsilon}.
+\]
+Since $\abs{u-O}\le \hat Cs\to0$, $u(\Omega)\subset B_{3r/4}$ for small $h$.
+
+\subsection{The three-dimensional energy}
+Let $\psi=u+zN$ with $0<z<h$, so $\nabla\psi=(Du\mid N)+z(DN\mid0)$. The polar decomposition of $(Du\mid N)$ is $Q\operatorname{diag}(\sqrt{Du^TDu},1)$ with $Q\in SO(3)$, so
+\begin{equation}\label{eq:3d}
+\dist(\nabla\psi,SO(3))\le\abs{Du^TDu-\Id}+h\abs{DN}.
+\end{equation}
+Outside the disks $B(p,2Mh)$, by \eqref{eq:mu} and \eqref{eq:smallstrain}, with the constants chosen in the order \eqref{eq:order}, the right-hand side can be made arbitrarily small. Then $\nabla\psi$ lies in the neighbourhood of (W1) and $\det\nabla\psi>0$. So $W(\nabla\psi)\le C(\abs{Du^TDu-\Id}^2+h^2\abs{D^2u}^2)$, and the average over $z$ is at most $CI_h(u)$.
+
+In $B(p,2Mh)$, $(Du\mid N)$ lies in a compact subset of $GL^+(3)$ (which depends only on $\Phi$), and $z\abs{DN}\le C_\Phi\bar\mu$. If $M,k_*,M'$ are chosen large one after the other, $\nabla\psi$ still lies in a fixed compact subset of $GL^+(3)$. By (W2) $W(\nabla\psi)\le C$, and the total contribution of these disks is at most $\hat C(Mh)^2\le\hat Ch^2$. So $E_h(\psi)\le\hat Ch^{2-\varepsilon}$, and $\psi(\Omega\times(0,h))\subset B_r$ for small $h$.
+
+\section{Injectivity of the thick sheet}\label{sec:inj}
+Let $x,x'\in\overline\Omega$, $z,z'\in[0,h]$ and $\psi(x,z)=\psi(x',z')$. We have to show $(x,z)=(x',z')$. With $z=z'=0$ this also shows that $u$ is injective.
+
+Let $d(x)=\abs{u(x)-F(x)}$ and assume without loss of generality $d(x)\ge d(x')$. We have $\abs{u(x)-u(x')}\le2h$, so by Lemma~\ref{lem:bilip}
+\begin{equation}\label{eq:R}
+\abs{x-x'}\le C_0(h+d(x)),\qquad C_0=2/c_0 .
+\end{equation}
+$C_0$ depends only on constants chosen up to $\rho_*^{(i_*)}$. For small $h$ the right-hand side tends to zero, so the segment $[x,x']$ lies in the domain of $u$. In each of the following cases we find a convex set $B$ that contains $x,x'$ and such that $\psi$ is injective on $B\times[0,h]$. We use the following fact. If on the convex set $B\times[0,h]$ the gradient $\nabla\psi$ differs almost everywhere from a constant matrix $Q$ by at most a number strictly less than the smallest singular value of $Q$, or if in some orthonormal frame its symmetric part is $\ge c\,\mathrm{Id}$ almost everywhere (with a constant $c>0$), then $\psi$ is injective on this set (integrate along the segment between two points; the increment of $\psi$ is not zero). Moreover $\nabla\psi=(Du\mid N)+O(C_\Phi\bar\mu)$.
+
+\textbf{Case 1: $d(x)\le h$.} Then $\abs{x-x'}\le2C_0h$. On $B=B(x,2C_0h)$, $Du$ and $N$ vary by at most $CC_0C_\Phi\bar\mu$, while the smallest singular value of $(Du\mid N)$ is at least $\min(\sigma_\Phi,\frac12)$. Since $\bar\mu$ is small enough ($M,k_*,M'$ are chosen large one after the other), $\psi$ is injective.
+
+From now on let $d(x)>h$. Then $\abs{x-x'}\le R:=2C_0d(x)$, and $x$ lies in some $T$ region or in the disk of some vertex (elsewhere $d=0$).
+
+\textbf{Case 2: $x\in T_e$, $e$ is a strong crease, and $x$ is outside the vertex disks.} We have $d(x)\le Cf(x)\le C\eo x_\circ$, where $C$ and $C_0$ do not depend on $\eo$. So for small $\eo$ we have $R\le a_0x_\circ$, where $a_0$ is chosen such that $B(x,a_0x_\circ)$ meets no crease except $e$ and no other $T$ region (by the lower bounds for the angles in Lemma~\ref{lem:hole}(ii); the distance from non-adjacent creases is at least $\hat cr_*$, while $R\le \hat Ch^{1/3}r_*^{2/3}\ll r_*$). Take the frame $(G,\hat\nu,\hat b)$, where $G$ is the direction of the image of $e$, $\hat\nu$ is the direction of the first component of $V$ in the plane of the cross-section, and $\hat b$ completes a right-handed frame. In the coordinates $(x,y)$ of the sheet and $z$, by \eqref{eq:Du} with $f'=O(\eo)$ and $ff''=O(\eo^2)$,
+\begin{equation}\label{eq:rot}
+\nabla\psi=\begin{pmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{pmatrix}+O\Bigl(\eo+C\bar\mu+\frac{C(\eo,M)}{k_*}\Bigr),\qquad\abs\alpha\le\bar\alpha<\frac\pi2 .
+\end{equation}
+Outside the $T$ region $\alpha=\pm\theta$ and the formula also holds. If $B(x,R)$ reaches into the disk of a vertex on the boundary of the hole, then by \eqref{eq:closem} $Du$ has only an additional error $C(\eo,M)/k_*$, and the formula still holds. The symmetric part is at least $\cos\bar\alpha-(\text{error})>0$, so $\psi$ is injective. (If the orientation of the plane of the cross-section is such that $N$ is opposite to $\hat b$, change the sign of the two sides of the crease and of the second component of $V$.)
+
+\textbf{Case 3: $x\in B(\mathsf m,2Mh)$, where $\mathsf m$ is a vertex on the boundary of a strong hole.} Then $d(x)\le\abs{u-V}+\abs{V-F}\le C\eo Mh+C(\eo,M)h/k_*$, because $w_0\le5\eo Mh$ and the sharp crease of $V$ differs from $F$ by $O(Mh/k_*)$. Taking first $\eo$ small and then $k_*$ large we get $R\le Mh$. So $x,x'\in B(\mathsf m,3Mh)$, where $\abs{Du-DV}\le C(\eo,M)/k_*$. So \eqref{eq:rot} holds and $\psi$ is injective.
+
+\textbf{Case 4: $x\in T_e$, $e$ is a weak crease, and $x$ is outside the vertex disks.} Then $d(x)\le C\Theta_ef_e(x)$ and $R\le CC_0\Theta_ef_e$. By $f_e\le10\varepsilon_ex_\circ$ and the definition of $\varepsilon_e$, $f_e(x)$ is at most $C\sigma_0$ times the distance of $x$ from the creases that do not contain the nearer end of $e$, and at most $10\varepsilon_ex_\circ$. For weak creases with one end on the boundary of a strong hole, replace $\sigma_0$ by $\eo$ near the strong end; in the middle $f_e\le\hat Ch^{1/3}r_*^{2/3}$, which for small $h$ is at most an arbitrarily small multiple of the distance $\hat cr_*$ between creases, and the conclusion is the same. Since $\sigma_0$ (and $\eo$ at an end at a strong vertex or $p$) is chosen after $C_0$, $B(x,20R)$ does not meet strong creases or their $T$ regions, nor the disks $B(\cdot,\frac32Mh)$ of strong vertices; and $R$ is at most a small multiple $\epsilon_4$ of the distance of $x$ from the nearest strong vertex, where $\epsilon_4$ can be made arbitrarily small.
+
+\emph{The normals of $F$ in $B(x,16R)$ are close to a constant vector $\nu$.} We use the type of Section~\ref{sec:bilip}.
+\begin{itemize}
+\item $x$ is of type $j$, $j\le i_*$, so $r_j\ge r_*$. First consider the weak creases that do not satisfy \eqref{eq:Me}, that is, those from the tip $p$ of a strong hole and those with one end on the boundary of a strong hole. Their width is $f_e\le\hat Ch^{1/3}r_*^{2/3}$, where $\hat C$ may depend on $k_*,\eo,\sigma_0$. Since $h$ is chosen last, we get directly $16R\le\delta r_*\le\delta r_j$, and the conclusion follows from Lemma~\ref{lem:normal}. From now on $e$ satisfies \eqref{eq:Me}, and the constants $\hat C$ come only from the geometry of the folded surface and do not depend on $\sigma_0$. The crease $e$ is a weak crease of generation $j$ or later: near points of type $0$ there are no creases; if $j\ge1$, the corresponding point of $x$ in $\Sigma_{j-1}$ has distance at most $\delta_*r_{j-1}$ from $\mathcal S_{j-1}$, and all creases within $4\delta_*r_{j-1}$ of it have been replaced in step $j$. Nor can $e$ be an old crease outside this region. Otherwise $x\in T_e$ lies in a facet $g$ of $F$ with side $e$, and $g$ is what is left of a facet of $\Sigma_{j-1}$, so $\hat x=x$, and the shortest segment from $x$ to $e$ lies completely in this facet of $\Sigma_{j-1}$. So the distance in the sheet is the length of this segment in $\Sigma_{j-1}$, and $\operatorname{dist}(x,e)\ge3\delta_*r_{j-1}$ (Lemma~\ref{lem:reg} is not used here; it only gives an estimate in the opposite direction). On the other hand, $x$ has distance at most $\delta_*r_{j-1}$ from $\mathcal S_{j-1}$. Take a path in $\Sigma_{j-1}$ from $x$ to $\mathcal S_{j-1}$ of length at most $\delta_*r_{j-1}$. The strong vertices and strong creases of $\mathcal S_{j-1}$ have all been replaced by holes and bundles in step $j$ and are not in $g$, so the path has to leave $g$. The point where it first reaches the boundary of $g$ lies on some side $e'$ of $g$ with $\operatorname{dist}(x,e')\le\delta_*r_{j-1}<\operatorname{dist}(x,e)$, so we can take $e'\ne e$ (if this point is a vertex, it is not on $e$, and we take any side through it). By the definition of $\varepsilon_e$ (with the distance if $e'$ is not adjacent to $e$, and with the angle if it is), $f_e\le\hat C\sigma_0(\operatorname{dist}(x,e)+\delta_*r_{j-1})$, which for small $\sigma_0$ contradicts $\operatorname{dist}(x,e)\le f_e$. So at least one of the facets at $e$ belongs to a bundle or a hole of width at most $\hat Cr_j$. By \eqref{eq:Me} (with the distance if there are non-adjacent sides, and with the angle for triangles; the angle times $L_e$ is at most $\hat C$ times the width), $f_e\le10\varepsilon_eL_e\le\hat C\sigma_0r_j$. Since $\sigma_0$ is chosen after the fixed parameters of all generations and $\delta$, we get $16R\le\delta r_j$, and by Lemma~\ref{lem:normal} ($m=n$) the normals differ from $\nu$ by at most $\alpha_0$.
+\item $x$ has no type, that is, its distance from $\mathcal S_{i_*}$ is at most $\delta_*r_*$. The strong vertices and strong creases here have not been replaced, and $B(x,16R)$ lies on one side of them. Outside $\Gamma$ we have, as above, $R\le\hat C\sigma_0r_*$ ($R\le\hat Ch^{1/3}r_*^{2/3}$ for weak creases that do not satisfy \eqref{eq:Me}), while the bundles bend on a scale of at least $\hat cr_*$, so the normals vary by at most $\hat C\sigma_0+C/k_*$. Inside $\Gamma$ the folded surface is close to the cone $\mathcal W$, whose normal varies on the scale $\abs{x-p}/C$, and $R\le\epsilon_4\abs{x-p}$, so the normals vary by at most $C\epsilon_4+C/k_*$. Later replacements of flat vertices add $C_{\rm abs}/k_*$.
+\end{itemize}
+The normal $N$ of $u$ in $B(x,16R)$ also differs from $\nu$ by an arbitrarily small amount: in the $T$ regions it lies between the normals of the two faces, with error $C\Theta_e$; in the disks of flat vertices we use Lemma~\ref{lem:weak}; in the outer layer $\frac32Mh\le\abs{\cdot}\le2Mh$ of the disks of strong vertices we use \eqref{eq:closem} and \eqref{eq:closep} (away from the strong creases $V$ equals its sharp folded surface, and $\Phi_h=\mathcal W$).
+
+\emph{Conclusion.} Let $g=P\circ u$, where $P$ is the projection onto $\nu^\perp$. $u$ is a $C^1$ immersion with small strain, so $Dg$ is invertible in $B(x,16R)$, its smallest singular value is greater than $\frac12$, and $\norm{Dg}\le\frac{11}{10}$. The proof of Lemma~\ref{lem:lift} applies without change ($L=2$) and gives a $C^1$ right inverse $k$ on the disk $D=B(g(x),2R)$ such that $k(g(\cdot))=\cdot$ for the points in $B(x,R)$. In particular $x=k(g(x))$ and $x'=k(g(x'))$. On the convex set $D\times[0,h]$ consider $\Psi(q,z)=\psi(k(q),z)=u(k(q))+zN(k(q))$. Since $P(u(k(q)))=q$, $u\circ k$ is the graph of a function on $D$ with arbitrarily small slope. $N$ is close to $\nu$, and $\abs{zD(N\circ k)}\le C\bar\mu$. So $\nabla\Psi$ differs from a rotation by an arbitrarily small amount, $\Psi$ is injective, and hence $(x,z)=(x',z')$. (Only the normals are used here; $Du$ need not be close to a constant.)
+
+\textbf{Case 5: $x\in B(p,2Mh)$, where $p$ is the tip of a strong hole.} $\abs{\Phi_h}$ and $\abs{\mathcal W}$ are both equal to $\abs{x-p}\le2Mh$. By \eqref{eq:closep} and the same estimate for $F$ and $\mathcal W$, $d(x)\le5Mh$ and $R\le10C_0Mh$. So both points lie in $B(p,C_3Mh)$ with $C_3=2+10C_0$, which does not depend on $\Phi,M$. On this disk the gradients of $u$ and $\Phi_h$ differ by $C_\Phi/k_*$ ($r_*\gg Mh$, so the disk lies in the hole). Let $\Psi(X,t)=\Phi(X)+tN_\Phi(X)$. Since $\Phi$ is an injective $C^{1,1}$ immersion, there are $M_\Phi,c_\Phi>0$ such that for $M\ge M_\Phi$, $\abs{\Psi(Y)-\Psi(Y')}\ge c_\Phi\abs{Y-Y'}$ on $\overline{B(0,C_3)}\times[0,1/M]$. (Argue by contradiction: $t\to0$; if the limits of the two points are different, this contradicts the injectivity of $\Phi$; if they are equal, $\nabla\Psi$ is close to the invertible matrix $(D\Phi\mid N_\Phi)$ near the limit point, again a contradiction.) After scaling, $\psi_\Phi(x,z)=\Phi_h(x)+zN_{\Phi_h}(x)=Mh\,\Psi(\frac{x-p}{Mh},\frac z{Mh})$ has the same lower bound. Moreover
+\[
+\abs{\nabla\psi-\nabla\psi_\Phi}\le\frac{C_\Phi}{k_*}+C_\Phi\Bigl(\bar\mu+\frac1M\Bigr),
+\]
+where the last term comes from $z(DN-DN_{\Phi_h})$. Since $c_\Phi$ does not depend on $M$ ($M\ge M_\Phi$), the right-hand side is less than $c_\Phi/2$ if $M,k_*,M'$ are chosen large one after the other, and $\psi$ is injective.
+
+\textbf{Case 6: $x\in B(v,2\varrho_v)$, where $v$ is a flat vertex.} Then $d(x)\le\abs{u-A}+\abs{A-F}\le C\Theta_v\varrho_v$, so $x,x'\in B(v,C(1+C_0)\varrho_v)$. For small $h$ this ball contains only the creases at $v$ (Section~\ref{sec:disjoint}: $\varrho_v$ is $\hat Ch^{4\eta}$ times the spacing; at the apex of a cone all creases in the ball contain $v$), and $\abs{Du-DA}\le C\Theta_v\le C_{\rm abs}/k_0$. So $\nabla\psi$ differs from a rotation by this amount plus $C\bar\mu$, and $\psi$ is injective.
+
+These six cases cover all possibilities.
+
+\textbf{The order of the constants.} In the order \eqref{eq:order}: $\kappa^{(i)},\rho_*^{(i)}$ are determined by Lemmas~\ref{lem:hole}, \ref{lem:fan} and $\Lambda_{i-1}$, and they determine $L_i$ ($c_0$ uses only $i\le i_*$). $\eo$: cases 2, 3, 4 and (W1). $\Phi$. $M$: cases 1, 2, 5 and (W1). $k_0^{(i)}$: it absorbs all $C(\eo,M)/k_0$, $C_\Phi/k_0$ and $C_{\rm abs}/k_0$; Lemmas~\ref{lem:hole}, \ref{lem:fan}, \ref{lem:bilip}. $\Xi^{(i)}$: Lemma~\ref{lem:hole}. $\sigma_0$: case 4 and Section~\ref{sec:disjoint}. $M'$: \eqref{eq:mu}. Finally $h_0$ (such that $s=h^\eta$ is smaller than all constants that require it to be small). $i_*$ depends only on $\eta,O$ and the constants in the nominal values. It does not matter that we do not know which step is $i_*$, because $(\varepsilon_1^{(i)},\Phi^{(i)},M^{(i)})$ is chosen in advance for every step. Every constant depends only on those before it, and there is no circularity. This proves Theorem~\ref{thm:main}.\qed
+
+\section{Programs and numerical checks}\label{sec:num}
+\textbf{Part of the proof:} \texttt{certify\_mu1.py} verifies Lemma~\ref{lem:unit} with the ball arithmetic of \texttt{python-flint}; all checks pass. The inequalities in the lemma are verified by assertions in the program. The approximate decimal values (the eight intersection points in (v) and the forces in (vi)) are printed by the program, and the proof uses only inequalities for them: spacings, upper and lower bounds, and positivity. We also provide \texttt{check\_mu1\_float.py}, which uses only \texttt{numpy}, was written separately, and recomputes the same quantities in ordinary floating-point arithmetic. It is not a proof and is meant for readers without \texttt{python-flint}.
+
+\textbf{Not part of the proof.} The following are floating-point computations in high precision that test the conclusions of the steps for particular parameters.
+\begin{itemize}
+\item \textbf{Assembly of a three-level folded surface} (\texttt{three\_level/assemble3.py}, 260 digits). Starting from a Miura vertex ($65^\circ/35^\circ$ and $80^\circ/15^\circ$), at each level every crease is replaced by $4$ parallel creases, a hole is cut at every interior vertex, and the new forces are computed with the formulas of Lemma~\ref{lem:fan}. At the third level ($6997$ vertices, $16128$ creases, $9392$ faces) we checked: all \emph{bundles} exist; all \emph{conical bundles} that are needed if the two end vertices choose their forces independently exist ($\varsigma/\varphi^2\le4.4\times10^{-5}$); the error of the \emph{isometry} is less than $10^{-197}$; the new forces are all positive; and there is \emph{no self-intersection}: the star of every interior vertex is a graph, and none of the other $44.1$ million pairs of faces intersect. As a control, one tip was moved on purpose, and the program reported an intersection.
+\item \textbf{Doubling bundles with angle defects} (\texttt{row\_curvature.py}, 70 digits). For $\varphi$ from $0.8^\circ$ to $154^\circ$ and $J$ up to $14$ the equations have solutions and \eqref{eq:shift} holds (relative error less than $10^{-16}$). The change of the scaled variables divided by $s$ does not grow with the row and is about $300$ to $690$. This constant is large, so $s$ has to be very small. The case of a conical end profile with fixed forces to the left of row $1$ was checked by a separate AI session with a program of its own.
+\item \textbf{Existence of the cones} (\texttt{cone\_exists.py}). For $a$ from $10^{-6}$ to $10^6$ every cone in Lemma~\ref{lem:cone} exists. The maximum of $\varsigma/(\sigma\varphi^2)$ is about $1.6\times10^3$ and occurs on $P_0P_1$.
+\item \textbf{Very flat and very long vertices} (\texttt{aniso\_hole.py}, \texttt{aniso\_kappa.py}, 150 digits). We started from vertices of Miura type and from $P_0,P_1,B_1,B_2$ of the unit, with $a=10^{-6}$ to $10^6$, each crease replaced by $4$ or $16$ creases, and $\rho_*=10^{-4}$. The tip and \emph{all} boundary vertices of the holes are good vertices, and the scaled slack is almost independent of $a$. The forces of Lemma~\ref{lem:fan} are all positive for $\kappa=10^{-2},\rho_*=10^{-7}$. For $\kappa=0.1$ some vertices fail, and in the wrong order ($\kappa=10^{-4},\rho_*=10^{-3}$) negative forces appear on $\Gamma$, both in agreement with the lemma. If $\rho_*$ is increased, $P_1$ fails first; for $a=10^{-3}$ it already fails at $\rho_*=10^{-3}$.
+\item \textbf{Condition (N)} (\texttt{shear\_check.py}, \texttt{oblique.py}, 150 digits). Without (N), Lemma~\ref{lem:hole} is indeed false. Take the scaled rays $(1,0,1)$, $(a,1,b)$, $(-1,0,0.1)$, $(1,-1,b)$ with $b\approx0.225$. The axial variation of $\Gamma$ in the bundle of the second crease, divided by $\rho_*\abs E$, is about $77$, $8\times10^3$, $8\times10^5$, $8\times10^7$ for $a=10^{-2},10^{-4},10^{-6},10^{-8}$ (this example was found by GPT-6.3 Astra Light in a review; here it was recomputed with a different program). Starting from a Miura vertex and from $P_0,P_1,B_1,B_2$ we cut three generations of holes, taking the best of six vectors $\nu$ in each generation and choosing the next vertex at random, $15$ branches in total. In the same branch, the minimum of $\abs\alpha$ (or $\abs\beta$) and the above axial variation are the same for $a$ (or $a^{-1}$) $=10^{-7}$ and $10^{-11}$ to the printed digits, so they do not deteriorate with $a$. The bundles here consist of parallel creases without doubling rows.
+\item \textbf{Samples of repeated holes} (\texttt{nested\_holes.py}, 150 digits). About one hundred random branches with two to three generations, starting from Miura vertices and vertices of the unit; $\nu$ and positive equilibrium forces were found in every generation. $\rho_*$ has to decrease sharply from generation to generation, in agreement with \eqref{eq:order}.
+\end{itemize}
+Not checked numerically: a whole sheet with doubling rows and conical bundles (these were only checked one crease at a time), and the smoothed surface.
+
+\section{Formal verification of the two-dimensional upper bound}\label{sec:lean}
+The upper bound for the two-dimensional energy, without the injectivity constraint, has been formalized in Lean 4 with Mathlib by a different proof. The theorem \texttt{Crumple.crumpling\_two\_minus} says:
+\begin{quote}
+Let $\Omega\subset\R^2$ be bounded, $r>0$ and $\varepsilon>0$. Then there are $C,h_0>0$ such that for all $0<h<h_0$ there is a $C^\infty$ map $u:\R^2\to\R^3$ with $u(\Omega)\subset B_r$ and $I_h(u)\le Ch^{2-\varepsilon}$, where $I_h$ is the integral over $\Omega$.
+\end{quote}
+It has no further hypotheses and depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Since the definition of $m(r,h)$ contains no injectivity constraint, this statement contains the upper bound $m(r,h)\le Ch^{2-\varepsilon}$. It does not contain the injectivity in Theorem~\ref{thm:main}(a), part (b), explicit constants, or any lower bound. The formal proof also uses repeated replacement of creases, but with another iteration, with self-intersections allowed, and with other building blocks. So it does not verify the lemmas of this paper. The supplement describes it in ordinary mathematical language, with a table of the corresponding Lean names.
+
+\section{Relation to earlier work}
+\begin{itemize}
+\item \textbf{Conti and Maggi} \cite{ContiMaggi}. The upper bound $h^{5/3}$ is their Theorem 1.4 (two-dimensional energy) and a consequence of their Theorem 1.2 (three-dimensional energy). Smoothing on the width $h^{1/3}x^{2/3}$ comes from their Lemma 2.1 and from the theory of ridges of Lobkovsky et al.\ \cite{LobkovskyScience}, Lobkovsky and Witten \cite{LobkovskyWitten} and Venkataramani \cite{Venkataramani}. The passage from two to three dimensions with $u+zN$ is standard.
+\item \textbf{Lower bounds.} Conti and Dondl \cite{ContiDondl} proved $c(r)h^2\log(1/h)$. They mention that F. Maggi obtained the same bound independently. Two partial results on the conjectured lower bound $h^{5/3}$ are listed in the Physics Commons collection: one for rotationally equivariant maps (\url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5942}), and one under an additional bound on the concentration of the smoothed second derivatives at the scale $h^{2/3}$ (Y.~Ma, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12622}). Both use additional assumptions, so they do not contradict Theorem~\ref{thm:main}.
+\item \textbf{Origami geometry.} The following ideas are known: replacing a crease by parallel creases (Hull and Tachi \cite{HullTachi}, Lang and Bateman \cite{LangBateman}), determining the widths of pleats by positive equilibrium forces (the spider webs and flat twist tessellations of Lang and Bateman; see also the account in \cite{Neyrinck}), and lifting a point to a position with equal distances (Burago and Zalgaller \cite{BuragoZalgaller}, Demaine and Ku \cite{DemaineKu}). Piecewise isometric maps from the plane to the plane that are refined by halving towards the boundary are in Dacorogna, Marcellini and Paolini \cite{Dacorogna}. The differences here are that the folded surface lies in $\R^3$, that the number of doublings is arbitrary with uniform constants, that there is no self-intersection, and that the replacement can be repeated.
+\item \textbf{Reducing energy by branching.} Constructions whose period changes along the length are standard in other problems for thin sheets, for example the hanging drapes of Bella and Kohn \cite{BellaKohn}. The surfaces there are stretched, while the folded surfaces here are exactly isometric.
+\item \textbf{Literature search.} In searches on December 28 to 30, 2026 we found no upper bound for the crumpling energy better than $h^{5/3}$. The searches were not exhaustive. For von K\'arm\'an plates with positional constraints, Vizzari \cite{Vizzari} obtains the upper bound $h^{5/3}$ and lists its optimality as an open problem.
+\end{itemize}
+
+\section*{Human and AI contributions}
+The author chose the problem and the direction of the work, and asked for the tests described below. The mathematics was found by AI systems. Claude Opus 5.6 (Anthropic) found the construction and the proof, wrote the programs, searched the literature, wrote the Lean proof and drafted the manuscript and the supplement.
+
+The proof was reviewed many times by AI systems: by Claude in separate sessions, twice by Gemini Neon (Google), and in seven rounds by GPT-6.3 Astra Light (OpenAI, used through Codex). The first four of these seven rounds each found a real gap that the earlier reviews had missed: the missing condition (N) in Lemma~\ref{lem:hole}, a wrong bound for the fold angles in Proposition~\ref{prop:row}, the tips of old holes in the proof of Lemma~\ref{lem:bilip}, and an error in the first repair of that proof. The statements and proofs were corrected, and Section~\ref{sec:bilip} was rewritten. The last three rounds found no false statement in this paper but several incomplete arguments, which have been completed. The sixth round also found two lemmas in the supplement that did not agree with the Lean code; they have been corrected.
+
+The author compared the formal statement and its definitions with the statement in Section~\ref{sec:lean}, with the assistance of Gemini Neon and GPT-6.2 Sol Light (OpenAI). The author read the whole paper for its line of argument and, with the assistance of GPT-6.2 Sol Light, checked whether the claims agree with it. The author did not check the details of the calculations. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\appendix
+\section{Notation}
+\begin{center}
+\begin{tabular}{p{0.27\textwidth}p{0.66\textwidth}}
+$O;\ F_i,\ F_i^\sharp;\ F$ & Miura origami; folded surface after step $i$, and after solving again; the last folded surface\\
+$\eta,\ s,\ n$ & small exponent; relative size $h^\eta$ of the holes; number of steps\\
+$(\ell,t,\theta),\ a,\ W$ & scale parameters of a vertex; $a=t/\ell$; scaled height function\\
+$\mathcal G(\Lambda),\ \nu$ & uniform class of good vertices; direction of projection\\
+$D_E(v),\ M_E,\ \varsigma_E$ & shift at one end of a crease; midline; turn\\
+$\tau_E,\ \mu_E$ & scaled shift; scaled length of a crease\\
+$k_0,\ x_0,\ \Xi,\ J$ & number of creases at a hole; row spacing (in units of the bundle radius, $=\Xi\rho_*\abs E/R$); constant of the row spacing; number of doublings\\
+$d_j,\ P_0,P_1,B_i$ & angular spacing in row $j$; vertices of a row\\
+$p,\ c,\ \Gamma,\ \rho_*,\ \kappa$ & tip of a hole; its new position; boundary of the hole; ratio of the shift to the size of the hole; $f(p)$\\
+$\chi_v,\ q_v$ & ratio of the cell to the smoothing width; weight of the energy\\
+$K,\ w_E$ & number of creases in the middle part of a bundle; width of the bundle\\
+$i_*,\ r_*,\ k_*$ & step after which the strong vertices are not replaced; size of the holes there; $k_0$ of that step\\
+$\Theta_e,\varepsilon_e,M_e$ & smoothing parameters of the crease $e$: bound for the fold angle, slope of the width, length of the ends (in units of $h$)\\
+$T_e,\ \varrho_v$ & smoothing region of a crease; radius of a vertex disk\\
+$c_0,\ C_0$ & bi-Lipschitz constant; $2/c_0$
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BellaKohn} P. Bella and R. V. Kohn, Coarsening of folds in hanging drapes, \emph{Comm. Pure Appl. Math.} \textbf{70} (2017), 978--1021, doi:10.1002/cpa.21643, arXiv:1507.08034.
+\bibitem{BuragoZalgaller} Yu. D. Burago and V. A. Zalgaller, Isometric piecewise-linear immersions of two-dimensional manifolds with polyhedral metric into $\R^3$, \emph{Algebra i Analiz} \textbf{7} (1995), no. 3, 76--95; English transl.\ in \emph{St. Petersburg Math. J.} \textbf{7} (1996), 369--385.
+\bibitem{ContiDondl} S. Conti and P. Dondl, Logarithmic lower bounds for confined thin elastic sheets, preprint (2026), arXiv:2612.37296.
+\bibitem{ContiMaggi} S. Conti and F. Maggi, Confining thin elastic sheets and folding paper, \emph{Arch. Ration. Mech. Anal.} \textbf{187} (2008), 1--48, doi:10.1007/s00205-007-0076-2.
+\bibitem{Dacorogna} B. Dacorogna, P. Marcellini and E. Paolini, Lipschitz-continuous local isometric immersions: rigid maps and origami, \emph{J. Math. Pures Appl.} \textbf{90} (2008), 66--81, doi:10.1016/j.matpur.2008.02.011.
+\bibitem{DemaineKu} E. D. Demaine and J. S. Ku, Filling a hole in a crease pattern: isometric mapping from prescribed boundary folding, in \emph{Origami$^6$}, Amer. Math. Soc. (2015), arXiv:1410.6520.
+\bibitem{HullTachi} T. C. Hull and T. Tachi, Double-line rigid origami, preprint (2017), arXiv:1709.03210.
+\bibitem{LangBateman} R. J. Lang and A. Bateman, Every spider web has a simple flat twist tessellation, in \emph{Origami$^5$}, CRC Press (2011), 469--488, doi:10.1201/b10971-41.
+\bibitem{LobkovskyScience} A. Lobkovsky, S. Gentges, H. Li, D. Morse and T. A. Witten, Scaling properties of stretching ridges in a crumpled elastic sheet, \emph{Science} \textbf{270} (1995), 1482--1485, doi:10.1126/science.270.5241.1482.
+\bibitem{LobkovskyWitten} A. E. Lobkovsky and T. A. Witten, Properties of ridges in elastic membranes, \emph{Phys. Rev. E} \textbf{55} (1997), 1577--1589, doi:10.1103/PhysRevE.55.1577.
+\bibitem{Neyrinck} M. C. Neyrinck, J. Hidding, M. Konstantatou and R. van de Weygaert, The cosmic spiderweb: equivalence of cosmic, architectural and origami tessellations, \emph{R. Soc. Open Sci.} \textbf{5} (2018), 171582, doi:10.1098/rsos.171582, arXiv:1710.04509.
+\bibitem{Venkataramani} S. C. Venkataramani, Lower bounds for the energy in a crumpled elastic sheet---a minimal ridge, \emph{Nonlinearity} \textbf{17} (2004), 301--312, doi:10.1088/0951-7715/17/1/017.
+\bibitem{Vizzari} G. Vizzari, Energy scaling for von K\'arm\'an elastic plates with positional constraints, preprint (2026), arXiv:2611.27844.
+\end{thebibliography}
+\end{document}
