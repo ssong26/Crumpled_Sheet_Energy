@@ -1,0 +1,56 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90690",
+  "models": [
+    "claude-opus-5-6",
+    "gemini-helium-medium",
+    "gpt-6.3-astra"
+  ],
+  "harness": "Claude Code (cloud sessions; agent names 'Claude: ...'), Codex, Antigravity",
+  "started": "2026-12-24T22:46:55Z",
+  "ended": "2026-12-30T14:57:36Z",
+  "events": 2746,
+  "events_with_time": 2746,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Excerpts. Claude Code: three of four sessions, 2026-12-24 22:46 to 2026-12-28 20:56 (counterexample to the h^(5/3) bound and its Lean proof), 2026-12-28 19:57 to 2026-12-29 07:13 (exponents 19/11, 7/4, 9/5) and 2026-12-29 05:10 to 22:55 (exponent 2-eps and the repairs after the reviews). Not included: the Lean proof of the 2-eps bound (from 2026-12-29 22:55; its source is in lean/), the English version, the publication, and the session that reviewed the proofs.",
+    "Codex: the seven review rounds, without the turns that only exported this record. Antigravity: the two reviews of the 2-eps manuscript. Not included: a review of the 9/5 manuscript in Antigravity, two conversations in the Gemini web app, and the conversation in ChatGPT that accompanied the author's reading.",
+    "Messages between the author, the assistants and other assistant sessions, and private working notes. The author chose the problem and asked for each stage; the reviews were passed on by the author.",
+    "The models' internal reasoning.",
+    "Text of papers and web pages by other authors and the results of literature searches; the calls are kept and these outputs are marked. Outputs longer than 4000 characters are cut in the middle; the place and the number of characters are marked. Thirteen events that show the answer key of a blind test. Folder names and lines about other work are marked [removed: ...].",
+    "Note on 'removed': the items counted as e-mail are matrix products in Python code (such as Q.T@sp.diags) that the script takes for addresses."
+  ],
+  "removed": {
+    "email": 16,
+    "home directory": 28
+  },
+  "sources": [
+    {
+      "file": "1_counterexample.jsonl",
+      "sha256": "4d7c4cd9a07cbfb6e2497506b64b2209d3e5e32fe77f9c25da6df8f87649dd8f",
+      "records": 612
+    },
+    {
+      "file": "2_exponents.jsonl",
+      "sha256": "075c9d22ff0fbb7cf2e45c7f749ac640312fb50031dcf7719296729511bc8664",
+      "records": 679
+    },
+    {
+      "file": "3_two_minus_eps.jsonl",
+      "sha256": "eae5c3623afee7eea9ec89cfac7606b518432436f89b49c32e6bd2e206452565",
+      "records": 450
+    },
+    {
+      "file": "4_codex_review.jsonl",
+      "sha256": "4101a03741ba13b8baff44c3297d200ed5986d6ec6f2d06b0b5d28a83ad13b4e",
+      "records": 950
+    },
+    {
+      "file": "5_gemini_review.jsonl",
+      "sha256": "b97cdb7db794023fb38a7d64b559b59e5ed96043e303a8dcc2aecea1c7f35f49",
+      "records": 44
+    }
+  ]
+}

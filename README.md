@@ -65,7 +65,7 @@ Programs (Python 3, `pip install -r requirements.txt`), run in `programs/`:
 
 The author chose the problem and the direction of the work. The mathematics was found by AI systems. Claude Opus 5.6 found the construction and the
 proof, wrote the programs and the Lean proof, and drafted the paper and the supplement. The proof was reviewed by Claude in separate sessions, by
-Gemini Neon and, in seven rounds, by GPT-6.3 Astra Light (through Codex); four of these rounds found real gaps, which were repaired. The author
+Gemini Helium (Medium) and, in seven rounds, by GPT-6.3 Astra Light (through Codex); four of these rounds found real gaps, which were repaired. The author
 compared the formal statement and its definitions with the statement in the paper. The author read the whole paper for its line of argument and, with the assistance of GPT-6.2 Sol Light, checked whether the claims agree with it. The author did
 not check the details of the calculations.
 The paper has a full statement. It has not been peer reviewed.

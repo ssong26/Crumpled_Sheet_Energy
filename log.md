@@ -1,6 +1,6 @@
 # Work log
 
-Times are UTC. The log was put together on 30 December 2026 from working notes, review reports and file dates. Unless stated otherwise the work was done by Claude Opus 5.6. "Author" is Siyuan Song. The full session records are kept privately.
+Times are UTC. The log was put together on 30 December 2026 from working notes, review reports and file dates. Unless stated otherwise the work was done by Claude Opus 5.6. "Author" is Siyuan Song. Excerpts of the session records are in `trace/`; the full records are kept privately.
 
 I_h is the two-dimensional energy of the paper, m(r,h) its infimum over maps into a ball of radius r. The conjecture is m(r,h) ≥ c h^(5/3) for small r (Conti and Maggi 2008, Section 1.4).
 
@@ -20,7 +20,7 @@ I_h is the two-dimensional energy of the paper, m(r,h) its infimum over maps int
 - Exponent 9/5: the replacement done twice.
 - 05:26: start on arbitrary repetition. Repeating the 9/5 scheme literally fails: with one global equilibrium stress the second-level holes grow along the rows. Remedy: every vertex chooses its own forces, conical bundles carry the mismatch, and small angle defects are prescribed.
 - 06:05: first short draft with exponent 2 - ε. 06:29: self-contained version. Three-level assembly in high precision (`programs/checks/three_level/`): no self-intersection.
-- Adversarial tests by GPT-6.3 Astra Light in Codex, run by the author. Each of the first four found a real gap that the reviews by Claude and Gemini Neon had missed:
+- Adversarial tests by GPT-6.3 Astra Light in Codex, run by the author. Each of the first four found a real gap that the reviews by Claude and Gemini Helium (Medium) had missed:
   1. the condition (N) was missing in Lemma 11; without it the lemma is false (`programs/checks/shear_check.py noN`);
   2. a wrong bound for the fold angles in Proposition 9;
   3. the tips of old holes in the proof of the bi-Lipschitz bound (Lemma 19);
