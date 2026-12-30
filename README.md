@@ -1,6 +1,11 @@
 # An upper bound h^(2−ε) for the energy of a crumpled elastic sheet
 
+[![Verify](https://github.com/ssong26/Crumpled_Sheet_Energy/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ssong26/Crumpled_Sheet_Energy/actions/workflows/verify.yml?query=branch%3Amain)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25799122-blue)](https://doi.org/10.5281/zenodo.25799122)
+
 Siyuan Song. Paper: [`paper/crumpling_2_en.pdf`](paper/crumpling_2_en.pdf). Supplement: [`supplement/supplement_en.pdf`](supplement/supplement_en.pdf).
+
+Cite as: Siyuan Song, An upper bound h^(2−ε) for the energy of a crumpled elastic sheet, Zenodo (2026), [doi:10.5281/zenodo.25799122](https://doi.org/10.5281/zenodo.25799122).
 
 ## Result
 
